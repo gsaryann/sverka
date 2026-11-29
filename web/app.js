@@ -1104,6 +1104,10 @@ async function checkAuth() {
           infoEl.style.color = 'var(--ok)';
         }
       }
+
+      if (!data.user.tour_seen) {
+        startOnboardingTour(false);
+      }
     } else {
       window.location.href = '/login';
     }
@@ -1327,7 +1331,7 @@ let tourCurrentStep = 0;
 let tourActive = false;
 
 function startOnboardingTour(force = false) {
-  if (!force && localStorage.getItem('sverka_tour_seen')) return;
+  if (!force && (!currentUser || currentUser.tour_seen)) return;
   ensureDemoDataForTour();
   tourCurrentStep = 0;
   tourActive = true;
@@ -1341,7 +1345,10 @@ function stopTour() {
   $('#tour-overlay')?.classList.remove('on');
   $('#tour-popover')?.classList.remove('on');
   $$('.tour-highlighted').forEach(el => el.classList.remove('tour-highlighted'));
-  localStorage.setItem('sverka_tour_seen', 'true');
+  if (currentUser) {
+    currentUser.tour_seen = true;
+    fetch('/api/auth/tour_seen', { method: 'POST' }).catch(() => {});
+  }
   if (tourDemoLoaded) {
     toast('Обучение завершено! Опробуйте горячие клавиши Y/N на демо-данных или загрузите свои сметы.');
   }
@@ -1430,10 +1437,3 @@ if (wModeEl && ollamaHintEl) {
 // Старт
 checkAuth();
 render();
-
-// Автоматический интерактивный помощник при первом запуске
-setTimeout(() => {
-  if (!localStorage.getItem('sverka_tour_seen')) {
-    startOnboardingTour(false);
-  }
-}, 800);

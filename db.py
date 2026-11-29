@@ -74,6 +74,7 @@ class User(Base):
     full_name = Column(String(150), nullable=False)
     role = Column(String(50), default="estimator", nullable=False)  # estimator, lead, admin
     company = Column(String(150), nullable=True)
+    tour_seen_at = Column(DateTime(timezone=True), nullable=True)
     created_at = Column(DateTime(timezone=True), server_default=text("now()"), nullable=False)
 
     __table_args__ = (
@@ -96,6 +97,7 @@ class User(Base):
             "full_name": self.full_name,
             "role": self.role,
             "company": self.company,
+            "tour_seen": self.tour_seen_at is not None,
             "created_at": self.created_at.strftime("%d.%m.%Y %H:%M") if self.created_at else ""
         }
 
@@ -348,6 +350,8 @@ def init_db():
     Base.metadata.create_all(bind=engine)
 
     with engine.connect() as conn:
+        # Безопасная миграция для существующих БД: признак прохождения тура на уровне пользователя
+        conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS tour_seen_at TIMESTAMPTZ;"))
         # Удаляем дублирующиеся одиночные индексы, покрытые составными
         conn.execute(text("DROP INDEX IF EXISTS ix_audit_projects_user_id;"))
         conn.execute(text("DROP INDEX IF EXISTS ix_llm_logs_project_id;"))

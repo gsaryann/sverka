@@ -283,6 +283,51 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
             self.assertIn("rows", data)
             self.assertEqual(len(data["rows"]), expected_rows, f"Preset {preset_key} expected {expected_rows} rows, got {len(data['rows'])}")
 
+    def test_tour_seen_per_user(self):
+        """Признак прохождения тура хранится на сервере для каждого пользователя отдельно."""
+        # 1. Без входа /api/auth/tour_seen должен возвращать 401
+        res_anon = self.client.post("/api/auth/tour_seen")
+        self.assertEqual(res_anon.status_code, 401)
+
+        # 2. Регистрация первого пользователя: tour_seen = False
+        res_reg1 = self.client.post("/api/auth/register", json={
+            "email": "api_test_tour1@sverkasmet.ru",
+            "password": "StrongPassword123!",
+            "full_name": "Тур Пользователь 1",
+            "role": "estimator",
+        })
+        self.assertEqual(res_reg1.status_code, 201)
+        me1 = self.client.get("/api/auth/me").get_json()["user"]
+        self.assertFalse(me1["tour_seen"])
+
+        # 3. Отметка прохождения тура и повторный вызов (идемпотентность)
+        res_mark = self.client.post("/api/auth/tour_seen")
+        self.assertEqual(res_mark.status_code, 200)
+        self.assertTrue(res_mark.get_json().get("tour_seen"))
+        res_mark2 = self.client.post("/api/auth/tour_seen")
+        self.assertEqual(res_mark2.status_code, 200)
+        self.assertTrue(res_mark2.get_json().get("tour_seen"))
+        me1_after = self.client.get("/api/auth/me").get_json()["user"]
+        self.assertTrue(me1_after["tour_seen"])
+
+        # 4. Второй пользователь не наследует признак первого
+        self.client.post("/api/auth/logout")
+        res_reg2 = self.client.post("/api/auth/register", json={
+            "email": "api_test_tour2@sverkasmet.ru",
+            "password": "StrongPassword123!",
+            "full_name": "Тур Пользователь 2",
+            "role": "estimator",
+        })
+        self.assertEqual(res_reg2.status_code, 201)
+        me2 = self.client.get("/api/auth/me").get_json()["user"]
+        self.assertFalse(me2["tour_seen"])
+
+    def test_app_js_uses_server_tour_flag(self):
+        """В app.js не используется общий localStorage-ключ sverka_tour_seen."""
+        app_js = (ROOT_DIR / "web" / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn("sverka_tour_seen", app_js)
+        self.assertIn("/api/auth/tour_seen", app_js)
+
 
 if __name__ == "__main__":
     unittest.main()

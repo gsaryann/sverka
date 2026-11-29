@@ -275,6 +275,7 @@ CREATE TABLE public.users (
     full_name character varying(150) NOT NULL,
     role character varying(50) NOT NULL,
     company character varying(150),
+    tour_seen_at timestamp with time zone,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     CONSTRAINT check_user_role CHECK (((role)::text = ANY ((ARRAY['estimator'::character varying, 'lead'::character varying, 'admin'::character varying])::text[])))
 );

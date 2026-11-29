@@ -1464,6 +1464,34 @@ def api_me():
             db_sess.close()
 
 
+@app.route('/api/auth/tour_seen', methods=['POST'])
+@login_required
+def api_tour_seen():
+    """Фиксирует факт прохождения/закрытия обучающего тура для текущего пользователя."""
+    user_id = session.get('user_id')
+    if SessionLocal is None:
+        return error_response(_DB_UNAVAILABLE_MSG, 503)
+
+    db_sess = None
+    try:
+        from datetime import datetime, timezone
+        db_sess = SessionLocal()
+        user = db_sess.query(User).filter_by(id=user_id).first()
+        if not user:
+            return error_response('Пользователь не найден', 404)
+        if user.tour_seen_at is None:
+            user.tour_seen_at = datetime.now(timezone.utc)
+            db_sess.commit()
+        return jsonify({'ok': True, 'tour_seen': True})
+    except _DB_ERRORS:
+        if db_sess is not None:
+            db_sess.rollback()
+        return error_response(_DB_UNAVAILABLE_MSG, 503)
+    finally:
+        if db_sess is not None:
+            db_sess.close()
+
+
 @app.route('/api/projects', methods=['GET'])
 @login_required
 def api_projects_list():
