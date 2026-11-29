@@ -477,14 +477,6 @@ ALTER TABLE ONLY public.llm_logs
 
 
 --
--- Name: llm_logs llm_logs_match_result_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.llm_logs
-    ADD CONSTRAINT llm_logs_match_result_id_fkey FOREIGN KEY (match_result_id) REFERENCES public.match_results(id) ON DELETE SET NULL;
-
-
---
 -- Name: llm_logs llm_logs_project_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 

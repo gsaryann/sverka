@@ -246,7 +246,11 @@ class MatchResult(Base):
     )
 
     project = relationship("AuditProject", back_populates="match_results")
-    llm_logs = relationship("LLMLog", back_populates="match_result")
+    llm_logs = relationship(
+        "LLMLog",
+        back_populates="match_result",
+        primaryjoin="MatchResult.id == foreign(LLMLog.match_result_id)",
+    )
 
     # Свойства для прозрачной совместимости со старыми вызовами
     @property
@@ -297,9 +301,9 @@ class LLMLog(Base):
 
     id = Column(BigInteger, primary_key=True)
     project_id = Column(BigInteger, ForeignKey("audit_projects.id", ondelete="CASCADE"), nullable=False)
-    # match_result_id имеет внешний ключ к match_results.id с ON DELETE SET NULL,
-    # а также валидируется составным внешним ключом fk_llm_logs_match_result_project
-    match_result_id = Column(BigInteger, ForeignKey("match_results.id", ondelete="SET NULL"), nullable=True, index=True)
+    # Внешний ключ к match_results задаётся составным ограничением fk_llm_logs_match_result_project
+    # с ON DELETE SET NULL (match_result_id), чтобы сохранять project_id
+    match_result_id = Column(BigInteger, nullable=True, index=True)
     vor_name = Column(Text, nullable=True)
     decision = Column(Text, nullable=False)
     confidence = Column(
@@ -323,7 +327,11 @@ class LLMLog(Base):
     )
 
     project = relationship("AuditProject", back_populates="llm_logs")
-    match_result = relationship("MatchResult", back_populates="llm_logs")
+    match_result = relationship(
+        "MatchResult",
+        back_populates="llm_logs",
+        primaryjoin="foreign(LLMLog.match_result_id) == MatchResult.id",
+    )
 
     def to_dict(self):
         return {
@@ -357,6 +365,8 @@ def init_db():
         conn.execute(text("DROP INDEX IF EXISTS ix_llm_logs_project_id;"))
         conn.execute(text("DROP INDEX IF EXISTS ix_match_results_project_id;"))
 
+        # Удаляем дублирующийся простой внешний ключ на match_result_id (оставляем только составной)
+        conn.execute(text("ALTER TABLE llm_logs DROP CONSTRAINT IF EXISTS llm_logs_match_result_id_fkey;"))
         # Составной внешний ключ в llm_logs, гарантирующий принадлежность match_result_id тому же project_id
         conn.execute(text("""
             DO $$

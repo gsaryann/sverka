@@ -163,5 +163,85 @@ class TestDatabaseAndProjects(unittest.TestCase):
                 sess.commit()
             sess.close()
 
+    def test_llm_logs_single_composite_fk_and_set_null(self):
+        """B3: В llm_logs ровно один FK на match_result_id (составной fk_llm_logs_match_result_project) и ON DELETE SET NULL сохраняет project_id."""
+        if not HAS_DB:
+            self.skipTest("SQLAlchemy или db недоступны.")
+        from sqlalchemy import text
+        from db import SessionLocal, init_db, User, AuditProject, MatchResult, LLMLog
+
+        try:
+            sess = SessionLocal()
+            sess.execute(text("SELECT 1"))
+            sess.close()
+            init_db()
+        except Exception as e:
+            self.skipTest(f"PostgreSQL недоступен: {e}")
+
+        sess = SessionLocal()
+        uid = None
+        try:
+            fks = sess.execute(text("""
+                SELECT DISTINCT kcu.constraint_name
+                FROM information_schema.key_column_usage kcu
+                JOIN information_schema.table_constraints tc
+                  ON tc.constraint_name = kcu.constraint_name
+                 AND tc.table_schema = kcu.table_schema
+                WHERE kcu.table_schema = 'public'
+                  AND kcu.table_name = 'llm_logs'
+                  AND kcu.column_name = 'match_result_id'
+                  AND tc.constraint_type = 'FOREIGN KEY'
+            """)).scalars().all()
+            self.assertEqual(fks, ["fk_llm_logs_match_result_project"])
+
+            u = User(email="b3_fk_test@sverkasmet.ru", password_hash="hash", full_name="B3 FK Test", role="estimator")
+            sess.add(u)
+            sess.commit()
+            uid = u.id
+
+            p = AuditProject(user_id=uid, title="B3 FK Project")
+            sess.add(p)
+            sess.commit()
+
+            mr = MatchResult(project_id=p.id, row_num=1, vor_name="Поз 1", upper_status="part", financial_risk=0)
+            sess.add(mr)
+            sess.commit()
+
+            log = LLMLog(
+                project_id=p.id,
+                match_result_id=mr.id,
+                vor_name="Поз 1",
+                decision="Принять",
+                confidence=0.95,
+                prompt_tokens=10,
+                completion_tokens=5,
+                cost_rub=0.01,
+            )
+            sess.add(log)
+            sess.commit()
+            log_id = log.id
+            pid = p.id
+
+            sess.delete(mr)
+            sess.commit()
+            sess.expire_all()
+
+            refreshed = sess.query(LLMLog).filter_by(id=log_id).first()
+            self.assertIsNotNone(refreshed)
+            self.assertIsNone(refreshed.match_result_id)
+            self.assertEqual(refreshed.project_id, pid)
+        finally:
+            sess.rollback()
+            if uid is not None:
+                pids = [p.id for p in sess.query(AuditProject).filter_by(user_id=uid).all()]
+                if pids:
+                    sess.query(LLMLog).filter(LLMLog.project_id.in_(pids)).delete(synchronize_session=False)
+                    sess.query(MatchResult).filter(MatchResult.project_id.in_(pids)).delete(synchronize_session=False)
+                    sess.query(AuditProject).filter(AuditProject.id.in_(pids)).delete(synchronize_session=False)
+                sess.query(User).filter_by(id=uid).delete(synchronize_session=False)
+                sess.commit()
+            sess.close()
+
+
 if __name__ == "__main__":
     unittest.main()
