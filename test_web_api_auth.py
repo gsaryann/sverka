@@ -391,6 +391,32 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
         loaded = self.client.get(f"/api/projects/{pid}").get_json()["items"]
         self.assertEqual([it["n"] for it in loaded], [1, 2])
 
+    def test_app_js_unit_status_and_kopecks_risk(self):
+        """C8.3: app.js отправляет s='ok' для r.st==='unit' и сохраняет риск с точностью до копеек."""
+        app_js = (ROOT_DIR / "web" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("r.st === 'unit'", app_js)
+        self.assertIn("Math.round(parseFloat(r['financial_risk']) * 100) / 100", app_js)
+
+    def test_save_project_unit_conversion_counts_and_kopecks_risk(self):
+        """C8.3: строки 'Пересчёт единиц' с s='ok' входят в matched_count, а risk=1003.28 сохраняется без округления."""
+        self._login_test_user("api_test_c8_save@sverkasmet.ru")
+        res = self.client.post("/api/projects/save", json={
+            "title": "C8 Unit and Kopecks",
+            "items": [
+                {"n": 1, "vor": "Поз 1", "s": "ok", "detail_class": "Совпало", "risk": 0},
+                {"n": 2, "vor": "Поз 2", "s": "ok", "detail_class": "Совпало (с пересчетом единиц)", "risk": 0},
+                {"n": 3, "vor": "Поз 3", "s": "ok", "detail_class": "Совпало (с пересчетом единиц)", "risk": 0},
+                {"n": 4, "vor": "Поз 4", "s": "diff", "detail_class": "Расхождение объёма", "risk": 1003.28},
+            ],
+        })
+        self.assertEqual(res.status_code, 201)
+        proj = res.get_json()["project"]
+        self.assertEqual(proj["total_positions"], 4)
+        self.assertEqual(proj["matched_count"], 3)
+        self.assertEqual(proj["discrepancy_count"], 1)
+        self.assertEqual(proj["match_rate"], 75.0)
+        self.assertEqual(proj["total_financial_risk"], 1003.28)
+
 
 if __name__ == "__main__":
     unittest.main()

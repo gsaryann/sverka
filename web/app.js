@@ -706,7 +706,7 @@ async function saveCurrentProjectToDB() {
       u: r.u,
       pr: r.pr,
       risk: r.risk,
-      s: r.s,
+      s: (r.st === 'unit') ? 'ok' : r.s,
       detail_class: r.cls || '',
       sim: r.sim,
       ai: r.ai,
@@ -918,7 +918,7 @@ async function runCompare() {
       let risk = 0;
       const riskStatus = r['risk_status'] || '';
       if (r['financial_risk'] != null && r['financial_risk'] !== '') {
-        risk = Math.round(parseFloat(r['financial_risk']));
+        risk = Math.round(parseFloat(r['financial_risk']) * 100) / 100;
       } else if (r['financial_risk'] === null && riskStatus === 'нельзя оценить') {
         risk = null;
       }
