@@ -83,5 +83,85 @@ class TestDatabaseAndProjects(unittest.TestCase):
         self.assertIn("function saveCurrentProjectToDB", js)
         self.assertIn("function exportDiscrepancyAct", js)
 
+    def test_project_aggregates_trigger_insert_update_delete_and_isolation(self):
+        """B2: Триггер итогов проекта корректно пересчитывает при INSERT/UPDATE/DELETE, обнуляет при удалении всех строк и не портит другие проекты."""
+        if not HAS_DB:
+            self.skipTest("SQLAlchemy или db недоступны.")
+        from sqlalchemy import text
+        from db import SessionLocal, init_db, User, AuditProject, MatchResult
+
+        try:
+            sess = SessionLocal()
+            sess.execute(text("SELECT 1"))
+            sess.close()
+            init_db()
+        except Exception as e:
+            self.skipTest(f"PostgreSQL недоступен: {e}")
+
+        sess = SessionLocal()
+        uid = None
+        try:
+            u = User(
+                email="b2_trigger_test@sverkasmet.ru",
+                password_hash="hash",
+                full_name="B2 Trigger Test",
+                role="estimator",
+            )
+            sess.add(u)
+            sess.commit()
+            uid = u.id
+
+            p1 = AuditProject(user_id=uid, title="B2 Project 1")
+            p2 = AuditProject(user_id=uid, title="B2 Project 2")
+            sess.add_all([p1, p2])
+            sess.commit()
+
+            # 1. Вставка строк в оба проекта
+            m1 = MatchResult(project_id=p1.id, row_num=1, vor_name="Поз 1", upper_status="ok", financial_risk=0)
+            m2 = MatchResult(project_id=p1.id, row_num=2, vor_name="Поз 2", upper_status="diff", financial_risk=1000.00)
+            m3 = MatchResult(project_id=p2.id, row_num=1, vor_name="Поз P2", upper_status="part", financial_risk=500.00)
+            sess.add_all([m1, m2, m3])
+            sess.commit()
+
+            sess.expire_all()
+            self.assertEqual((p1.total_positions, p1.matched_count, p1.discrepancy_count, float(p1.total_financial_risk), float(p1.match_rate)), (2, 1, 1, 1000.0, 50.0))
+            self.assertEqual((p2.total_positions, p2.matched_count, p2.discrepancy_count, float(p2.total_financial_risk), float(p2.match_rate)), (1, 0, 1, 500.0, 0.0))
+
+            # 2. Изменение статуса в p1 (diff -> ok, risk -> 0)
+            m2.upper_status = "ok"
+            m2.financial_risk = 0
+            sess.commit()
+            sess.expire_all()
+            self.assertEqual((p1.total_positions, p1.matched_count, p1.discrepancy_count, float(p1.total_financial_risk), float(p1.match_rate)), (2, 2, 0, 0.0, 100.0))
+
+            # 3. Удаление одной строки из p1
+            sess.delete(m1)
+            sess.commit()
+            sess.expire_all()
+            self.assertEqual((p1.total_positions, p1.matched_count, p1.discrepancy_count, float(p1.total_financial_risk), float(p1.match_rate)), (1, 1, 0, 0.0, 100.0))
+
+            # 4. Удаление всех оставшихся строк из p1 -> все 5 полей должны обнулиться
+            sess.delete(m2)
+            sess.commit()
+            sess.expire_all()
+            self.assertEqual(p1.total_positions, 0)
+            self.assertEqual(p1.matched_count, 0)
+            self.assertEqual(p1.discrepancy_count, 0)
+            self.assertEqual(float(p1.total_financial_risk), 0.0)
+            self.assertEqual(float(p1.match_rate), 0.0)
+
+            # 5. p2 не должен пострадать
+            self.assertEqual((p2.total_positions, p2.matched_count, p2.discrepancy_count, float(p2.total_financial_risk), float(p2.match_rate)), (1, 0, 1, 500.0, 0.0))
+        finally:
+            sess.rollback()
+            if uid is not None:
+                pids = [p.id for p in sess.query(AuditProject).filter_by(user_id=uid).all()]
+                if pids:
+                    sess.query(MatchResult).filter(MatchResult.project_id.in_(pids)).delete(synchronize_session=False)
+                    sess.query(AuditProject).filter(AuditProject.id.in_(pids)).delete(synchronize_session=False)
+                sess.query(User).filter_by(id=uid).delete(synchronize_session=False)
+                sess.commit()
+            sess.close()
+
 if __name__ == "__main__":
     unittest.main()

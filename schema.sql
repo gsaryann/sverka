@@ -31,20 +31,32 @@ CREATE FUNCTION public.update_audit_project_aggregates() RETURNS trigger
                     matched_count = sub.matched_cnt,
                     discrepancy_count = sub.disc_cnt,
                     total_financial_risk = sub.tot_risk,
-                    match_rate = CASE WHEN sub.total_pos > 0 
+                    match_rate = CASE WHEN sub.total_pos > 0
                                       THEN ROUND((sub.matched_cnt::numeric / sub.total_pos::numeric) * 100, 2)
                                       ELSE 0.00 END
                 FROM (
-                    SELECT 
-                        project_id,
-                        COUNT(*) AS total_pos,
-                        COUNT(*) FILTER (WHERE upper_status = 'ok') AS matched_cnt,
-                        COUNT(*) FILTER (WHERE upper_status IN ('diff', 'part', 'none')) AS disc_cnt,
-                        COALESCE(SUM(financial_risk), 0.00) AS tot_risk
-                    FROM match_results
-                    GROUP BY project_id
+                    SELECT
+                        p2.id AS project_id,
+                        COUNT(m.id)::integer AS total_pos,
+                        COUNT(m.id) FILTER (WHERE m.upper_status = 'ok')::integer AS matched_cnt,
+                        COUNT(m.id) FILTER (WHERE m.upper_status IN ('diff', 'part', 'none'))::integer AS disc_cnt,
+                        COALESCE(SUM(m.financial_risk), 0.00) AS tot_risk
+                    FROM audit_projects p2
+                    LEFT JOIN match_results m ON m.project_id = p2.id
+                    GROUP BY p2.id
                 ) sub
-                WHERE p.id = sub.project_id;
+                WHERE p.id = sub.project_id
+                  AND (
+                      p.total_positions IS DISTINCT FROM sub.total_pos
+                      OR p.matched_count IS DISTINCT FROM sub.matched_cnt
+                      OR p.discrepancy_count IS DISTINCT FROM sub.disc_cnt
+                      OR p.total_financial_risk IS DISTINCT FROM sub.tot_risk
+                      OR p.match_rate IS DISTINCT FROM (
+                          CASE WHEN sub.total_pos > 0
+                               THEN ROUND((sub.matched_cnt::numeric / sub.total_pos::numeric) * 100, 2)
+                               ELSE 0.00 END
+                      )
+                  );
 
                 RETURN NULL;
             END;
