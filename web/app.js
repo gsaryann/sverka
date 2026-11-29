@@ -706,7 +706,7 @@ async function saveCurrentProjectToDB() {
       u: r.u,
       pr: r.pr,
       risk: r.risk,
-      s: r.s,
+      s: (r.st === 'unit') ? 'ok' : r.s,
       detail_class: r.cls || '',
       sim: r.sim,
       ai: r.ai,
@@ -918,7 +918,7 @@ async function runCompare() {
       let risk = 0;
       const riskStatus = r['risk_status'] || '';
       if (r['financial_risk'] != null && r['financial_risk'] !== '') {
-        risk = Math.round(parseFloat(r['financial_risk']));
+        risk = Math.round(parseFloat(r['financial_risk']) * 100) / 100;
       } else if (r['financial_risk'] === null && riskStatus === 'нельзя оценить') {
         risk = null;
       }
@@ -1103,6 +1103,10 @@ async function checkAuth() {
           infoEl.innerHTML = `✓ Выбран: <b>${esc(currentProjectTitle)}</b>. Проверьте настройки и нажмите «Сверить документы».`;
           infoEl.style.color = 'var(--ok)';
         }
+      }
+
+      if (!data.user.tour_seen) {
+        startOnboardingTour(false);
       }
     } else {
       window.location.href = '/login';
@@ -1327,7 +1331,7 @@ let tourCurrentStep = 0;
 let tourActive = false;
 
 function startOnboardingTour(force = false) {
-  if (!force && localStorage.getItem('sverka_tour_seen')) return;
+  if (!force && (!currentUser || currentUser.tour_seen)) return;
   ensureDemoDataForTour();
   tourCurrentStep = 0;
   tourActive = true;
@@ -1341,7 +1345,10 @@ function stopTour() {
   $('#tour-overlay')?.classList.remove('on');
   $('#tour-popover')?.classList.remove('on');
   $$('.tour-highlighted').forEach(el => el.classList.remove('tour-highlighted'));
-  localStorage.setItem('sverka_tour_seen', 'true');
+  if (currentUser) {
+    currentUser.tour_seen = true;
+    fetch('/api/auth/tour_seen', { method: 'POST' }).catch(() => {});
+  }
   if (tourDemoLoaded) {
     toast('Обучение завершено! Опробуйте горячие клавиши Y/N на демо-данных или загрузите свои сметы.');
   }
@@ -1430,10 +1437,3 @@ if (wModeEl && ollamaHintEl) {
 // Старт
 checkAuth();
 render();
-
-// Автоматический интерактивный помощник при первом запуске
-setTimeout(() => {
-  if (!localStorage.getItem('sverka_tour_seen')) {
-    startOnboardingTour(false);
-  }
-}, 800);

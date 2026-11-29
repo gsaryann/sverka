@@ -46,6 +46,24 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
         self.client = app.test_client()
         self.session = SessionLocal()
 
+    def _login_test_user(self, email: str, role: str = "estimator"):
+        password = "StrongPassword123!"
+        if role == "estimator":
+            res = self.client.post("/api/auth/register", json={
+                "email": email,
+                "password": password,
+                "full_name": "Тестовый Пользователь",
+                "role": "estimator",
+            })
+            self.assertEqual(res.status_code, 201)
+            return
+        u = User(email=email, full_name="Тестовый Руководитель", role=role)
+        u.set_password(password)
+        self.session.add(u)
+        self.session.commit()
+        res = self.client.post("/api/auth/login", json={"email": email, "password": password})
+        self.assertEqual(res.status_code, 200)
+
     def tearDown(self):
         # 5.1: Очистка только собственных тестовых записей
         self.session.rollback()
@@ -182,6 +200,7 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
         import openpyxl
 
         # Создаем временный файл Excel со случайными листами опроса/интервью
+        self._login_test_user("api_test_invalid_file@sverkasmet.ru")
         wb = openpyxl.Workbook()
         ws1 = wb.active
         ws1.title = "Как читать"
@@ -210,6 +229,7 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
 
     def test_export_discrepancy_act(self):
         """Проверка генерации официального Акта разногласий в Excel."""
+        self._login_test_user("api_test_export@sverkasmet.ru")
         import web.web_app
         web.web_app.LAST_RESULTS = []
 
@@ -270,6 +290,7 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
 
     def test_all_vkr_presets_comparison(self):
         """Проверка запуска сопоставления для всех демонстрационных комплектов ВКР."""
+        self._login_test_user("api_test_presets@sverkasmet.ru", role="lead")
         presets_expected = [
             ("set1", 86),
             ("crystal", 137),
@@ -282,6 +303,119 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
             data = res.get_json()
             self.assertIn("rows", data)
             self.assertEqual(len(data["rows"]), expected_rows, f"Preset {preset_key} expected {expected_rows} rows, got {len(data['rows'])}")
+
+    def test_tour_seen_per_user(self):
+        """Признак прохождения тура хранится на сервере для каждого пользователя отдельно."""
+        # 1. Без входа /api/auth/tour_seen должен возвращать 401
+        res_anon = self.client.post("/api/auth/tour_seen")
+        self.assertEqual(res_anon.status_code, 401)
+
+        # 2. Регистрация первого пользователя: tour_seen = False
+        res_reg1 = self.client.post("/api/auth/register", json={
+            "email": "api_test_tour1@sverkasmet.ru",
+            "password": "StrongPassword123!",
+            "full_name": "Тур Пользователь 1",
+            "role": "estimator",
+        })
+        self.assertEqual(res_reg1.status_code, 201)
+        me1 = self.client.get("/api/auth/me").get_json()["user"]
+        self.assertFalse(me1["tour_seen"])
+
+        # 3. Отметка прохождения тура и повторный вызов (идемпотентность)
+        res_mark = self.client.post("/api/auth/tour_seen")
+        self.assertEqual(res_mark.status_code, 200)
+        self.assertTrue(res_mark.get_json().get("tour_seen"))
+        res_mark2 = self.client.post("/api/auth/tour_seen")
+        self.assertEqual(res_mark2.status_code, 200)
+        self.assertTrue(res_mark2.get_json().get("tour_seen"))
+        me1_after = self.client.get("/api/auth/me").get_json()["user"]
+        self.assertTrue(me1_after["tour_seen"])
+
+        # 4. Второй пользователь не наследует признак первого
+        self.client.post("/api/auth/logout")
+        res_reg2 = self.client.post("/api/auth/register", json={
+            "email": "api_test_tour2@sverkasmet.ru",
+            "password": "StrongPassword123!",
+            "full_name": "Тур Пользователь 2",
+            "role": "estimator",
+        })
+        self.assertEqual(res_reg2.status_code, 201)
+        me2 = self.client.get("/api/auth/me").get_json()["user"]
+        self.assertFalse(me2["tour_seen"])
+
+    def test_app_js_uses_server_tour_flag(self):
+        """В app.js не используется общий localStorage-ключ sverka_tour_seen."""
+        app_js = (ROOT_DIR / "web" / "app.js").read_text(encoding="utf-8")
+        self.assertNotIn("sverka_tour_seen", app_js)
+        self.assertIn("/api/auth/tour_seen", app_js)
+
+    def test_save_project_handles_missing_n_duplicates_and_bad_format(self):
+        """C5: /api/projects/save возвращает 400 при неверном формате или дублях n и подставляет порядковый номер при отсутствии n."""
+        self._login_test_user("api_test_c5_save@sverkasmet.ru")
+
+        # 1. Неверный формат (не-числовой risk и строка без обязательных полей) -> 400
+        res_bad_risk = self.client.post("/api/projects/save", json={
+            "title": "Bad risk",
+            "items": [{"n": 1, "vor": "Поз 1", "risk": "не число"}],
+        })
+        self.assertEqual(res_bad_risk.status_code, 400)
+        self.assertIn("error", res_bad_risk.get_json())
+
+        res_bad_shape = self.client.post("/api/projects/save", json={
+            "title": "Bad shape",
+            "items": [{"unexpected_key": 123}],
+        })
+        self.assertEqual(res_bad_shape.status_code, 400)
+
+        # 2. Дублирующийся n -> 400 (не 500 UniqueViolation)
+        res_dup = self.client.post("/api/projects/save", json={
+            "title": "Dup n",
+            "items": [
+                {"n": 1, "vor": "Поз 1", "s": "ok"},
+                {"n": 1, "vor": "Поз 2", "s": "diff"},
+            ],
+        })
+        self.assertEqual(res_dup.status_code, 400)
+        self.assertIn("error", res_dup.get_json())
+
+        # 3. Пропущенное n и risk=None -> 201, автонумерация 1, 2
+        res_ok = self.client.post("/api/projects/save", json={
+            "title": "Missing n ok",
+            "items": [
+                {"vor": "Поз 1", "s": "ok"},
+                {"vor": "Поз 2", "s": "diff", "risk": None},
+            ],
+        })
+        self.assertEqual(res_ok.status_code, 201)
+        pid = res_ok.get_json()["project"]["id"]
+        loaded = self.client.get(f"/api/projects/{pid}").get_json()["items"]
+        self.assertEqual([it["n"] for it in loaded], [1, 2])
+
+    def test_app_js_unit_status_and_kopecks_risk(self):
+        """C8.3: app.js отправляет s='ok' для r.st==='unit' и сохраняет риск с точностью до копеек."""
+        app_js = (ROOT_DIR / "web" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("r.st === 'unit'", app_js)
+        self.assertIn("Math.round(parseFloat(r['financial_risk']) * 100) / 100", app_js)
+
+    def test_save_project_unit_conversion_counts_and_kopecks_risk(self):
+        """C8.3: строки 'Пересчёт единиц' с s='ok' входят в matched_count, а risk=1003.28 сохраняется без округления."""
+        self._login_test_user("api_test_c8_save@sverkasmet.ru")
+        res = self.client.post("/api/projects/save", json={
+            "title": "C8 Unit and Kopecks",
+            "items": [
+                {"n": 1, "vor": "Поз 1", "s": "ok", "detail_class": "Совпало", "risk": 0},
+                {"n": 2, "vor": "Поз 2", "s": "ok", "detail_class": "Совпало (с пересчетом единиц)", "risk": 0},
+                {"n": 3, "vor": "Поз 3", "s": "ok", "detail_class": "Совпало (с пересчетом единиц)", "risk": 0},
+                {"n": 4, "vor": "Поз 4", "s": "diff", "detail_class": "Расхождение объёма", "risk": 1003.28},
+            ],
+        })
+        self.assertEqual(res.status_code, 201)
+        proj = res.get_json()["project"]
+        self.assertEqual(proj["total_positions"], 4)
+        self.assertEqual(proj["matched_count"], 3)
+        self.assertEqual(proj["discrepancy_count"], 1)
+        self.assertEqual(proj["match_rate"], 75.0)
+        self.assertEqual(proj["total_financial_risk"], 1003.28)
 
 
 if __name__ == "__main__":

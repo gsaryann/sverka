@@ -10,6 +10,19 @@ from sqlalchemy import text
 from db import engine, Base, init_db, is_production
 
 
+def migrate_existing_schema():
+    """Неразрушающая миграция для уже существующих баз данных."""
+    with engine.connect() as conn:
+        conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS tour_seen_at TIMESTAMPTZ;"))
+        conn.execute(text("ALTER TABLE llm_logs ALTER COLUMN prompt_tokens DROP NOT NULL;"))
+        conn.execute(text("ALTER TABLE llm_logs ALTER COLUMN completion_tokens DROP NOT NULL;"))
+        conn.execute(text("ALTER TABLE llm_logs ALTER COLUMN cost_rub DROP NOT NULL;"))
+        conn.execute(text("ALTER TABLE llm_logs ALTER COLUMN decision TYPE TEXT;"))
+        conn.execute(text("ALTER TABLE llm_logs DROP CONSTRAINT IF EXISTS llm_logs_match_result_id_fkey;"))
+        conn.commit()
+    init_db()
+
+
 def run_migration(force: bool = False):
     if is_production():
         raise RuntimeError("CRITICAL ERROR: Выполнение деструктивной миграции (DROP TABLES) запрещено в production-окружении!")

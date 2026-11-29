@@ -1464,6 +1464,34 @@ def api_me():
             db_sess.close()
 
 
+@app.route('/api/auth/tour_seen', methods=['POST'])
+@login_required
+def api_tour_seen():
+    """Фиксирует факт прохождения/закрытия обучающего тура для текущего пользователя."""
+    user_id = session.get('user_id')
+    if SessionLocal is None:
+        return error_response(_DB_UNAVAILABLE_MSG, 503)
+
+    db_sess = None
+    try:
+        from datetime import datetime, timezone
+        db_sess = SessionLocal()
+        user = db_sess.query(User).filter_by(id=user_id).first()
+        if not user:
+            return error_response('Пользователь не найден', 404)
+        if user.tour_seen_at is None:
+            user.tour_seen_at = datetime.now(timezone.utc)
+            db_sess.commit()
+        return jsonify({'ok': True, 'tour_seen': True})
+    except _DB_ERRORS:
+        if db_sess is not None:
+            db_sess.rollback()
+        return error_response(_DB_UNAVAILABLE_MSG, 503)
+    finally:
+        if db_sess is not None:
+            db_sess.close()
+
+
 @app.route('/api/projects', methods=['GET'])
 @login_required
 def api_projects_list():
@@ -1528,6 +1556,57 @@ def api_project_save():
     for it in items_data:
         if not isinstance(it, dict):
             return jsonify({'error': 'Элементы списка позиций должны быть объектами'}), 400
+
+    normalized_items = []
+    seen_row_nums = set()
+    for idx, item in enumerate(items_data, start=1):
+        if 'vor' not in item and 'lsr' not in item:
+            return jsonify({'error': f'Некорректный формат позиции #{idx}: отсутствуют поля vor/lsr'}), 400
+
+        raw_n = item.get('n')
+        if raw_n is None or raw_n == '':
+            row_num = idx
+        else:
+            try:
+                row_num = int(raw_n)
+            except (TypeError, ValueError):
+                return jsonify({'error': f'Некорректный номер строки n в позиции #{idx}'}), 400
+            if row_num < 0:
+                return jsonify({'error': f'Номер строки n не может быть отрицательным (позиция #{idx})'}), 400
+
+        if row_num in seen_row_nums:
+            return jsonify({'error': f'Дублирующийся номер строки n={row_num} в позиции #{idx}'}), 400
+        seen_row_nums.add(row_num)
+
+        upper_status = item.get('s', 'none')
+        if upper_status not in ('ok', 'part', 'diff', 'none'):
+            return jsonify({'error': f'Некорректный статус "{upper_status}" в позиции #{idx}'}), 400
+
+        try:
+            qty_vor = float(item['vv']) if item.get('vv') is not None else None
+            qty_lsr = float(item['lv']) if item.get('lv') is not None else None
+            unit_price = float(item['pr']) if item.get('pr') is not None else 0.0
+            financial_risk = float(item['risk']) if item.get('risk') is not None else 0.0
+            sim_val = float(item.get('sim', 0)) / 100.0 if item.get('sim') is not None else float(item.get('text_sim') or 0.0)
+            p_tok = int(item['prompt_tokens']) if item.get('prompt_tokens') is not None else None
+            c_tok = int(item['completion_tokens']) if item.get('completion_tokens') is not None else None
+            c_rub = float(item['cost_rub']) if item.get('cost_rub') is not None else None
+        except (TypeError, ValueError):
+            return jsonify({'error': f'Некорректное числовое значение в позиции #{idx}'}), 400
+
+        normalized_items.append({
+            'item': item,
+            'row_num': row_num,
+            'upper_status': upper_status,
+            'qty_vor': qty_vor,
+            'qty_lsr': qty_lsr,
+            'unit_price': unit_price,
+            'financial_risk': financial_risk,
+            'sim_val': sim_val,
+            'p_tok': p_tok,
+            'c_tok': c_tok,
+            'c_rub': c_rub,
+        })
 
     vor_fn = data.get('vor_filename')
     lsr_fn = data.get('lsr_filename')
@@ -1597,28 +1676,29 @@ def api_project_save():
                 ))
 
         # Сохранение результатов сопоставления (MATCH_RESULTS)
-        for item in items_data:
-            sim_val = float(item.get('sim', 0)) / 100.0 if item.get('sim') is not None else float(item.get('text_sim', 0.0))
+        for norm in normalized_items:
+            item = norm['item']
+            sim_val = norm['sim_val']
             is_ai_item = bool(item.get('ai', False))
             formulation_warn = bool(
                 item.get('formulation_warn', False) or
-                (sim_val < 0.55 and item.get('s') not in ('none', 'ok') and item.get('detail_class') == 'Проверка наименования')
+                (sim_val < 0.55 and norm['upper_status'] not in ('none', 'ok') and item.get('detail_class') == 'Проверка наименования')
             )
 
             audit_item = MatchResult(
                 project_id=project.id,
-                row_num=item.get('n', 0),
+                row_num=norm['row_num'],
                 vor_num=str(item.get('vor_num') or ''),
                 lsr_num=str(item.get('lsr_num') or ''),
                 vor_name=item.get('vor', ''),
                 lsr_name=item.get('lsr', ''),
                 code=item.get('code', ''),
-                qty_vor=float(item['vv']) if item.get('vv') is not None else None,
-                qty_lsr=float(item['lv']) if item.get('lv') is not None else None,
+                qty_vor=norm['qty_vor'],
+                qty_lsr=norm['qty_lsr'],
                 unit=item.get('u', ''),
-                unit_price=float(item['pr']) if item.get('pr') is not None else 0.0,
-                financial_risk=float(item.get('risk', 0.0)),
-                upper_status=item.get('s', 'none'),
+                unit_price=norm['unit_price'],
+                financial_risk=norm['financial_risk'],
+                upper_status=norm['upper_status'],
                 detail_class=item.get('detail_class', ''),
                 text_sim=sim_val,
                 formulation_warn=formulation_warn,
@@ -1631,18 +1711,15 @@ def api_project_save():
 
             # Если позиция обрабатывалась ИИ-арбитром, фиксируем в LLM_LOGS
             if is_ai_item:
-                p_tok = int(item['prompt_tokens']) if item.get('prompt_tokens') is not None else None
-                c_tok = int(item['completion_tokens']) if item.get('completion_tokens') is not None else None
-                c_rub = float(item['cost_rub']) if item.get('cost_rub') is not None else None
                 db_sess.add(LLMLog(
                     project_id=project.id,
                     match_result_id=audit_item.id,
                     vor_name=item.get('vor', ''),
                     decision=str(item.get('lsr', '') or item.get('detail_class', 'Арбитраж'))[:500],
                     confidence=sim_val,
-                    prompt_tokens=p_tok,
-                    completion_tokens=c_tok,
-                    cost_rub=c_rub
+                    prompt_tokens=norm['p_tok'],
+                    completion_tokens=norm['c_tok'],
+                    cost_rub=norm['c_rub']
                 ))
 
         # Дополнительные логи ИИ из статистики, если переданы
