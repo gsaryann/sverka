@@ -46,6 +46,24 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
         self.client = app.test_client()
         self.session = SessionLocal()
 
+    def _login_test_user(self, email: str, role: str = "estimator"):
+        password = "StrongPassword123!"
+        if role == "estimator":
+            res = self.client.post("/api/auth/register", json={
+                "email": email,
+                "password": password,
+                "full_name": "Тестовый Пользователь",
+                "role": "estimator",
+            })
+            self.assertEqual(res.status_code, 201)
+            return
+        u = User(email=email, full_name="Тестовый Руководитель", role=role)
+        u.set_password(password)
+        self.session.add(u)
+        self.session.commit()
+        res = self.client.post("/api/auth/login", json={"email": email, "password": password})
+        self.assertEqual(res.status_code, 200)
+
     def tearDown(self):
         # 5.1: Очистка только собственных тестовых записей
         self.session.rollback()
@@ -182,6 +200,7 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
         import openpyxl
 
         # Создаем временный файл Excel со случайными листами опроса/интервью
+        self._login_test_user("api_test_invalid_file@sverkasmet.ru")
         wb = openpyxl.Workbook()
         ws1 = wb.active
         ws1.title = "Как читать"
@@ -210,6 +229,7 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
 
     def test_export_discrepancy_act(self):
         """Проверка генерации официального Акта разногласий в Excel."""
+        self._login_test_user("api_test_export@sverkasmet.ru")
         import web.web_app
         web.web_app.LAST_RESULTS = []
 
@@ -270,6 +290,7 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
 
     def test_all_vkr_presets_comparison(self):
         """Проверка запуска сопоставления для всех демонстрационных комплектов ВКР."""
+        self._login_test_user("api_test_presets@sverkasmet.ru", role="lead")
         presets_expected = [
             ("set1", 86),
             ("crystal", 137),
