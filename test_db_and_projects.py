@@ -242,6 +242,67 @@ class TestDatabaseAndProjects(unittest.TestCase):
                 sess.commit()
             sess.close()
 
+    def test_init_db_migrates_old_llm_logs_nullable_columns(self):
+        """C3: init_db снимает старые NOT NULL ограничения в llm_logs для prompt_tokens, completion_tokens, cost_rub."""
+        if not HAS_DB:
+            self.skipTest("SQLAlchemy или db недоступны.")
+        from sqlalchemy import text
+        from db import SessionLocal, init_db, User, AuditProject, LLMLog
+
+        try:
+            sess = SessionLocal()
+            sess.execute(text("SELECT 1"))
+            sess.close()
+        except Exception as e:
+            self.skipTest(f"PostgreSQL недоступен: {e}")
+
+        # Эмулируем старую схему: ставим NOT NULL на поля llm_logs, затем проверяем, что init_db() это лечит
+        sess = SessionLocal()
+        uid = None
+        try:
+            sess.execute(text("ALTER TABLE llm_logs ALTER COLUMN prompt_tokens SET NOT NULL;"))
+            sess.execute(text("ALTER TABLE llm_logs ALTER COLUMN completion_tokens SET NOT NULL;"))
+            sess.execute(text("ALTER TABLE llm_logs ALTER COLUMN cost_rub SET NOT NULL;"))
+            sess.commit()
+            sess.close()
+
+            init_db()
+
+            sess = SessionLocal()
+            u = User(email="c3_mig_test@sverkasmet.ru", password_hash="hash", full_name="C3 Mig Test", role="estimator")
+            sess.add(u)
+            sess.commit()
+            uid = u.id
+
+            p = AuditProject(user_id=uid, title="C3 Mig Project")
+            sess.add(p)
+            sess.commit()
+
+            log = LLMLog(
+                project_id=p.id,
+                vor_name="Поз 1",
+                decision="А" * 150,
+                confidence=0.9,
+                prompt_tokens=None,
+                completion_tokens=None,
+                cost_rub=None,
+            )
+            sess.add(log)
+            sess.commit()
+            self.assertIsNone(log.prompt_tokens)
+            self.assertIsNone(log.completion_tokens)
+            self.assertIsNone(log.cost_rub)
+        finally:
+            sess.rollback()
+            if uid is not None:
+                pids = [p.id for p in sess.query(AuditProject).filter_by(user_id=uid).all()]
+                if pids:
+                    sess.query(LLMLog).filter(LLMLog.project_id.in_(pids)).delete(synchronize_session=False)
+                    sess.query(AuditProject).filter(AuditProject.id.in_(pids)).delete(synchronize_session=False)
+                sess.query(User).filter_by(id=uid).delete(synchronize_session=False)
+                sess.commit()
+            sess.close()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -360,6 +360,11 @@ def init_db():
     with engine.connect() as conn:
         # Безопасная миграция для существующих БД: признак прохождения тура на уровне пользователя
         conn.execute(text("ALTER TABLE users ADD COLUMN IF NOT EXISTS tour_seen_at TIMESTAMPTZ;"))
+        # Приводим llm_logs к актуальной схеме (nullable токены/стоимость и TEXT для decision)
+        conn.execute(text("ALTER TABLE llm_logs ALTER COLUMN prompt_tokens DROP NOT NULL;"))
+        conn.execute(text("ALTER TABLE llm_logs ALTER COLUMN completion_tokens DROP NOT NULL;"))
+        conn.execute(text("ALTER TABLE llm_logs ALTER COLUMN cost_rub DROP NOT NULL;"))
+        conn.execute(text("ALTER TABLE llm_logs ALTER COLUMN decision TYPE TEXT;"))
         # Удаляем дублирующиеся одиночные индексы, покрытые составными
         conn.execute(text("DROP INDEX IF EXISTS ix_audit_projects_user_id;"))
         conn.execute(text("DROP INDEX IF EXISTS ix_llm_logs_project_id;"))
