@@ -349,6 +349,48 @@ class TestWebApiAuthAndProjects(unittest.TestCase):
         self.assertNotIn("sverka_tour_seen", app_js)
         self.assertIn("/api/auth/tour_seen", app_js)
 
+    def test_save_project_handles_missing_n_duplicates_and_bad_format(self):
+        """C5: /api/projects/save возвращает 400 при неверном формате или дублях n и подставляет порядковый номер при отсутствии n."""
+        self._login_test_user("api_test_c5_save@sverkasmet.ru")
+
+        # 1. Неверный формат (не-числовой risk и строка без обязательных полей) -> 400
+        res_bad_risk = self.client.post("/api/projects/save", json={
+            "title": "Bad risk",
+            "items": [{"n": 1, "vor": "Поз 1", "risk": "не число"}],
+        })
+        self.assertEqual(res_bad_risk.status_code, 400)
+        self.assertIn("error", res_bad_risk.get_json())
+
+        res_bad_shape = self.client.post("/api/projects/save", json={
+            "title": "Bad shape",
+            "items": [{"unexpected_key": 123}],
+        })
+        self.assertEqual(res_bad_shape.status_code, 400)
+
+        # 2. Дублирующийся n -> 400 (не 500 UniqueViolation)
+        res_dup = self.client.post("/api/projects/save", json={
+            "title": "Dup n",
+            "items": [
+                {"n": 1, "vor": "Поз 1", "s": "ok"},
+                {"n": 1, "vor": "Поз 2", "s": "diff"},
+            ],
+        })
+        self.assertEqual(res_dup.status_code, 400)
+        self.assertIn("error", res_dup.get_json())
+
+        # 3. Пропущенное n и risk=None -> 201, автонумерация 1, 2
+        res_ok = self.client.post("/api/projects/save", json={
+            "title": "Missing n ok",
+            "items": [
+                {"vor": "Поз 1", "s": "ok"},
+                {"vor": "Поз 2", "s": "diff", "risk": None},
+            ],
+        })
+        self.assertEqual(res_ok.status_code, 201)
+        pid = res_ok.get_json()["project"]["id"]
+        loaded = self.client.get(f"/api/projects/{pid}").get_json()["items"]
+        self.assertEqual([it["n"] for it in loaded], [1, 2])
+
 
 if __name__ == "__main__":
     unittest.main()
