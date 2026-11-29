@@ -243,65 +243,83 @@ class TestDatabaseAndProjects(unittest.TestCase):
             sess.close()
 
     def test_init_db_migrates_old_llm_logs_nullable_columns(self):
-        """C3: init_db снимает старые NOT NULL ограничения в llm_logs для prompt_tokens, completion_tokens, cost_rub."""
+        """C3: init_db снимает старые NOT NULL ограничения в llm_logs для prompt_tokens, completion_tokens, cost_rub во временной базе."""
         if not HAS_DB:
             self.skipTest("SQLAlchemy или db недоступны.")
-        from sqlalchemy import text
-        from db import SessionLocal, init_db, User, AuditProject, LLMLog
+        import psycopg2
+        from sqlalchemy import create_engine, text
+        from sqlalchemy.orm import sessionmaker
+        import db as db_mod
+        from db import Base, User, AuditProject, LLMLog
 
         try:
-            sess = SessionLocal()
-            sess.execute(text("SELECT 1"))
-            sess.close()
+            admin_conn = psycopg2.connect(
+                dbname="postgres", user=db_mod.DB_USER, password=db_mod.DB_PASS,
+                host=db_mod.DB_HOST, port=db_mod.DB_PORT
+            )
+            admin_conn.autocommit = True
         except Exception as e:
             self.skipTest(f"PostgreSQL недоступен: {e}")
 
-        # Эмулируем старую схему: ставим NOT NULL на поля llm_logs, затем проверяем, что init_db() это лечит
-        sess = SessionLocal()
-        uid = None
+        tmp_db = "sverka_c3_old_schema_tmp"
+        admin_cur = admin_conn.cursor()
+        admin_cur.execute(f"DROP DATABASE IF EXISTS {tmp_db} WITH (FORCE);")
+        admin_cur.execute(f"CREATE DATABASE {tmp_db};")
+
+        tmp_engine = create_engine(
+            "postgresql+psycopg2://",
+            creator=lambda: psycopg2.connect(
+                dbname=tmp_db, user=db_mod.DB_USER, password=db_mod.DB_PASS,
+                host=db_mod.DB_HOST, port=db_mod.DB_PORT
+            ),
+        )
+        orig_engine = db_mod.engine
+        orig_session_local = db_mod.SessionLocal
         try:
-            sess.execute(text("ALTER TABLE llm_logs ALTER COLUMN prompt_tokens SET NOT NULL;"))
-            sess.execute(text("ALTER TABLE llm_logs ALTER COLUMN completion_tokens SET NOT NULL;"))
-            sess.execute(text("ALTER TABLE llm_logs ALTER COLUMN cost_rub SET NOT NULL;"))
-            sess.commit()
-            sess.close()
+            # Создаём таблицы и принудительно ставим старую схему llm_logs (NOT NULL + varchar(100))
+            Base.metadata.create_all(bind=tmp_engine)
+            with tmp_engine.connect() as c:
+                c.execute(text("ALTER TABLE llm_logs ALTER COLUMN prompt_tokens SET NOT NULL;"))
+                c.execute(text("ALTER TABLE llm_logs ALTER COLUMN completion_tokens SET NOT NULL;"))
+                c.execute(text("ALTER TABLE llm_logs ALTER COLUMN cost_rub SET NOT NULL;"))
+                c.execute(text("ALTER TABLE llm_logs ALTER COLUMN decision TYPE character varying(100);"))
+                c.commit()
 
-            init_db()
+            # Запускаем init_db() на временной базе со старой схемой
+            db_mod.engine = tmp_engine
+            db_mod.SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=tmp_engine)
+            db_mod.init_db()
 
-            sess = SessionLocal()
-            u = User(email="c3_mig_test@sverkasmet.ru", password_hash="hash", full_name="C3 Mig Test", role="estimator")
-            sess.add(u)
-            sess.commit()
-            uid = u.id
-
-            p = AuditProject(user_id=uid, title="C3 Mig Project")
-            sess.add(p)
-            sess.commit()
-
-            log = LLMLog(
-                project_id=p.id,
-                vor_name="Поз 1",
-                decision="А" * 150,
-                confidence=0.9,
-                prompt_tokens=None,
-                completion_tokens=None,
-                cost_rub=None,
-            )
-            sess.add(log)
-            sess.commit()
-            self.assertIsNone(log.prompt_tokens)
-            self.assertIsNone(log.completion_tokens)
-            self.assertIsNone(log.cost_rub)
-        finally:
-            sess.rollback()
-            if uid is not None:
-                pids = [p.id for p in sess.query(AuditProject).filter_by(user_id=uid).all()]
-                if pids:
-                    sess.query(LLMLog).filter(LLMLog.project_id.in_(pids)).delete(synchronize_session=False)
-                    sess.query(AuditProject).filter(AuditProject.id.in_(pids)).delete(synchronize_session=False)
-                sess.query(User).filter_by(id=uid).delete(synchronize_session=False)
+            sess = db_mod.SessionLocal()
+            try:
+                u = User(email="c3_mig_test@sverkasmet.ru", password_hash="hash", full_name="C3 Mig Test", role="estimator")
+                sess.add(u)
                 sess.commit()
-            sess.close()
+                p = AuditProject(user_id=u.id, title="C3 Mig Project")
+                sess.add(p)
+                sess.commit()
+                log = LLMLog(
+                    project_id=p.id,
+                    vor_name="Поз 1",
+                    decision="А" * 150,
+                    confidence=0.9,
+                    prompt_tokens=None,
+                    completion_tokens=None,
+                    cost_rub=None,
+                )
+                sess.add(log)
+                sess.commit()
+                self.assertIsNone(log.prompt_tokens)
+                self.assertIsNone(log.completion_tokens)
+                self.assertIsNone(log.cost_rub)
+            finally:
+                sess.close()
+        finally:
+            db_mod.engine = orig_engine
+            db_mod.SessionLocal = orig_session_local
+            tmp_engine.dispose()
+            admin_cur.execute(f"DROP DATABASE IF EXISTS {tmp_db} WITH (FORCE);")
+            admin_conn.close()
 
 
 if __name__ == "__main__":
