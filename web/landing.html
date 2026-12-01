@@ -711,8 +711,6 @@
         <div class="nav-links">
           <a href="#terminal">Интерфейс</a>
           <a href="#comparison">Excel vs Платформа</a>
-          <a href="#calc">Калькулятор окупаемости</a>
-          <a href="#pricing">Тарифы</a>
           <a href="/login" id="nav-auth-btn" class="btn btn-primary">Вход в терминал →</a>
         </div>
       </nav>
@@ -728,10 +726,10 @@
           SmartMatcher v2 · Интеллектуальный аудит сметной документации
         </div>
         <h1>
-          Предотвращайте сметные переплаты <em>за 30 секунд</em> с расчётом финансовых рисков
+          Сверка ведомости объёмов работ со сметой с расчётом финансового риска
         </h1>
         <p>
-          Профессиональная платформа автоматического сопоставления ведомостей объёмов работ (ВОР) и локальных сметных расчётов (ЛСР по 421/пр). 100% выявление коллизий, масштабов единиц и скрытых расхождений.
+          Система сопоставляет позиции ведомости объёмов работ (ВОР) и локальной сметы (ЛСР), пересчитывает единицы измерения и показывает спорные строки для проверки и решения специалистом.
         </p>
         <div class="hero-actions">
           <a href="/login" class="btn btn-accent" style="font-size: 15px; padding: 12px 28px;">
@@ -758,7 +756,7 @@
               <span style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:4px; padding:3px 9px; font-size:12px; font-weight:500; color:#334155;">📁 ЛСР: ЛСР_Дворец_421пр.xlsx <b style="color:#1F3A5F;">(94 поз.)</b></span>
             </div>
             <div style="display:flex; align-items:center; gap:10px;">
-              <span style="font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#166534; background:#DCFCE7; border:1px solid #BBF7D0; border-radius:4px; padding:3px 8px; font-weight:600;">● PostgreSQL 17 Active</span>
+              <span style="font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:#166534; background:#DCFCE7; border:1px solid #BBF7D0; border-radius:4px; padding:3px 8px; font-weight:600;">PostgreSQL</span>
               <a href="/app" class="btn btn-primary" style="font-size:12px; padding:5px 14px; text-decoration:none;">Открыть терминал →</a>
             </div>
           </div>
@@ -823,7 +821,7 @@
                     <div class="t-code" style="color:#64748B;">ТЦ_63.4.00.00_54...</div>
                   </td>
                   <td class="t-code" style="padding:8px 8px; font-weight:600; color:#334155;">1.0 шт. → 1.0 шт.</td>
-                  <td style="padding:8px 8px;"><span class="badge b-ok" style="background:#DCFCE7; color:#166534; border:1px solid #BBF7D0; font-weight:600;">100% Точно</span></td>
+                  <td style="padding:8px 8px;"><span class="badge b-ok" style="background:#DCFCE7; color:#166534; border:1px solid #BBF7D0; font-weight:600;">Совпадение</span></td>
                   <td class="t-code" style="padding:8px 8px; color:#10B981; font-weight:600;">0 ₽</td>
                   <td style="text-align:center; padding:8px 6px;"><button style="border:none; background:none; cursor:pointer;">✓</button></td>
                 </tr>
@@ -839,7 +837,7 @@
                     <div class="t-code" style="color:#64748B;">ГЭСНм08-02-396-05</div>
                   </td>
                   <td class="t-code" style="padding:8px 8px; font-weight:600; color:#0284C7;">166 м → 1.66 (100 м)</td>
-                  <td style="padding:8px 8px;"><span class="badge b-ok" style="background:#E0F2FE; color:#0369A1; border:1px solid #BAE6FD; font-weight:600;">100% Пересчёт OK</span></td>
+                  <td style="padding:8px 8px;"><span class="badge b-ok" style="background:#E0F2FE; color:#0369A1; border:1px solid #BAE6FD; font-weight:600;">Пересчёт единиц</span></td>
                   <td class="t-code" style="padding:8px 8px; color:#10B981; font-weight:600;">0 ₽</td>
                   <td style="text-align:center; padding:8px 6px;"><button style="border:none; background:none; cursor:pointer;">✓</button></td>
                 </tr>
@@ -914,33 +912,21 @@
     </div>
   </section>
 
-  <!-- Metrics -->
+  <!-- Overview -->
   <section class="container">
     <div class="stats-bar">
-      <div class="stat-card">
-        <b>30 сек</b>
-        <span>Время сопоставления сметы на 500+ позиций</span>
-      </div>
-      <div class="stat-card">
-        <b>0.994</b>
-        <span>F1-Score точности гибридного сопоставления</span>
-      </div>
-      <div class="stat-card">
-        <b>100%</b>
-        <span>Охват масштабов единиц (100 м² $\leftrightarrow$ м², 1000 шт)</span>
-      </div>
-      <div class="stat-card">
-        <b>PostgreSQL</b>
-        <span>Централизованная база корпоративного аудита</span>
-      </div>
+      <div class="stat-card"><b>ВОР + ЛСР</b><span>Сопоставление строительной документации</span></div>
+      <div class="stat-card"><b>Позиции</b><span>Сопоставление наименований и объёмов</span></div>
+      <div class="stat-card"><b>Единицы</b><span>Пересчёт масштабов измерения</span></div>
+      <div class="stat-card"><b>PostgreSQL</b><span>Хранение данных проектов</span></div>
     </div>
   </section>
 
   <!-- Comparison: Manual vs SmartMatcher -->
   <section class="container" id="comparison">
     <div class="section-title">
-      <h2>Почему Excel вручную ведёт к убыткам строительного проекта?</h2>
-      <p>В сметах от 100 позиций человеческий фактор пропускает до 18% коллизий формулировок и параметров.</p>
+      <h2>Как система помогает сверять ВОР и ЛСР</h2>
+      <p>Система сопоставляет позиции, приводит единицы измерения к сопоставимому виду и выделяет строки, требующие проверки специалистом.</p>
     </div>
 
     <div class="diff-table-wrap">
@@ -954,19 +940,19 @@
         </thead>
         <tbody>
           <tr>
-            <td><b>Скорость проверки сметы</b></td>
-            <td>3–5 рабочих дней на объект из 300–500 позиций</td>
-            <td><b>30 секунд</b> — моментальный потоковый результат</td>
+            <td><b>Сопоставление позиций</b></td>
+            <td>Ручной поиск соответствующих строк в документах</td>
+            <td><b>Сопоставление позиций ВОР и ЛСР</b> с отображением результата
           </tr>
           <tr>
             <td><b>Скрытые расхождения параметров</b></td>
-            <td>Человек пропускает разницу толщин (50 мм vs 20 мм) и марок бетона (В20 vs В25)</td>
-            <td><b>Diff-подсветка слов</b> и автоматическая детекция коллизий</td>
+            <td>Различия приходится искать при чтении документов</td>
+            <td><b>Подсветка различий</b> в сопоставляемых наименованиях
           </tr>
           <tr>
             <td><b>Масштабы единиц (100 м², 1000 шт)</b></td>
-            <td>Сметчик пересчитывает вручную на калькуляторе; риск ошибок в 100 раз</td>
-            <td><b>Автоматическая нормализация</b> единиц по классификаторам РФ</td>
+            <td>Единицы измерения могут иметь разные масштабы</td>
+            <td><b>Пересчёт единиц измерения</b> перед сравнением объёмов
           </tr>
           <tr>
             <td><b>Оценка финансового ущерба</b></td>
@@ -976,57 +962,10 @@
           <tr>
             <td><b>Фиксация решений и архив</b></td>
             <td>Разрозненные файлы Excel с комментариями, теряющиеся в почте</td>
-            <td><b>База проектов в PostgreSQL 17</b> с протоколом разногласий</td>
+            <td><b>Хранение данных проектов</b> в PostgreSQL
           </tr>
         </tbody>
       </table>
-    </div>
-  </section>
-
-  <!-- ROI Calculator -->
-  <section class="container" id="calc">
-    <div class="calc-box">
-      <div class="calc-grid">
-        <div class="calc-title">
-          <h3>Калькулятор окупаемости для вашей компании</h3>
-          <p>Оцените прямой экономический эффект от внедрения автоматизированного аудита смет.</p>
-          
-          <div class="slider-group">
-            <label>
-              <span>Количество проверяемых смет в месяц:</span>
-              <span class="val" id="lbl-smets">10 смет</span>
-            </label>
-            <input type="range" id="rng-smets" min="1" max="50" value="10" oninput="updateRoiCalc()">
-          </div>
-
-          <div class="slider-group">
-            <label>
-              <span>Средняя сметная стоимость объекта:</span>
-              <span class="val" id="lbl-cost">80 млн ₽</span>
-            </label>
-            <input type="range" id="rng-cost" min="10" max="500" step="10" value="80" oninput="updateRoiCalc()">
-          </div>
-        </div>
-
-        <div class="calc-results">
-          <div class="c-res-item">
-            <b id="roi-hours">160 ч</b>
-            <span>Сэкономлено часов сметного отдела в месяц</span>
-          </div>
-          <div class="c-res-item">
-            <b id="roi-money">3.2 млн ₽</b>
-            <span>Предотвращено переплат от скрытых коллизий в месяц</span>
-          </div>
-          <div class="c-res-item">
-            <b>1-й день</b>
-            <span>Срок полной окупаемости подписки</span>
-          </div>
-          <div class="c-res-item">
-            <b>100%</b>
-            <span>Защита от необоснованных претензий подрядчиков</span>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1056,67 +995,14 @@
         <p>Самоконтроль перед передачей документации на экспертизу по Методике Минстроя РФ № 421/пр. Исключение формальных замечаний и возвратов.</p>
       </div>
     </div>
-  </section>
-
-  <!-- Pricing -->
-  <section class="container" id="pricing">
-    <div class="section-title">
-      <h2>Тарифные планы для строительных компаний</h2>
-      <p>Выберите подходящий формат развёртывания системы.</p>
-    </div>
-
-    <div class="pricing-grid">
-      <!-- Базовый -->
-      <div class="price-card">
-        <h4>Пилот / Эксперт</h4>
-        <div class="price-val">0 ₽ <small>/ пробный период</small></div>
-        <div class="price-desc">Для оценки алгоритмов на собственных сметах и небольших проектах.</div>
-        <ul class="price-features">
-          <li><span>✓</span> До 3 полных сверок в месяц</li>
-          <li><span>✓</span> Алгоритм SmartMatcher Core v2</li>
-          <li><span>✓</span> Выявление коллизий параметров</li>
-          <li><span>✓</span> Экспорт отчёта в CSV</li>
-        </ul>
-        <a href="/login" class="btn btn-outline" style="margin-top:auto; color:var(--ink); border-color:var(--line2);">Начать бесплатно</a>
-      </div>
-
-      <!-- Профессионал -->
-      <div class="price-card popular">
-        <span class="popular-tag">Выбор организаций</span>
-        <h4>Сметный отдел (Организация)</h4>
-        <div class="price-val">4 900 ₽ <small>/ месяц</small></div>
-        <div class="price-desc">Для сметных бюро, технического надзора и подрядных организаций.</div>
-        <ul class="price-features">
-          <li><span>✓</span> Безлимитное сопоставление смет</li>
-          <li><span>✓</span> Расчёт финансовых рисков в рублях</li>
-          <li><span>✓</span> Нормализация всех масштабов единиц</li>
-          <li><span>✓</span> Централизованная база PostgreSQL 17</li>
-          <li><span>✓</span> Экспорт акта разногласий</li>
-        </ul>
-        <a href="/login" class="btn btn-primary" style="margin-top:auto;">Подключить команду</a>
-      </div>
-
-      <!-- Enterprise -->
-      <div class="price-card">
-        <h4>Корпоративный / On-Premise</h4>
-        <div class="price-val">по запросу</div>
-        <div class="price-desc">Для закрытого контура девелоперов, госструктур и крупных холдингов.</div>
-        <ul class="price-features">
-          <li><span>✓</span> Развёртывание в изолированном контуре</li>
-          <li><span>✓</span> 100% конфиденциальность (без выхода в интернет)</li>
-          <li><span>✓</span> Интеграция с корпоративной базой и 1С</li>
-          <li><span>✓</span> Персональный менеджер и SLA 99.9%</li>
-        </ul>
-        <a href="mailto:contact@sverkasmet.ru" class="btn btn-outline" style="margin-top:auto; color:var(--ink); border-color:var(--line2);">Запросить КП</a>
-      </div>
-    </div>
+    <p style="margin:-36px 0 64px; text-align:center; color:var(--mut); font-size:13.5px;">Локальный режим: данные остаются на компьютере (облачный режим включается отдельно).</p>
   </section>
 
   <!-- Final CTA -->
   <section class="container">
     <div class="cta-banner">
       <h2>Готовы защитить бюджет вашего следующего объекта?</h2>
-      <p>Загрузите пару ведомости объёмов работ и сметы и получите полный аналитический отчёт уже через 30 секунд.</p>
+      <p>Загрузите ведомость объёмов работ и смету, чтобы сопоставить позиции, проверить расхождения и оценить финансовый риск.</p>
       <a href="/login" class="btn btn-accent" style="font-size:16px; padding:14px 32px;">
         Зарегистрироваться и провести аудит →
       </a>
@@ -1153,21 +1039,21 @@
       },
       {
         title: "Позиция #2: Панель-2-ПРО",
-        sim: "100% Точно",
+        sim: "Совпадение",
         vor: "Контроллер радиоканальных устройств Панель-2-ПРО (<b>1.0 шт.</b>)",
         lsr: "Контроллер радиоканальных устройств Панель-2-ПРО (<b>1.0 шт.</b>)",
-        status: "<b style=\"color:#166534;\">Точное совпадение:</b> наименование и физический объём полностью идентичны.",
+        status: "<b style=\"color:#166534;\">Совпадение по наименованию и объёму:</b> значения в демонстрационном примере совпадают.",
         risk: "0 ₽ (Риск отсутствует)",
-        desc: "Полная верификация 100%. Позиция осмечена корректно."
+        desc: "В демонстрационном примере наименование и объём совпадают; итоговую корректность позиции оценивает специалист."
       },
       {
         title: "Позиция #26: Короб кабельный",
-        sim: "100% Нормализация",
+        sim: "Пересчёт единиц",
         vor: "Короб кабельный 40х25 мм (<b>166.0 м</b>)",
         lsr: "Короба пластмассовые ГЭСНм08-02-396-05 (<b>1.66 100 м = 166 м</b>)",
-        status: "<b style=\"color:#0369A1;\">Автоматический пересчёт единиц:</b> масштаб 100 м ↔ м приведён модулем units.py без ошибок.",
+        status: "<b style=\"color:#0369A1;\">Пересчёт единиц:</b> масштаб 100 м ↔ м приведён к сопоставимому виду.",
         risk: "0 ₽ (Риск отсутствует)",
-        desc: "Алгоритм предотвратил ложное срабатывание деления 166 / 1.66 благодаря таблице строительных размерностей."
+        desc: "Объёмы приведены к сопоставимым единицам измерения с использованием таблицы строительных размерностей."
       },
       {
         title: "Позиция #78: Этикетка для кабеля",
