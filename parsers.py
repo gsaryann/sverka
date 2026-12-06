@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from typing import Optional, List, Dict, Any, Tuple
 import ast
 import operator
+import os
 import re
 import openpyxl
 
@@ -49,6 +50,8 @@ class Item:
     unit_price: Optional[float] = None     # Цена за единицу измерения в текущем уровне цен (Колонка 14 ЛСР 421/пр)
     total_price: Optional[float] = None    # Сметная стоимость позиции (Колонка 16 ЛСР 421/пр / «Всего по позиции»)
     base_price: Optional[float] = None     # Цена за единицу в базисном уровне цен (Колонка 12 ЛСР 421/пр)
+    page: int = 0                   # Номер страницы PDF или таблицы Word (0 для Excel)
+    source: str = ""                # Источник / имя файла документа
 
     def __post_init__(self):
         if not self.name_norm:
@@ -481,16 +484,29 @@ def _read(path: str, doc: str) -> List[Item]:
         wb.close()
 
 
+def _dispatch_read(path: str, doc: str) -> List[Item]:
+    """Выбирает парсер по расширению файла (.xlsx, .docx, .pdf)."""
+    ext = os.path.splitext(str(path))[1].lower()
+    if ext in (".xlsx", ".xlsm", ""):
+        return _read(path, doc)
+    if ext in (".docx", ".pdf"):
+        from parsers_docs import parse_doc
+        return parse_doc(path, doc)
+    raise ValueError(
+        f"Неподдерживаемый формат файла: {ext}. Поддерживаются .xlsx, .docx, .pdf."
+    )
+
+
 def parse_vor(path: str) -> List[Item]:
-    """Читает позиции ВОР из Excel с автоматическим определением структуры."""
+    """Читает позиции ВОР из Excel, Word (.docx) или PDF с автоматическим определением структуры."""
     _PARSE_WARNINGS.clear()
-    return _read(path, "VOR")
+    return _dispatch_read(path, "VOR")
 
 
 def parse_lsr(path: str) -> List[Item]:
-    """Читает позиции ЛСР из Excel с автоматическим определением структуры."""
+    """Читает позиции ЛСР из Excel, Word (.docx) или PDF с автоматическим определением структуры."""
     _PARSE_WARNINGS.clear()
-    items = _read(path, "LSR")
+    items = _dispatch_read(path, "LSR")
     for item in items:
         if item.unit_price is None:
             _PARSE_WARNINGS.append(dict(

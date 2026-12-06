@@ -83,7 +83,7 @@ def format_parsing_error(e: Exception) -> tuple[dict, int]:
                 f"(«Наименование работ / затрат», «Количество / Объём», «Единица измерения»)."
             ),
             'error_details': f"Обнаруженные листы в файле: {sheets}" if sheets else None,
-            'error_hint': "Убедитесь, что загружаете корректную ведомость объёмов работ (ВОР), дефектную ведомость или локальную смету (по Методике 421/пр) в формате .xlsx."
+            'error_hint': "Убедитесь, что загружаете корректную ведомость объёмов работ (ВОР), дефектную ведомость или локальную смету (по Методике 421/пр) в формате .xlsx, .docx или .pdf."
         }, 400
 
     if "Заголовки" in err_str and "позиции не распознаны" in err_str:
@@ -91,15 +91,32 @@ def format_parsing_error(e: Exception) -> tuple[dict, int]:
             'error': "Заголовки сметы найдены, но строки с работами не распознаны.",
             'error_title': "Строки с работами не распознаны",
             'error_message': "В таблице найдены заголовки колонок, но не удалось извлечь ни одной заполненной позиции работ с объёмами.",
-            'error_hint': "Проверьте, заполнены ли ячейки с наименованиями и количеством в загруженной таблице Excel."
+            'error_hint': "Проверьте, заполнены ли ячейки с наименованиями и количеством в загруженной таблице."
         }, 400
 
     if "InvalidFileException" in type(e).__name__ or "not a valid xlsx" in err_str.lower() or "zipfile" in err_str.lower():
         return {
-            'error': "Файл не является корректным документом Excel (.xlsx).",
+            'error': "Файл не является корректным документом (.xlsx, .docx, .pdf).",
             'error_title': "Некорректный формат файла",
-            'error_message': "Файл повреждён либо имеет неподдерживаемый формат (поддерживаются только файлы .xlsx).",
-            'error_hint': "Сохраните файл в Microsoft Excel как «Книга Excel (.xlsx)» и повторите загрузку."
+            'error_message': "Файл повреждён либо имеет неподдерживаемый формат (поддерживаются .xlsx, .docx, .pdf).",
+            'error_hint': "Сохраните файл в формате .xlsx, .docx или табличный .pdf с текстовым слоем и повторите загрузку."
+        }, 400
+
+    # Ожидаемые пользовательские ошибки валидации и разбора Word/PDF (никогда не 500 и без путей)
+    if isinstance(e, ValueError):
+        safe_msg = re.sub(r'[A-Za-z]:\\[^\s"\'()]+|/tmp/[^\s"\'()]+', '', err_str).strip()
+        if "скан" in safe_msg.lower() or "кодировк" in safe_msg.lower() or "распознавание" in safe_msg.lower():
+            return {
+                'error': safe_msg,
+                'error_title': "Требуется распознавание (OCR)",
+                'error_message': safe_msg,
+                'error_hint': "Загрузите документ в формате .xlsx, .docx или PDF с читаемым текстовым слоем."
+            }, 400
+        return {
+            'error': safe_msg or "Некорректный файл документа.",
+            'error_title': "Некорректный документ",
+            'error_message': safe_msg or "Не удалось обработать загруженный файл.",
+            'error_hint': "Поддерживаются файлы .xlsx, .docx и табличные .pdf с текстовым слоем."
         }, 400
 
     err_id = secrets.token_hex(4).upper()
@@ -256,6 +273,27 @@ def sanitize_formula(val: Any) -> Any:
     if isinstance(val, str) and val.startswith(('=', '+', '-', '@')):
         return "'" + val
     return val
+
+
+ALLOWED_UPLOAD_EXTENSIONS = {'.xlsx', '.docx', '.pdf'}
+
+
+def _save_uploaded_doc(file_storage, tmp_files_to_clean: List[Path]) -> Path:
+    """Проверяет расширение по белому списку, сохраняет загрузку во временный файл и проверяет zip-безопасность."""
+    filename = (getattr(file_storage, 'filename', None) or '').strip()
+    ext = Path(filename).suffix.lower() if filename else '.xlsx'
+    if ext not in ALLOWED_UPLOAD_EXTENSIONS:
+        raise ValueError(
+            f"Неподдерживаемый формат файла ({ext or 'без расширения'}). Поддерживаются .xlsx, .docx, .pdf."
+        )
+    tmp = tempfile.NamedTemporaryFile(delete=False, suffix=ext)
+    tmp_path = Path(tmp.name)
+    tmp_files_to_clean.append(tmp_path)
+    file_storage.save(tmp.name)
+    tmp.close()
+    if ext in ('.xlsx', '.docx'):
+        validate_xlsx_safety(tmp_path)
+    return tmp_path
 
 
 def validate_xlsx_safety(path: Path, max_uncompressed_bytes: int = 100 * 1024 * 1024) -> None:
@@ -449,12 +487,16 @@ def format_rows(results: List[Dict[str, Any]], vor: List[Item], lsr: List[Item],
         rows.append({
             'ВОР №': str(v.num) if v else '',
             'ВОР строка': v.row if v else (r.get('vor_row') or ''),
+            'ВОР страница': getattr(v, 'page', 0) if v else 0,
+            'ВОР источник': getattr(v, 'source', '') if v else '',
             'ВОР раздел': getattr(v, 'section', '') if v else '',
             'ВОР: наименование': v.name if v else '',
             'ВОР: единица': v.unit if v else '',
             'ВОР: количество': v.qty if v else '',
             'ЛСР №': str(l.num) if l else '',
             'ЛСР строка': l.row if l else (r.get('lsr_row') or ''),
+            'ЛСР страница': getattr(l, 'page', 0) if l else 0,
+            'ЛСР источник': getattr(l, 'source', '') if l else '',
             'ЛСР раздел': getattr(l, 'section', '') if l else '',
             'ЛСР шифр': l.code if l else '',
             'ЛСР: наименование': l.name if l else '',
@@ -534,22 +576,8 @@ def api_compare():
             file_v = request.files['vor']
             file_l = request.files['lsr']
 
-            tmp_v = tempfile.NamedTemporaryFile(delete=False, suffix=".xlsx")
-            tmp_files_to_clean.append(Path(tmp_v.name))
-            file_v.save(tmp_v.name)
-            tmp_v.close()
-
-            tmp_l = tempfile.NamedTemporaryFile(delete=False, suffix=".xlsx")
-            tmp_files_to_clean.append(Path(tmp_l.name))
-            file_l.save(tmp_l.name)
-            tmp_l.close()
-
-            vor_path = Path(tmp_v.name)
-            lsr_path = Path(tmp_l.name)
-
-            # Защита от zip-бомб
-            validate_xlsx_safety(vor_path)
-            validate_xlsx_safety(lsr_path)
+            vor_path = _save_uploaded_doc(file_v, tmp_files_to_clean)
+            lsr_path = _save_uploaded_doc(file_l, tmp_files_to_clean)
 
         if not vor_path.exists() or not lsr_path.exists():
             return jsonify({'error': 'Файлы документов не найдены'}), 404
@@ -688,22 +716,8 @@ def api_compare_stream():
             file_v = request.files['vor']
             file_l = request.files['lsr']
 
-            tmp_v = tempfile.NamedTemporaryFile(delete=False, suffix=".xlsx")
-            tmp_files_to_clean.append(Path(tmp_v.name))
-            file_v.save(tmp_v.name)
-            tmp_v.close()
-
-            tmp_l = tempfile.NamedTemporaryFile(delete=False, suffix=".xlsx")
-            tmp_files_to_clean.append(Path(tmp_l.name))
-            file_l.save(tmp_l.name)
-            tmp_l.close()
-
-            vor_path = Path(tmp_v.name)
-            lsr_path = Path(tmp_l.name)
-
-            # Защита от zip-бомб
-            validate_xlsx_safety(vor_path)
-            validate_xlsx_safety(lsr_path)
+            vor_path = _save_uploaded_doc(file_v, tmp_files_to_clean)
+            lsr_path = _save_uploaded_doc(file_l, tmp_files_to_clean)
 
         if not vor_path.exists() or not lsr_path.exists():
             for p in tmp_files_to_clean:

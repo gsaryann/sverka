@@ -12,18 +12,53 @@ from typing import Optional, Tuple
 DATA_DIR = Path(__file__).resolve().parent / "data"
 
 
+def _extract_doc_text_blob(path: Path) -> str:
+    """Извлекает текстовую шапку документа (.xlsx, .docx, .pdf) для классификации ВОР/ЛСР."""
+    ext = path.suffix.lower()
+    text = []
+    if ext in ('.xlsx', '.xlsm', ''):
+        from openpyxl import load_workbook
+        wb = load_workbook(path, read_only=True, data_only=True)
+        try:
+            for ws in wb.worksheets:
+                for row in ws.iter_rows(min_row=1, max_row=min(ws.max_row, 45), values_only=True):
+                    text.extend(str(v).lower().replace('ё', 'е') for v in row if v is not None)
+        finally:
+            wb.close()
+    elif ext == '.docx':
+        try:
+            import docx  # type: ignore
+            document = docx.Document(str(path))
+            for p in document.paragraphs[:40]:
+                if p.text:
+                    text.append(p.text.lower().replace('ё', 'е'))
+            for tbl in document.tables[:3]:
+                for row in tbl.rows[:10]:
+                    for cell in row.cells:
+                        if cell.text:
+                            text.append(cell.text.lower().replace('ё', 'е'))
+        except Exception:
+            return ''
+    elif ext == '.pdf':
+        try:
+            import pdfplumber  # type: ignore
+            with pdfplumber.open(str(path)) as pdf:
+                for page in pdf.pages[:5]:
+                    t = page.extract_text() or ''
+                    if t:
+                        text.append(t.lower().replace('ё', 'е'))
+        except Exception:
+            return ''
+    else:
+        return ''
+    return ' '.join(text)
+
+
 def _document_kind(path: Path) -> Optional[str]:
     """Определяет тип сметного документа (ВОР или ЛСР) по заголовкам и содержимому ячеек."""
-    from openpyxl import load_workbook
-    wb = load_workbook(path, read_only=True, data_only=True)
-    try:
-        text = []
-        for ws in wb.worksheets:
-            for row in ws.iter_rows(min_row=1, max_row=min(ws.max_row, 45), values_only=True):
-                text.extend(str(v).lower().replace('ё', 'е') for v in row if v is not None)
-    finally:
-        wb.close()
-    blob = ' '.join(text)
+    blob = _extract_doc_text_blob(path)
+    if not blob:
+        return None
     cleaned_blob = re.sub(r'№\s*(?:в\s*)?лср', '', blob)
 
     vor_score = 0
