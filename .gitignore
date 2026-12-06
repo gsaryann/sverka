@@ -36,5 +36,9 @@ results/*.png
 act_discrepancies*.xlsx
 sverka_results*.csv
 
+# Локальные рабочие/тестовые файлы заказчиков (не коммитить)
+scratch/
+
+
 
 
