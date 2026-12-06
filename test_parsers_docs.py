@@ -1,4 +1,6 @@
+import os
 import zipfile
+from pathlib import Path
 import pytest
 
 from parsers import Item, parse_vor, parse_lsr, get_parse_warnings
@@ -219,4 +221,202 @@ class TestDocxParser:
         monkeypatch.setattr(builtins, "__import__", fake_import)
         with pytest.raises(ValueError, match="Поддержка Word.*не установлена"):
             parse_vor(str(zpath))
+
+
+def _find_cyrillic_ttf() -> str | None:
+    candidates = [
+        r"C:\Windows\Fonts\arial.ttf",
+        r"C:\Windows\Fonts\times.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]
+    for p in candidates:
+        if os.path.exists(p):
+            return p
+    return None
+
+
+def _build_synthetic_vor_pdf(path: Path) -> None:
+    reportlab = pytest.importorskip("reportlab")
+    _ = reportlab
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import A4
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from reportlab.platypus import PageBreak, SimpleDocTemplate, Table, TableStyle
+
+    ttf = _find_cyrillic_ttf()
+    if not ttf:
+        pytest.skip("Нет системного TTF-шрифта с кириллицей для генерации PDF")
+    font_name = "TestCyrFont"
+    if font_name not in pdfmetrics.getRegisteredFontNames():
+        pdfmetrics.registerFont(TTFont(font_name, ttf))
+
+    doc = SimpleDocTemplate(str(path), pagesize=A4)
+    style = TableStyle([
+        ("FONTNAME", (0, 0), (-1, -1), font_name),
+        ("FONTSIZE", (0, 0), (-1, -1), 9),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.black),
+    ])
+    t1_data = [
+        ["№ п/п", "№ в ЛСР", "Наименование работ", "Ед. изм.", "Кол-во"],
+        ["1", "2", "3", "4", "5"],
+        ["Раздел 1. Демонтаж", "", "", "", ""],
+        ["1", "1", "Демонтаж ограждения", "м", "4,6"],
+        ["2", "2", "Разборка плитки", "м2", "12,5"],
+    ]
+    t2_data = [
+        ["1", "2", "3", "4", "5"],
+        ["3", "4", "Вывоз мусора строительного", "т", "0,5"],
+    ]
+    t1 = Table(t1_data, colWidths=[40, 50, 240, 55, 60])
+    t1.setStyle(TableStyle([
+        ("FONTNAME", (0, 0), (-1, -1), font_name),
+        ("FONTSIZE", (0, 0), (-1, -1), 9),
+        ("GRID", (0, 0), (-1, -1), 0.5, colors.black),
+        ("SPAN", (0, 2), (-1, 2)),
+    ]))
+    t2 = Table(t2_data, colWidths=[40, 50, 240, 55, 60])
+    t2.setStyle(style)
+    doc.build([t1, PageBreak(), t2])
+
+
+class TestPdfParser:
+    def test_pdf_synthetic_table_and_continuation(self, tmp_path):
+        pytest.importorskip("pdfplumber")
+        pdf_path = tmp_path / "vor_synth.pdf"
+        _build_synthetic_vor_pdf(pdf_path)
+
+        items = parse_vor(str(pdf_path))
+        assert len(items) == 3
+        assert [it.num for it in items] == ["1", "2", "3"]
+        assert [it.ref for it in items] == ["1", "2", "4"]
+        assert [it.page for it in items] == [1, 1, 2]
+        assert items[0].qty == pytest.approx(4.6)
+        assert items[0].unit == "м"
+        assert items[0].section == "Раздел 1. Демонтаж"
+        assert items[2].section == "Раздел 1. Демонтаж"
+        assert items[0].source == "vor_synth.pdf"
+
+    def test_pdf_scan_raises_friendly_value_error(self, tmp_path):
+        pytest.importorskip("pdfplumber")
+        pytest.importorskip("reportlab")
+        from PIL import Image
+        from reportlab.lib.pagesizes import A4
+        from reportlab.pdfgen import canvas
+
+        img_path = tmp_path / "scan.png"
+        Image.new("RGB", (100, 100), color="white").save(img_path)
+
+        pdf_path = tmp_path / "scan.pdf"
+        c = canvas.Canvas(str(pdf_path), pagesize=A4)
+        c.drawImage(str(img_path), 50, 400, width=400, height=300)
+        c.showPage()
+        c.save()
+
+        with pytest.raises(ValueError, match="скан|распознавание"):
+            parse_vor(str(pdf_path))
+
+    def test_pdf_garbled_encoding_raises_ocr_value_error(self, tmp_path):
+        pytest.importorskip("pdfplumber")
+        pytest.importorskip("reportlab")
+        from reportlab.lib.pagesizes import A4
+        from reportlab.pdfgen import canvas
+
+        pdf_path = tmp_path / "garbled.pdf"
+        c = canvas.Canvas(str(pdf_path), pagesize=A4)
+        # Имитация битого ToUnicode CMap как в первом наборе (#@8;>65=85...)
+        for y in range(750, 500, -20):
+            c.drawString(50, y, "#@8;>65=85 2 : 4>3>2>@C !;>6=K5 @01>BK 123.45 !#$%&*()")
+        c.showPage()
+        c.save()
+
+        with pytest.raises(ValueError, match="кодировк|скан|распознавание"):
+            parse_vor(str(pdf_path))
+
+    def test_pdf_plain_text_without_tables_raises_value_error(self, tmp_path):
+        pytest.importorskip("pdfplumber")
+        pytest.importorskip("reportlab")
+        from reportlab.lib.pagesizes import A4
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+        from reportlab.pdfgen import canvas
+
+        ttf = _find_cyrillic_ttf()
+        if not ttf:
+            pytest.skip("Нет системного TTF-шрифта с кириллицей")
+        font_name = "TestCyrFont"
+        if font_name not in pdfmetrics.getRegisteredFontNames():
+            pdfmetrics.registerFont(TTFont(font_name, ttf))
+
+        pdf_path = tmp_path / "plain_text.pdf"
+        c = canvas.Canvas(str(pdf_path), pagesize=A4)
+        c.setFont(font_name, 11)
+        c.drawString(50, 750, "Пояснительная записка к проекту капитального ремонта здания.")
+        c.drawString(50, 730, "Работы выполняются в соответствии со строительными нормами и правилами.")
+        c.showPage()
+        c.save()
+
+        with pytest.raises(ValueError, match="таблиц|заголовк"):
+            parse_vor(str(pdf_path))
+
+    def test_pdf_corrupt_file_raises_value_error(self, tmp_path):
+        pytest.importorskip("pdfplumber")
+        bad = tmp_path / "corrupt.pdf"
+        bad.write_bytes(b"%PDF-1.4\nnot a valid pdf body")
+        with pytest.raises(ValueError, match="PDF|поврежд"):
+            parse_vor(str(bad))
+
+    def test_pdf_page_limit_exceeded(self, tmp_path, monkeypatch):
+        pytest.importorskip("pdfplumber")
+        import parsers_docs
+
+        pdf_path = tmp_path / "two_pages.pdf"
+        _build_synthetic_vor_pdf(pdf_path)
+
+        monkeypatch.setattr(parsers_docs, "MAX_PDF_PAGES", 1)
+        with pytest.raises(ValueError, match="страниц"):
+            parse_vor(str(pdf_path))
+
+    def test_pdf_missing_dependency_message(self, tmp_path, monkeypatch):
+        import builtins
+
+        real_import = builtins.__import__
+
+        def fake_import(name, *args, **kwargs):
+            if name == "pdfplumber":
+                raise ImportError("No module named 'pdfplumber'")
+            return real_import(name, *args, **kwargs)
+
+        fake_pdf = tmp_path / "any.pdf"
+        fake_pdf.write_bytes(b"%PDF-1.4\n")
+
+        monkeypatch.setattr(builtins, "__import__", fake_import)
+        with pytest.raises(ValueError, match="Поддержка PDF.*не установлена"):
+            parse_vor(str(fake_pdf))
+
+    def test_pdf_vladivostok_real_sample(self):
+        pytest.importorskip("pdfplumber")
+        vl_pdf = Path(__file__).resolve().parent / "scratch" / "kits" / "vladivostok" / "Раздел_ПД_№12_05_2026-ПД.СМ.ВОР_дог.189.pdf"
+        if not vl_pdf.exists():
+            pytest.skip("Локальный образец Владивостока отсутствует в scratch/kits/vladivostok/")
+
+        items = parse_vor(str(vl_pdf))
+        assert len(items) == 30
+        assert [it.num for it in items] == [str(i) for i in range(1, 31)]
+        refs = [int(it.ref) for it in items]
+        assert min(refs) == 1 and max(refs) == 47
+        assert len(set(refs)) == 30
+        # Позиция 1: Демонтаж ограждения входной группы — 4,6 м (стр. 4)
+        assert items[0].qty == pytest.approx(4.6)
+        assert items[0].unit == "м"
+        assert items[0].page == 4
+        # Позиция 4: Перевозка строительного мусора — 0,025284 1т груза (стр. 4)
+        assert items[3].qty == pytest.approx(0.025284)
+        assert items[3].unit == "1т груза"
+        assert items[3].page == 4
+        # Позиция 19 находится на странице 5 (продолжение таблицы)
+        assert items[18].num == "19"
+        assert items[18].page == 5
+
 

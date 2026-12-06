@@ -440,5 +440,104 @@ def parse_docx(path: str, doc: str = "VOR") -> List[Item]:
     return parse_tables(extracted_tables, doc=doc, source=source)
 
 
+_CYR_RE = re.compile(r"[А-Яа-яЁё]")
+
+
+def _clean_pdf_table(raw_table: Sequence[Sequence[Optional[str]]]) -> List[List[str]]:
+    """Приводит ячейки таблицы pdfplumber к чистым строкам (переносы -> пробелы)."""
+    cleaned: List[List[str]] = []
+    for row in raw_table:
+        if not row:
+            continue
+        vals = [_s(cell) for cell in row]
+        if any(vals):
+            cleaned.append(vals)
+    return cleaned
+
+
 def parse_pdf(path: str, doc: str = "VOR") -> List[Item]:
-    raise NotImplementedError("parse_pdf будет реализован в Задаче 3")
+    """Читает табличные ВОР/ЛСР из PDF с текстовым слоем (без OCR)."""
+    try:
+        import pdfplumber  # type: ignore
+    except ImportError as exc:
+        raise ValueError(
+            "Поддержка PDF (.pdf) не установлена. Установите пакет pdfplumber."
+        ) from exc
+
+    source = os.path.basename(str(path))
+    started = time.monotonic()
+
+    try:
+        pdf = pdfplumber.open(path)
+    except Exception as exc:
+        raise ValueError(
+            "Не удалось открыть PDF-файл: файл повреждён или имеет неподдерживаемый формат."
+        ) from exc
+
+    extracted_tables: List[Tuple[int, List[List[str]]]] = []
+    total_nonspace = 0
+    total_cyr = 0
+    pages_with_images = 0
+
+    try:
+        num_pages = len(pdf.pages)
+        if num_pages == 0:
+            raise ValueError("PDF-документ не содержит страниц.")
+        if num_pages > MAX_PDF_PAGES:
+            raise ValueError(
+                f"Слишком много страниц в PDF ({num_pages} > {MAX_PDF_PAGES}). Разбейте документ на части."
+            )
+
+        for page_idx, page in enumerate(pdf.pages, start=1):
+            if time.monotonic() - started > PDF_PARSE_TIMEOUT_SEC:
+                raise ValueError("Превышено допустимое время разбора PDF-документа.")
+
+            if page.images:
+                pages_with_images += 1
+
+            raw_text = page.extract_text() or ""
+            nonspace = re.sub(r"\s+", "", raw_text)
+            total_nonspace += len(nonspace)
+            total_cyr += len(_CYR_RE.findall(raw_text))
+
+            # Фильтруем повёрнутые символы штампов (upright=False), чтобы не засорять таблицы
+            try:
+                work_page = page.filter(
+                    lambda obj: obj.get("object_type") != "char" or obj.get("upright", True)
+                )
+            except Exception:
+                work_page = page
+
+            raw_tables = work_page.extract_tables() or []
+            if not raw_tables and len(nonspace) >= 20:
+                raw_tables = work_page.extract_tables(
+                    {"vertical_strategy": "text", "horizontal_strategy": "text"}
+                ) or []
+
+            for tbl in raw_tables:
+                cleaned = _clean_pdf_table(tbl)
+                if cleaned:
+                    extracted_tables.append((page_idx, cleaned))
+    finally:
+        pdf.close()
+
+    # Проверка 1: растровый скан без текстового слоя
+    if total_nonspace < 20 and pages_with_images > 0:
+        raise ValueError(
+            "Похоже, это скан без текстового слоя. Распознавание сканов пока не поддерживается."
+        )
+
+    # Проверка 2: текстовый слой есть, но кодировка битая (почти нет кириллицы)
+    if total_nonspace >= 50 and (total_cyr / total_nonspace) < MIN_CYRILLIC_RATIO:
+        raise ValueError(
+            "Похоже, текст в PDF не читается (повреждённая кодировка шрифтов или скан). "
+            "Распознавание сканов пока не поддерживается."
+        )
+
+    if not extracted_tables:
+        raise ValueError(
+            f"В PDF-документе ({source}) не найдено таблиц для разбора {doc}. "
+            "Поддерживаются только табличные PDF с текстовым слоем."
+        )
+
+    return parse_tables(extracted_tables, doc=doc, source=source)
