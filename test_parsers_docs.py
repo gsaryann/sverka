@@ -1,3 +1,4 @@
+import io
 import os
 import zipfile
 from pathlib import Path
@@ -418,5 +419,167 @@ class TestPdfParser:
         # Позиция 19 находится на странице 5 (продолжение таблицы)
         assert items[18].num == "19"
         assert items[18].page == 5
+
+
+def _build_synthetic_docx(path: Path, *, title: str, is_lsr: bool = False) -> None:
+    docx = pytest.importorskip("docx")
+    doc = docx.Document()
+    doc.add_paragraph(title)
+    if is_lsr:
+        t = doc.add_table(rows=3, cols=5)
+        headers = ["№ п/п", "Обоснование", "Наименование работ и затрат", "Ед. изм.", "Количество"]
+        for c, h in enumerate(headers):
+            t.cell(0, c).text = h
+        t.cell(1, 0).text = "1"
+        t.cell(1, 1).text = "ГЭСН01-01-001"
+        t.cell(1, 2).text = "Демонтаж ограждения"
+        t.cell(1, 3).text = "м"
+        t.cell(1, 4).text = "4,6"
+        t.cell(2, 0).text = "2"
+        t.cell(2, 1).text = "ГЭСН01-01-002"
+        t.cell(2, 2).text = "Разборка плитки"
+        t.cell(2, 3).text = "м2"
+        t.cell(2, 4).text = "12,5"
+    else:
+        t = doc.add_table(rows=3, cols=5)
+        headers = ["№ п/п", "№ в ЛСР", "Наименование работ", "Ед. изм.", "Кол-во"]
+        for c, h in enumerate(headers):
+            t.cell(0, c).text = h
+        t.cell(1, 0).text = "1"
+        t.cell(1, 1).text = "1"
+        t.cell(1, 2).text = "Демонтаж ограждения"
+        t.cell(1, 3).text = "м"
+        t.cell(1, 4).text = "4,6"
+        t.cell(2, 0).text = "2"
+        t.cell(2, 1).text = "2"
+        t.cell(2, 2).text = "Разборка плитки"
+        t.cell(2, 3).text = "м2"
+        t.cell(2, 4).text = "12,5"
+    doc.save(str(path))
+
+
+class TestWebApiDocUpload:
+    @pytest.fixture
+    def auth_client(self):
+        from web.web_app import app
+
+        app.config["TESTING"] = True
+        with app.test_client() as client:
+            with client.session_transaction() as sess:
+                sess["user_id"] = 1
+                sess["role"] = "lead"
+            yield client
+
+    def test_doc_validation_supports_docx_and_pdf(self, tmp_path):
+        from doc_validation import _document_kind
+
+        vor_docx = tmp_path / "vor.docx"
+        lsr_docx = tmp_path / "lsr.docx"
+        _build_synthetic_docx(vor_docx, title="Ведомость объемов работ", is_lsr=False)
+        _build_synthetic_docx(lsr_docx, title="Локальный сметный расчет", is_lsr=True)
+
+        assert _document_kind(vor_docx) == "vor"
+        assert _document_kind(lsr_docx) == "lsr"
+
+        pytest.importorskip("pdfplumber")
+        vor_pdf = tmp_path / "vor.pdf"
+        _build_synthetic_vor_pdf(vor_pdf)
+        # Синтетический PDF не содержит заголовка 'Ведомость объемов работ', главное — не падает с ошибкой openpyxl
+        assert _document_kind(vor_pdf) in (None, "vor")
+
+    def test_api_compare_accepts_docx_and_pdf_and_returns_page_source(self, auth_client, tmp_path):
+        pytest.importorskip("pdfplumber")
+        vor_pdf = tmp_path / "vor_test.pdf"
+        lsr_docx = tmp_path / "lsr_test.docx"
+        _build_synthetic_vor_pdf(vor_pdf)
+        _build_synthetic_docx(lsr_docx, title="Локальный сметный расчет", is_lsr=True)
+
+        resp = auth_client.post(
+            "/api/compare",
+            data={
+                "vor": (io.BytesIO(vor_pdf.read_bytes()), "vor_test.pdf"),
+                "lsr": (io.BytesIO(lsr_docx.read_bytes()), "lsr_test.docx"),
+                "mode": "algo",
+            },
+            content_type="multipart/form-data",
+        )
+        assert resp.status_code == 200, resp.get_json()
+        data = resp.get_json()
+        assert data["rows"], "Ожидались строки результата сверки"
+        first = data["rows"][0]
+        assert first["ВОР страница"] == 1
+        assert "ВОР источник" in first
+        assert first["ЛСР страница"] == 1
+        assert "ЛСР источник" in first
+
+    def test_api_compare_rejects_disallowed_extension(self, auth_client):
+        resp = auth_client.post(
+            "/api/compare",
+            data={
+                "vor": (io.BytesIO(b"plain text"), "notes.txt"),
+                "lsr": (io.BytesIO(b"plain text"), "lsr.doc"),
+                "mode": "algo",
+            },
+            content_type="multipart/form-data",
+        )
+        assert resp.status_code == 400
+        body = resp.get_json()
+        assert "формат" in (body.get("error", "") + body.get("error_message", "")).lower()
+
+    def test_api_compare_scan_pdf_returns_400_without_traceback(self, auth_client, tmp_path):
+        pytest.importorskip("pdfplumber")
+        pytest.importorskip("reportlab")
+        from PIL import Image
+        from reportlab.lib.pagesizes import A4
+        from reportlab.pdfgen import canvas
+
+        img_path = tmp_path / "s.png"
+        Image.new("RGB", (80, 80), color="white").save(img_path)
+        scan_pdf = tmp_path / "scan.pdf"
+        c = canvas.Canvas(str(scan_pdf), pagesize=A4)
+        c.drawImage(str(img_path), 50, 400, width=300, height=200)
+        c.showPage()
+        c.save()
+
+        lsr_docx = tmp_path / "lsr.docx"
+        _build_synthetic_docx(lsr_docx, title="Локальный сметный расчет", is_lsr=True)
+
+        resp = auth_client.post(
+            "/api/compare",
+            data={
+                "vor": (io.BytesIO(scan_pdf.read_bytes()), "scan.pdf"),
+                "lsr": (io.BytesIO(lsr_docx.read_bytes()), "lsr.docx"),
+                "mode": "algo",
+            },
+            content_type="multipart/form-data",
+        )
+        assert resp.status_code == 400
+        text_resp = str(resp.get_json())
+        assert "скан" in text_resp.lower() or "распознавание" in text_resp.lower()
+        assert "Traceback" not in text_resp
+        assert "C:\\" not in text_resp
+
+    def test_api_compare_corrupt_docx_returns_400_without_500(self, auth_client, tmp_path):
+        lsr_docx = tmp_path / "lsr.docx"
+        _build_synthetic_docx(lsr_docx, title="Локальный сметный расчет", is_lsr=True)
+
+        resp = auth_client.post(
+            "/api/compare",
+            data={
+                "vor": (io.BytesIO(b"corrupt docx bytes"), "broken.docx"),
+                "lsr": (io.BytesIO(lsr_docx.read_bytes()), "lsr.docx"),
+                "mode": "algo",
+            },
+            content_type="multipart/form-data",
+        )
+        assert resp.status_code == 400
+        text_resp = str(resp.get_json())
+        assert "Traceback" not in text_resp
+
+    def test_index_html_accept_attribute(self):
+        html = (Path(__file__).resolve().parent / "web" / "index.html").read_text(encoding="utf-8")
+        assert 'id="f-vor" accept=".xlsx,.docx,.pdf"' in html
+        assert 'id="f-lsr" accept=".xlsx,.docx,.pdf"' in html
+
 
 

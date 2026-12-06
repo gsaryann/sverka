@@ -846,7 +846,7 @@ function showErrorModal(data) {
   } else {
     detBox.style.display = 'none';
   }
-  $('#err-modal-hint').textContent = data.error_hint || 'Убедитесь, что загружаете корректную ведомость объёмов работ (ВОР) и смету (по Методике 421/пр) в формате .xlsx.';
+  $('#err-modal-hint').textContent = data.error_hint || 'Убедитесь, что загружаете корректную ведомость объёмов работ (ВОР) и смету (по Методике 421/пр) в формате .xlsx, .docx или .pdf.';
   m.classList.add('on');
 
   // Дублируем понятное предупреждение прямо внутри модального окна выбора файлов #mUp,
