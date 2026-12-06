@@ -398,7 +398,7 @@ class TestPdfParser:
 
     def test_pdf_vladivostok_real_sample(self):
         pytest.importorskip("pdfplumber")
-        vl_pdf = Path(__file__).resolve().parent / "scratch" / "kits" / "vladivostok" / "Раздел_ПД_№12_05_2026-ПД.СМ.ВОР_дог.189.pdf"
+        vl_pdf = Path(__file__).resolve().parent.parent / "scratch" / "kits" / "vladivostok" / "Раздел_ПД_№12_05_2026-ПД.СМ.ВОР_дог.189.pdf"
         if not vl_pdf.exists():
             pytest.skip("Локальный образец Владивостока отсутствует в scratch/kits/vladivostok/")
 
@@ -577,7 +577,7 @@ class TestWebApiDocUpload:
         assert "Traceback" not in text_resp
 
     def test_index_html_accept_attribute(self):
-        html = (Path(__file__).resolve().parent / "web" / "index.html").read_text(encoding="utf-8")
+        html = (Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(encoding="utf-8")
         assert 'id="f-vor" accept=".xlsx,.docx,.pdf"' in html
         assert 'id="f-lsr" accept=".xlsx,.docx,.pdf"' in html
 

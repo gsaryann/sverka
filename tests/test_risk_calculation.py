@@ -5,7 +5,7 @@ import match
 import units
 from risk import calculate_item_risk
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 class TestRiskCalculationAndUnits(unittest.TestCase):
     def test_unit_multiplier_100m_risk_zero(self):

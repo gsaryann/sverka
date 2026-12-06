@@ -199,8 +199,8 @@ class TestRule3WorkVsMaterialTiebreak:
 
 class TestVladivostokEightCases:
     def test_vladivostok_eight_known_cases_improved(self):
-        vl_pdf = Path(__file__).resolve().parent / "scratch" / "kits" / "vladivostok" / "Раздел_ПД_№12_05_2026-ПД.СМ.ВОР_дог.189.pdf"
-        vl_xlsx = Path(__file__).resolve().parent / "scratch" / "kits" / "vladivostok" / "Раздел_ПД_№12_05_2026-ПД.СМ.xlsx"
+        vl_pdf = Path(__file__).resolve().parent.parent / "scratch" / "kits" / "vladivostok" / "Раздел_ПД_№12_05_2026-ПД.СМ.ВОР_дог.189.pdf"
+        vl_xlsx = Path(__file__).resolve().parent.parent / "scratch" / "kits" / "vladivostok" / "Раздел_ПД_№12_05_2026-ПД.СМ.xlsx"
         if not vl_pdf.exists() or not vl_xlsx.exists():
             pytest.skip("Локальные файлы Владивостока отсутствуют в scratch/kits/vladivostok/")
 

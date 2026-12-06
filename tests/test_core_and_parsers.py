@@ -13,7 +13,7 @@ import units
 import llm_resolver
 import match
 
-ROOT_DIR = Path(__file__).resolve().parent
+ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 
 class TestCoreAndParsers(unittest.TestCase):

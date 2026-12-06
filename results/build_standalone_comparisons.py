@@ -21,8 +21,9 @@ with open(root / "web" / "app.js", "r", encoding="utf-8") as f:
 
 # 2. Get real 86 rows
 import sys
-if str(root) not in sys.path:
-    sys.path.insert(0, str(root))
+for _p in (root / "src", root):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from parsers import parse_vor, parse_lsr
 import match

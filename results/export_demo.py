@@ -9,8 +9,9 @@ from pathlib import Path
 import openpyxl
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
+for _p in (ROOT_DIR / "src", ROOT_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from parsers import parse_vor, parse_lsr
 import match

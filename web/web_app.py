@@ -25,8 +25,9 @@ from typing import List, Dict, Any, Tuple, Optional
 # Автоматическое подключение корневой папки проекта в sys.path ДО любых локальных импортов
 WEB_DIR = Path(__file__).resolve().parent
 ROOT_DIR = WEB_DIR.parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
+for _p in (ROOT_DIR / "src", ROOT_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 import zipfile
 import secrets
