@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import os
 import re
+import time
+import zipfile
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from parsers import (
@@ -349,8 +351,93 @@ def parse_doc(path: str, doc: str = "VOR") -> List[Item]:
     )
 
 
+# Защитные лимиты
+MAX_DOCX_UNCOMPRESSED_BYTES: int = 100 * 1024 * 1024  # 100 МБ в распакованном виде
+MAX_PDF_PAGES: int = 200
+PDF_PARSE_TIMEOUT_SEC: float = 60.0
+MIN_CYRILLIC_RATIO: float = 0.15
+
+
+def _validate_docx_archive(path: str) -> None:
+    """Проверяет целостность zip-архива .docx и защищает от zip-бомб."""
+    if not zipfile.is_zipfile(path):
+        raise ValueError(
+            "Файл не является корректным документом Word (.docx) или повреждён."
+        )
+    total_size = 0
+    try:
+        with zipfile.ZipFile(path, "r") as zf:
+            for info in zf.infolist():
+                total_size += info.file_size
+                if total_size > MAX_DOCX_UNCOMPRESSED_BYTES:
+                    raise ValueError(
+                        "Документ Word (.docx) превышает допустимый размер в распакованном виде (защита от zip-бомбы)."
+                    )
+    except zipfile.BadZipFile as exc:
+        raise ValueError(
+            "Документ Word (.docx) повреждён и не может быть прочитан."
+        ) from exc
+
+
+def _extract_docx_cell_text(cell) -> str:
+    """Извлекает текст ячейки Word, склеивая абзацы через пробел."""
+    parts = [_s(p.text) for p in cell.paragraphs]
+    return " ".join(p for p in parts if p).strip()
+
+
 def parse_docx(path: str, doc: str = "VOR") -> List[Item]:
-    raise NotImplementedError("parse_docx будет реализован в Задаче 2")
+    """Читает таблицы ВОР/ЛСР из документа Word (.docx)."""
+    _validate_docx_archive(path)
+    try:
+        import docx  # type: ignore
+    except ImportError as exc:
+        raise ValueError(
+            "Поддержка Word (.docx) не установлена. Установите пакет python-docx."
+        ) from exc
+
+    try:
+        document = docx.Document(path)
+    except Exception as exc:
+        raise ValueError(
+            "Не удалось открыть документ Word (.docx): файл повреждён или имеет неподдерживаемый формат."
+        ) from exc
+
+    source = os.path.basename(str(path))
+    extracted_tables: List[Tuple[int, List[List[str]]]] = []
+
+    for tbl_idx, table in enumerate(document.tables, start=1):
+        matrix: List[List[str]] = []
+        nested_warned = False
+        for row_idx, row in enumerate(table.rows, start=1):
+            row_vals: List[str] = []
+            prev_tc = None
+            for cell in row.cells:
+                if cell.tables and not nested_warned:
+                    _PARSE_WARNINGS.append(
+                        dict(
+                            doc=doc,
+                            sheet=f"табл. {tbl_idx}",
+                            row=row_idx,
+                            text="",
+                            reason="обнаружена вложенная таблица в ячейке Word (пропущена)",
+                        )
+                    )
+                    nested_warned = True
+                if cell._tc is prev_tc:
+                    row_vals.append("")
+                else:
+                    row_vals.append(_extract_docx_cell_text(cell))
+                    prev_tc = cell._tc
+            matrix.append(row_vals)
+        if matrix:
+            extracted_tables.append((tbl_idx, matrix))
+
+    if not extracted_tables:
+        raise ValueError(
+            f"В документе Word ({source}) не найдено таблиц для разбора {doc}."
+        )
+
+    return parse_tables(extracted_tables, doc=doc, source=source)
 
 
 def parse_pdf(path: str, doc: str = "VOR") -> List[Item]:
