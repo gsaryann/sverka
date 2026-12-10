@@ -9,7 +9,7 @@ import hashlib
 from pathlib import Path
 from typing import Optional, Tuple
 
-DATA_DIR = Path(__file__).resolve().parent / "data"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
 
 def _extract_doc_text_blob(path: Path) -> str:

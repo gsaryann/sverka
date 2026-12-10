@@ -21,7 +21,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import declarative_base, sessionmaker, relationship, scoped_session
 
 # Загрузка настроек из .env
-load_dotenv(Path(__file__).parent / ".env")
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 # Режим окружения: development / production
 def is_production() -> bool:

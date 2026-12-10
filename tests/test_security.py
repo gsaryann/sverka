@@ -219,7 +219,7 @@ class TestWebLayerSecurity(unittest.TestCase):
 
     def test_demo_account_blocked_in_production_and_no_login_button(self):
         """2.6: В login.html отсутствует кнопка автовхода demo, а в production demo заблокирован (403)."""
-        login_html_path = Path(__file__).resolve().parent / "web" / "login.html"
+        login_html_path = Path(__file__).resolve().parent.parent / "web" / "login.html"
         if login_html_path.exists():
             html_text = login_html_path.read_text(encoding="utf-8")
             self.assertNotIn("demo@sverkasmet.ru", html_text, "Кнопка демо-входа с паролем не должна присутствовать в login.html")
@@ -335,8 +335,8 @@ class TestWebLayerSecurity(unittest.TestCase):
             sess['user_email'] = 'test_local@sverkasmet.ru'
             sess['user_role'] = 'user'
 
-        vor_path = Path(__file__).parent / "data" / "ВОР.xlsx"
-        lsr_path = Path(__file__).parent / "data" / "ЛСР.xlsx"
+        vor_path = Path(__file__).resolve().parent.parent / "data" / "ВОР.xlsx"
+        lsr_path = Path(__file__).resolve().parent.parent / "data" / "ЛСР.xlsx"
         with patch.dict(os.environ, {"LOCAL_LLM_BASE_URL": "http://127.0.0.1:59999/v1"}), \
              open(vor_path, "rb") as f_v, open(lsr_path, "rb") as f_l:
             data = {
@@ -373,8 +373,8 @@ class TestWebLayerSecurity(unittest.TestCase):
                 sess['user_email'] = 'test_local@sverkasmet.ru'
                 sess['user_role'] = 'user'
 
-            vor_path = Path(__file__).parent / "data" / "ВОР.xlsx"
-            lsr_path = Path(__file__).parent / "data" / "ЛСР.xlsx"
+            vor_path = Path(__file__).resolve().parent.parent / "data" / "ВОР.xlsx"
+            lsr_path = Path(__file__).resolve().parent.parent / "data" / "ЛСР.xlsx"
             with patch.dict(os.environ, {
                 "LOCAL_LLM_BASE_URL": f"http://127.0.0.1:{port}/v1",
                 "LOCAL_LLM_MODEL": "qwen2.5:7b-instruct"
@@ -418,8 +418,8 @@ class TestWebLayerSecurity(unittest.TestCase):
                 sess['user_email'] = 'test_local@sverkasmet.ru'
                 sess['user_role'] = 'user'
 
-            vor_path = Path(__file__).parent / "data" / "ВОР.xlsx"
-            lsr_path = Path(__file__).parent / "data" / "ЛСР.xlsx"
+            vor_path = Path(__file__).resolve().parent.parent / "data" / "ВОР.xlsx"
+            lsr_path = Path(__file__).resolve().parent.parent / "data" / "ЛСР.xlsx"
             with patch.dict(os.environ, {
                 "LOCAL_LLM_BASE_URL": f"http://127.0.0.1:{port}/v1",
                 "LOCAL_LLM_MODEL": "qwen2.5:7b-instruct"
@@ -455,8 +455,8 @@ class TestWebLayerSecurity(unittest.TestCase):
             sess['user_email'] = 'test_ping@sverkasmet.ru'
             sess['user_role'] = 'user'
 
-        vor_path = Path(__file__).parent / "data" / "ВОР.xlsx"
-        lsr_path = Path(__file__).parent / "data" / "ЛСР.xlsx"
+        vor_path = Path(__file__).resolve().parent.parent / "data" / "ВОР.xlsx"
+        lsr_path = Path(__file__).resolve().parent.parent / "data" / "ЛСР.xlsx"
         with patch("llm_resolver.make_client", return_value=object()), \
              patch("llm_resolver.resolve", side_effect=slow_resolve), \
              open(vor_path, "rb") as f_v, open(lsr_path, "rb") as f_l:

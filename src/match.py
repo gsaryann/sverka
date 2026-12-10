@@ -2,7 +2,12 @@
 
 Архитектура:
 1. Candidate Generation: лексический поиск Top-K кандидатов (n-граммы + токенный скоринг).
-2. Feature Scoring: независимый расчет признаков (текст, характеристики, единицы, объем).
+2. Feature Scoring: независимый расчет признаков (текст, характеристики, единицы, объем)
+   с тремя настраиваемыми правилами «работа vs материал»:
+   - ENABLE_RULE_UNIT_PRIORITY: мягкий штраф несовместимым единицам измерения;
+   - ENABLE_RULE_CODE_NOTE: учёт примечания из колонки «Обоснование» (Item.code);
+   - ENABLE_RULE_WORK_VS_MATERIAL: тай-брейк в пользу расценки работы (ГЭСН/ФЕР/ТЕР)
+     против материала (ФСБЦ/ФССЦ/ТЦ/ТСЦ), если строка ВОР начинается с глагола работы.
 3. Optimal / Greedy Matching: сопоставление на основе уверенности с жестким отсечением ложных пар.
 4. Explainable Classification: подробная классификация и человекочитаемые объяснения.
 """
@@ -15,6 +20,17 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 
 from parsers import Item, normalize_text
 from units import to_base, parse_unit
+
+# ==============================================================================
+# Выключатели и параметры правил «работа vs материал» (Задание 12)
+# ==============================================================================
+ENABLE_RULE_UNIT_PRIORITY: bool = True      # Правило 1: мягкий приоритет совместимых единиц измерения
+ENABLE_RULE_CODE_NOTE: bool = True          # Правило 2: учёт текста-примечания из колонки «Обоснование» (Item.code)
+ENABLE_RULE_WORK_VS_MATERIAL: bool = True   # Правило 3: тай-брейк «работа (ГЭСН/ФЕР/ТЕР) vs материал (ФСБЦ/ТЦ)»
+
+UNIT_INCOMPATIBLE_EXTRA_PENALTY: float = 0.25   # Доп. штраф к уверенности при несовместимой размерности единиц (поверх базовых 0.20)
+CODE_NOTE_DISCOUNT: float = 0.90                # Штрафной коэффициент для текстового сходства по примечанию из Item.code
+WORK_TIEBREAK_BONUS: float = 0.08               # Мягкий приоритет работе при ВОР с глаголом работы (материал бонус не получает)
 
 FORMULATION_WARNING = (
     "Формулировка отличается от сметной. Просим проверить соответствие записи в нормативной базе: "
@@ -173,6 +189,75 @@ def compare_technical_characteristics(v_chars: Dict[str, Any], l_chars: Dict[str
     return True, ""
 
 
+_LSR_CODE_PREFIX_RE = re.compile(
+    r"^\s*((?:ГЭСН[а-яё]{0,3}|ФЕР[а-яё]{0,3}|ТЕР[а-яё]{0,3}|ФСБЦ|ФССЦ|ТСЦ|ТЦ)"
+    r"[\s\-_]*[0-9][0-9A-Za-zА-Яа-яёЁ\.\-_]*)",
+    re.IGNORECASE,
+)
+_LSR_NOTE_LEADING_RE = re.compile(r"^[\s:;,\-–—]*(?:прим\.?[\s:;,\-–—]*)?", re.IGNORECASE)
+_HAS_WORD_RE = re.compile(r"[А-Яа-яЁёA-Za-z]{3,}")
+
+
+def split_lsr_code(code: str) -> Tuple[str, str]:
+    """Разделяет поле Item.code на нормативный шифр и текстовое примечание сметчика.
+
+    Пример:
+        'ГЭСН15-01-047-08 Прим.: Монтаж обрешетки' -> ('ГЭСН15-01-047-08', 'Монтаж обрешетки')
+    """
+    raw = (code or "").strip()
+    if not raw:
+        return "", ""
+    m = _LSR_CODE_PREFIX_RE.match(raw)
+    if not m:
+        return raw, ""
+    norm_code = m.group(1).strip()
+    rest = _LSR_NOTE_LEADING_RE.sub("", raw[m.end():]).strip()
+    if not rest or not _HAS_WORD_RE.search(rest):
+        return norm_code, ""
+    return norm_code, rest
+
+
+_WORK_CODE_PREFIX_RE = re.compile(r"^\s*(?:ГЭСН|ФЕР|ТЕР)", re.IGNORECASE)
+_MATERIAL_CODE_PREFIX_RE = re.compile(r"^\s*(?:ФСБЦ|ФССЦ|ТСЦ|ТЦ)", re.IGNORECASE)
+
+_VOR_WORK_VERBS = {
+    "монтаж", "демонтаж", "устройство", "установка", "укладка", "окраска",
+    "окрашивание", "облицовка", "герметизация", "разборка", "покрытие",
+    "утепление", "огрунтовка", "грунтовка", "сверление", "прокладка",
+    "смена", "ремонт", "погрузка", "перевозка", "разработка", "засыпка",
+    "уплотнение", "штукатурка", "оштукатуривание", "шпатлевка", "шпаклевка",
+    "усиление", "заделка", "замена", "снятие", "очистка", "промывка",
+    "испытание", "пусконаладка", "подшивка", "обшивка", "настилка",
+    "изоляция", "теплоизоляция", "гидроизоляция", "пароизоляция",
+    "огнезащита", "огнебиозащита", "огнебиозащитное", "резка", "сварка",
+    "вязка", "бетонирование", "армирование", "кладка", "подготовка",
+    "выравнивание", "стяжка", "вывоз", "частичный", "частичная",
+    "изготовление", "крепление", "навеска", "подключение", "присоединение",
+}
+
+
+def classify_lsr_code(code: str) -> str:
+    """Классифицирует позицию ЛСР по префиксу шифра: 'work', 'material' или 'unknown'."""
+    norm_code, _ = split_lsr_code(code)
+    s = (norm_code or code or "").strip()
+    if not s:
+        return "unknown"
+    if _WORK_CODE_PREFIX_RE.match(s):
+        return "work"
+    if _MATERIAL_CODE_PREFIX_RE.match(s):
+        return "material"
+    return "unknown"
+
+
+def is_vor_work_item(name: str) -> bool:
+    """Проверяет, начинается ли строка ВОР с глагола/действия строительной работы."""
+    norm = normalize_text(name)
+    if not norm:
+        return False
+    first_word = norm.split()[0]
+    return first_word in _VOR_WORK_VERBS
+
+
 def similarity(vor: List[Item], lsr: List[Item]) -> np.ndarray:
     """Вычисляет матрицу текстового сходства на основе символьных n-грамм (3..5)."""
     if not vor or not lsr:
@@ -182,7 +267,18 @@ def similarity(vor: List[Item], lsr: List[Item]) -> np.ndarray:
     X = vec.fit_transform(all_texts)
     A = X[:len(vor)]
     B = X[len(vor):]
-    return (A @ B.T).toarray()
+    sim_name = (A @ B.T).toarray()
+
+    if ENABLE_RULE_CODE_NOTE:
+        notes = [normalize_text(split_lsr_code(getattr(x, "code", "") or "")[1]) for x in lsr]
+        if any(notes):
+            B_note = vec.transform(notes)
+            sim_note = (A @ B_note.T).toarray()
+            for j, note in enumerate(notes):
+                if not note:
+                    sim_note[:, j] = 0.0
+            return np.maximum(sim_name, sim_note * CODE_NOTE_DISCOUNT)
+    return sim_name
 
 
 def check_document_compatibility(vor: List[Item], lsr: List[Item],
@@ -224,6 +320,12 @@ def evaluate_pair(v: Item, l: Item, text_sim: float, tol: float = 1e-3) -> Match
     tokens_v = _tokenize(v.name)
     tokens_l = _tokenize(l.name)
     tok_sim = _token_jaccard(tokens_v, tokens_l)
+    if ENABLE_RULE_CODE_NOTE:
+        _, l_note = split_lsr_code(getattr(l, "code", "") or "")
+        if l_note:
+            note_tok_sim = _token_jaccard(tokens_v, _tokenize(l_note)) * CODE_NOTE_DISCOUNT
+            if note_tok_sim > tok_sim:
+                tok_sim = note_tok_sim
 
     # Комбинированное текстовое сходство (n-граммы + токенный Jaccard)
     combined_text_sim = 0.7 * text_sim + 0.3 * tok_sim
@@ -268,9 +370,17 @@ def evaluate_pair(v: Item, l: Item, text_sim: float, tol: float = 1e-3) -> Match
         confidence = min(1.0, confidence + 0.15)
     # Если единицы несовместимы или характеристики расходятся — снижаем уверенность
     if not unit_compatible:
-        confidence = max(0.0, confidence - 0.20)
+        unit_penalty = 0.20 + (UNIT_INCOMPATIBLE_EXTRA_PENALTY if ENABLE_RULE_UNIT_PRIORITY else 0.0)
+        confidence = max(0.0, confidence - unit_penalty)
     if not chars_ok:
         confidence = max(0.0, confidence - 0.20)
+
+    # Правило 3: мягкий тай-брейк в пользу работы (ГЭСН/ФЕР/ТЕР) против материала (ФСБЦ/ФССЦ/ТЦ/ТСЦ),
+    # только если строка ВОР начинается с глагола/действия работы (оборудование без глагола не затрагивается).
+    # Понижаем оценку кандидату-материалу, не раздувая confidence альтернативных работ (чтобы не ломать margin).
+    if ENABLE_RULE_WORK_VS_MATERIAL and is_vor_work_item(v.name):
+        if classify_lsr_code(getattr(l, "code", "") or "") == "material":
+            confidence = max(0.0, confidence - WORK_TIEBREAK_BONUS)
 
     # Классификация пары
     explanation_parts = []

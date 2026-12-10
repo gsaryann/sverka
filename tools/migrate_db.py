@@ -2,9 +2,10 @@ import sys
 import os
 from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
+ROOT_DIR = Path(__file__).resolve().parent.parent
+for _p in (ROOT_DIR / "src", ROOT_DIR):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
 from sqlalchemy import text
 from db import engine, Base, init_db, is_production
