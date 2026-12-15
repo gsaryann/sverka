@@ -54,7 +54,7 @@ class TestDatabaseAndProjects(unittest.TestCase):
         """3.5: migrate_db.run_migration запрещает выполнение в production."""
         if not HAS_DB:
             self.skipTest("SQLAlchemy или db недоступны.")
-        from migrate_db import run_migration
+        from tools.migrate_db import run_migration
         with patch.dict(os.environ, {"ENV": "production"}):
             with self.assertRaises(RuntimeError):
                 run_migration(force=True)
