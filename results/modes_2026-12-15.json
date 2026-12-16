@@ -1,0 +1,7565 @@
+{
+  "meta": {
+    "date": "2026-12-15",
+    "timestamp": "2026-12-15T22:41:24",
+    "commit": "d2b6fd4",
+    "python": "3.12.10",
+    "hardware": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.10",
+      "processor": "AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD",
+      "cpu_name": "AMD Ryzen 7 7840HS w/ Radeon 780M Graphics",
+      "cpu_cores": 8,
+      "cpu_threads": 16,
+      "ram_gb": 15.19,
+      "gpu": "Honor Virtual Display Device; AMD Radeon 780M Graphics",
+      "ollama_version": "ollama version is 0.40.13"
+    },
+    "defaults": {
+      "thr": 0.5,
+      "min_text_threshold": 0.2,
+      "top_k": 5,
+      "weak_text": 0.45,
+      "min_conf": 0.5,
+      "prune_threshold": 0.2,
+      "max_workers": 5,
+      "ENABLE_RULE_UNIT_PRIORITY": true,
+      "ENABLE_RULE_CODE_NOTE": true,
+      "ENABLE_RULE_WORK_VS_MATERIAL": true
+    },
+    "pricing": {
+      "yandex_flash_input_rub_per_1k": 0.1,
+      "yandex_flash_output_rub_per_1k": 0.2,
+      "source": "https://yandex.cloud/ru/docs/ai-studio/pricing",
+      "checked_date": "2026-12-15"
+    },
+    "repeats": 3
+  },
+  "modes_status": {
+    "algo": {
+      "available": true,
+      "status": "ok",
+      "reason": "",
+      "model": "SmartMatcher v2 (rules 1-3)"
+    },
+    "hybrid": {
+      "available": true,
+      "status": "ok",
+      "reason": "",
+      "model": "aliceai-llm-flash/latest"
+    },
+    "hybrid_local": {
+      "available": true,
+      "status": "ok",
+      "reason": "",
+      "model": "qwen2.5:7b-instruct"
+    }
+  },
+  "cold_runs": {
+    "hybrid_local": {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid_local",
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": 78,
+      "wrong": 1,
+      "no_pair": 7,
+      "review": 24,
+      "timing": {
+        "parse_s": 2.0263,
+        "algo_s": 0.1007,
+        "llm_total_s": 542.2175,
+        "llm_call_median_s": 107.5112,
+        "llm_call_p95_s": 115.2431,
+        "llm_first_call_s": 32.9162,
+        "total_s": 544.3445,
+        "call_latencies_s": [
+          32.9162,
+          50.9977,
+          67.6367,
+          86.7458,
+          109.1557,
+          95.8251,
+          95.937,
+          97.7828,
+          104.5332,
+          104.3457,
+          100.9226,
+          109.9192,
+          110.6,
+          103.1396,
+          102.8647,
+          112.659,
+          109.3539,
+          112.6602,
+          115.8888,
+          117.1864,
+          110.6667,
+          109.0599,
+          107.5112,
+          108.7977,
+          108.343
+        ]
+      },
+      "llm": {
+        "calls_total": 25,
+        "calls_ok": 25,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 25,
+        "pruned": 0,
+        "confirmed": 10,
+        "reassigned": 0,
+        "accepted": 8,
+        "rejected": 3,
+        "unverified": 0,
+        "input_tokens": 25247,
+        "output_tokens": 2072,
+        "total_tokens": 27319,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 632.959,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": 7,
+        "broken_count": 0,
+        "unchanged_count": 79,
+        "disputed_sent_to_llm": 25,
+        "disputed_resolved_correctly": 17,
+        "fixed_items": [
+          {
+            "vor": "3",
+            "vor_name": "Монтаж Радиорасширителя",
+            "algo_lsr": null,
+            "llm_lsr": "3",
+            "truth_lsr": "3",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант кандидата соответствует технологии монтажа радиорасширителя, так как он учитывает количество лучей, что является ключевым параметром для данной позиции."
+          },
+          {
+            "vor": "5",
+            "vor_name": "Монтаж Блока управления",
+            "algo_lsr": null,
+            "llm_lsr": "5",
+            "truth_lsr": "5",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Позиция ВОР 'Монтаж Блока управления' наиболее точно соответствует кандидату 1 'Пульт или табло с количеством сигналов: свыше 20 до 30', так как блок управления обычно включает в себя пульт или табло "
+          },
+          {
+            "vor": "7",
+            "vor_name": "Монтаж Устройства контрольного конечного",
+            "algo_lsr": null,
+            "llm_lsr": "7",
+            "truth_lsr": "7",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Выбранный кандидат соответствует технологии и количеству работ, указанных в ВОР."
+          },
+          {
+            "vor": "9",
+            "vor_name": "Монтаж Модуля входного магнитоконтактного",
+            "algo_lsr": null,
+            "llm_lsr": "9",
+            "truth_lsr": "9",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Второй вариант сметы соответствует по количеству и разделу, а также по ключевым характеристикам, указанным в ВОР."
+          },
+          {
+            "vor": "11",
+            "vor_name": "Монтаж Блока исполнительного радиоканального",
+            "algo_lsr": null,
+            "llm_lsr": "11",
+            "truth_lsr": "11",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Количество устройств промежуточных на количество лучей: 1 соответствует количеству работ в ВОР, а также технология монтажа Блока исполнительного радиоканального лучше всего описывается этим кандидатом"
+          },
+          {
+            "vor": "13",
+            "vor_name": "Монтаж блока питания",
+            "algo_lsr": null,
+            "llm_lsr": "13",
+            "truth_lsr": "13",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Выбранный вариант 'Отдельно устанавливаемый: преобразователь или блок питания' наиболее точно соответствует описанию позиции 'Монтаж блока питания'."
+          },
+          {
+            "vor": "34",
+            "vor_name": "Монтаж Извещателя дымового",
+            "algo_lsr": null,
+            "llm_lsr": "34",
+            "truth_lsr": "34",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Все указанные извещатели дымового типа соответствуют описанию в ВОР, поэтому подтверждается текущий кандидат."
+          }
+        ],
+        "broken_items": []
+      },
+      "ollama_ps": "NAME                   ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen2.5:7b-instruct    845dbda0ea48    5.1 GB    100% CPU     4096       llamacpp    4 minutes from now"
+    }
+  },
+  "runs": [
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "algo",
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": 71,
+      "wrong": 0,
+      "no_pair": 15,
+      "review": 24,
+      "timing": {
+        "parse_s": 1.7456,
+        "algo_s": 0.1017,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 1.8474,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 2.148,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "algo",
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": 71,
+      "wrong": 0,
+      "no_pair": 15,
+      "review": 24,
+      "timing": {
+        "parse_s": 1.6637,
+        "algo_s": 0.0955,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 1.7592,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 2.046,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "algo",
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": 71,
+      "wrong": 0,
+      "no_pair": 15,
+      "review": 24,
+      "timing": {
+        "parse_s": 1.5908,
+        "algo_s": 0.0941,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 1.6849,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 1.959,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "algo",
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": 137,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 12,
+      "timing": {
+        "parse_s": 3.6626,
+        "algo_s": 0.2944,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 3.957,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 2.888,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "algo",
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": 137,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 12,
+      "timing": {
+        "parse_s": 3.8156,
+        "algo_s": 0.2813,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 4.0969,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 2.99,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "algo",
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": 137,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 12,
+      "timing": {
+        "parse_s": 3.9451,
+        "algo_s": 0.311,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 4.2561,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 3.107,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "algo",
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 15.5304,
+        "algo_s": 1.4944,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 17.0248,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 3.188,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "algo",
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 11.8282,
+        "algo_s": 1.1497,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 12.9779,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 2.43,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "algo",
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 12.8474,
+        "algo_s": 1.5402,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 14.3875,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 2.694,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "algo",
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 1.8757,
+        "algo_s": 0.0949,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 1.9705,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 2.374,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "algo",
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 2.4815,
+        "algo_s": 0.0869,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 2.5684,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 3.094,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "algo",
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 1.55,
+        "algo_s": 0.0916,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 1.6415,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 1.978,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "algo",
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 8,
+      "timing": {
+        "parse_s": 6.3927,
+        "algo_s": 0.4753,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 6.868,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 1.851,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "algo",
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 8,
+      "timing": {
+        "parse_s": 6.3929,
+        "algo_s": 0.4429,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 6.8358,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 1.843,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "algo",
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 8,
+      "timing": {
+        "parse_s": 6.6335,
+        "algo_s": 0.4662,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 7.0997,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 1.914,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "algo",
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 2.0249,
+        "algo_s": 0.0964,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 2.1213,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 2.411,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "algo",
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 1.6324,
+        "algo_s": 0.0828,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 1.7151,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 1.949,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "algo",
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 1.7428,
+        "algo_s": 0.0838,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 1.8266,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 2.076,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "algo",
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 0.6882,
+        "algo_s": 0.0228,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 0.7109,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 3.091,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "algo",
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 0.7511,
+        "algo_s": 0.0209,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 0.772,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 3.357,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "algo",
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 0.8012,
+        "algo_s": 0.0288,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 0.8299,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 3.608,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "algo",
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": 30,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 6,
+      "timing": {
+        "parse_s": 2.3797,
+        "algo_s": 0.0728,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 2.4525,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 8.175,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "algo",
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": 30,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 6,
+      "timing": {
+        "parse_s": 2.0968,
+        "algo_s": 0.0712,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 2.1681,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 7.227,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "algo",
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": 30,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 6,
+      "timing": {
+        "parse_s": 2.1959,
+        "algo_s": 0.0675,
+        "llm_total_s": 0.0,
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "llm_first_call_s": 0.0,
+        "total_s": 2.2635,
+        "call_latencies_s": []
+      },
+      "llm": {
+        "calls_total": 0,
+        "calls_ok": 0,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 0,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 7.545,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid",
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": 80,
+      "wrong": 1,
+      "no_pair": 5,
+      "review": 24,
+      "timing": {
+        "parse_s": 1.3257,
+        "algo_s": 0.0712,
+        "llm_total_s": 13.1447,
+        "llm_call_median_s": 2.3443,
+        "llm_call_p95_s": 3.6887,
+        "llm_first_call_s": 2.7173,
+        "total_s": 14.5415,
+        "call_latencies_s": [
+          2.7173,
+          2.999,
+          3.4282,
+          3.4604,
+          3.5751,
+          1.8659,
+          1.9043,
+          2.3485,
+          3.031,
+          1.6666,
+          4.641,
+          1.7239,
+          2.4291,
+          1.2834,
+          1.4144,
+          3.7172,
+          2.3443,
+          2.776,
+          1.9416,
+          2.0591,
+          1.9719,
+          2.0777,
+          2.7874,
+          2.0716,
+          1.8413
+        ]
+      },
+      "llm": {
+        "calls_total": 25,
+        "calls_ok": 25,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 25,
+        "pruned": 0,
+        "confirmed": 10,
+        "reassigned": 0,
+        "accepted": 10,
+        "rejected": 1,
+        "unverified": 0,
+        "input_tokens": 18606,
+        "output_tokens": 1534,
+        "total_tokens": 20140,
+        "cost_rub": 2.1674
+      },
+      "per_100": {
+        "time_per_100_s": 16.909,
+        "cost_per_100_rub": 2.5202
+      },
+      "diff_vs_algo": {
+        "fixed_count": 9,
+        "broken_count": 0,
+        "unchanged_count": 77,
+        "disputed_sent_to_llm": 25,
+        "disputed_resolved_correctly": 19,
+        "fixed_items": [
+          {
+            "vor": "3",
+            "vor_name": "Монтаж Радиорасширителя",
+            "algo_lsr": null,
+            "llm_lsr": "3",
+            "truth_lsr": "3",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "расценка 1 соответствует типу работ (промежуточные устройства) и разделу, количество и единица измерения совпадают с ВОР"
+          },
+          {
+            "vor": "5",
+            "vor_name": "Монтаж Блока управления",
+            "algo_lsr": null,
+            "llm_lsr": "5",
+            "truth_lsr": "5",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат наиболее близок к понятию «блок управления» по функциональному назначению и разделу работ, в отличие от других вариантов, ориентированных на отдельные элементы управления или промежуто"
+          },
+          {
+            "vor": "7",
+            "vor_name": "Монтаж Устройства контрольного конечного",
+            "algo_lsr": null,
+            "llm_lsr": "7",
+            "truth_lsr": "7",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый кандидат соответствует разделу и единице измерения, хотя наименование немного отличается от ВОР, но в рамках монтажных работ и схожести характеристик может быть приемлемым вариантом"
+          },
+          {
+            "vor": "11",
+            "vor_name": "Монтаж Блока исполнительного радиоканального",
+            "algo_lsr": null,
+            "llm_lsr": "11",
+            "truth_lsr": "11",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "позиция ВОР «Монтаж Блока исполнительного радиоканального» наиболее соответствует расценке «Устройства промежуточные на количество лучей: 1» (кандидат 2) по разделу, типу работ и назначению, в отличие"
+          },
+          {
+            "vor": "13",
+            "vor_name": "Монтаж блока питания",
+            "algo_lsr": null,
+            "llm_lsr": "13",
+            "truth_lsr": "13",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует позиции ВОР — монтаж блока питания, раздел и единица измерения совпадают"
+          },
+          {
+            "vor": "19",
+            "vor_name": "Монтаж Аккумуляторов",
+            "algo_lsr": null,
+            "llm_lsr": "19",
+            "truth_lsr": "19",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат соответствует типу работ (монтажные работы) и единице измерения (шт), подходит для монтажа оборудования, в том числе аккумуляторов"
+          },
+          {
+            "vor": "31",
+            "vor_name": "Монтаж Извещателя теплового",
+            "algo_lsr": null,
+            "llm_lsr": "31",
+            "truth_lsr": "31",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует типу работы (монтаж теплового извещателя) и разделу, остальные варианты описывают иные устройства или типы извещателей"
+          },
+          {
+            "vor": "34",
+            "vor_name": "Монтаж Извещателя дымового",
+            "algo_lsr": null,
+            "llm_lsr": "34",
+            "truth_lsr": "34",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует позиции ВОР — монтаж дымового извещателя, совпадает единица измерения (шт), количество и раздел работ"
+          },
+          {
+            "vor": "53",
+            "vor_name": "Монтаж Короба кабельного",
+            "algo_lsr": null,
+            "llm_lsr": "53",
+            "truth_lsr": "53",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "только первый кандидат соответствует работе по монтажу короба, остальные относятся к другим видам работ"
+          }
+        ],
+        "broken_items": []
+      },
+      "repeat": 1
+    },
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid",
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": 81,
+      "wrong": 1,
+      "no_pair": 4,
+      "review": 24,
+      "timing": {
+        "parse_s": 1.3478,
+        "algo_s": 0.0592,
+        "llm_total_s": 14.4567,
+        "llm_call_median_s": 2.2138,
+        "llm_call_p95_s": 4.3877,
+        "llm_first_call_s": 1.6346,
+        "total_s": 15.8637,
+        "call_latencies_s": [
+          1.6346,
+          1.7744,
+          2.0659,
+          1.3401,
+          3.5341,
+          1.5503,
+          2.9554,
+          1.6314,
+          4.7628,
+          1.3512,
+          2.4214,
+          1.3614,
+          1.554,
+          2.0908,
+          2.4811,
+          1.4172,
+          3.6061,
+          2.8676,
+          3.7854,
+          4.4236,
+          4.1772,
+          1.7738,
+          2.2138,
+          4.2439,
+          3.2896
+        ]
+      },
+      "llm": {
+        "calls_total": 25,
+        "calls_ok": 25,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 25,
+        "pruned": 0,
+        "confirmed": 10,
+        "reassigned": 0,
+        "accepted": 11,
+        "rejected": 1,
+        "unverified": 0,
+        "input_tokens": 18606,
+        "output_tokens": 1538,
+        "total_tokens": 20144,
+        "cost_rub": 2.1682
+      },
+      "per_100": {
+        "time_per_100_s": 18.446,
+        "cost_per_100_rub": 2.5212
+      },
+      "diff_vs_algo": {
+        "fixed_count": 10,
+        "broken_count": 0,
+        "unchanged_count": 76,
+        "disputed_sent_to_llm": 25,
+        "disputed_resolved_correctly": 20,
+        "fixed_items": [
+          {
+            "vor": "1",
+            "vor_name": "Монтаж Контроллера радиоканальных устройств",
+            "algo_lsr": null,
+            "llm_lsr": "1",
+            "truth_lsr": "1",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "позиция ВОР «Монтаж Контроллера радиоканальных устройств» наиболее соответствует варианту 1 — «Устройства промежуточные на количество лучей: 10», так как речь идёт о монтажных работах с радиоканальным"
+          },
+          {
+            "vor": "3",
+            "vor_name": "Монтаж Радиорасширителя",
+            "algo_lsr": null,
+            "llm_lsr": "3",
+            "truth_lsr": "3",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "расценка 1 соответствует типу работ (промежуточные устройства) и разделу, количество и единица измерения совпадают с ВОР"
+          },
+          {
+            "vor": "5",
+            "vor_name": "Монтаж Блока управления",
+            "algo_lsr": null,
+            "llm_lsr": "5",
+            "truth_lsr": "5",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат наиболее близок к понятию «блок управления» по функциональному назначению и разделу работ, в отличие от других вариантов, ориентированных на отдельные элементы управления или промежуто"
+          },
+          {
+            "vor": "7",
+            "vor_name": "Монтаж Устройства контрольного конечного",
+            "algo_lsr": null,
+            "llm_lsr": "7",
+            "truth_lsr": "7",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат соответствует разделу, единице измерения и количеству, хотя наименование немного отличается от ВОР, но, вероятно, речь идёт об аналогичных устройствах"
+          },
+          {
+            "vor": "11",
+            "vor_name": "Монтаж Блока исполнительного радиоканального",
+            "algo_lsr": null,
+            "llm_lsr": "11",
+            "truth_lsr": "11",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "позиция ЛСР №2 («Устройства промежуточные на количество лучей: 1») наиболее соответствует работе по монтажу блока исполнительного радиоканального по разделу и характеру работ, количество совпадает с В"
+          },
+          {
+            "vor": "13",
+            "vor_name": "Монтаж блока питания",
+            "algo_lsr": null,
+            "llm_lsr": "13",
+            "truth_lsr": "13",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует позиции ВОР — монтаж блока питания, раздел и единица измерения совпадают"
+          },
+          {
+            "vor": "19",
+            "vor_name": "Монтаж Аккумуляторов",
+            "algo_lsr": null,
+            "llm_lsr": "19",
+            "truth_lsr": "19",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат соответствует типу работы (монтажные работы), единице измерения (шт) и количеству (3 шт), что совпадает с позицией ВОР «Монтаж Аккумуляторов»"
+          },
+          {
+            "vor": "31",
+            "vor_name": "Монтаж Извещателя теплового",
+            "algo_lsr": null,
+            "llm_lsr": "31",
+            "truth_lsr": "31",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует типу работы (монтаж теплового извещателя) и разделу, остальные варианты описывают иные устройства или типы извещателей"
+          },
+          {
+            "vor": "34",
+            "vor_name": "Монтаж Извещателя дымового",
+            "algo_lsr": null,
+            "llm_lsr": "34",
+            "truth_lsr": "34",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует типу работы (монтаж дымового извещателя), единице измерения (шт), количеству и разделу"
+          },
+          {
+            "vor": "53",
+            "vor_name": "Монтаж Короба кабельного",
+            "algo_lsr": null,
+            "llm_lsr": "53",
+            "truth_lsr": "53",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "только первый кандидат соответствует работе по монтажу короба, остальные относятся к другим видам работ"
+          }
+        ],
+        "broken_items": []
+      },
+      "repeat": 2
+    },
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid",
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": 80,
+      "wrong": 2,
+      "no_pair": 4,
+      "review": 24,
+      "timing": {
+        "parse_s": 1.212,
+        "algo_s": 0.0698,
+        "llm_total_s": 14.6467,
+        "llm_call_median_s": 2.4012,
+        "llm_call_p95_s": 4.4714,
+        "llm_first_call_s": 1.8034,
+        "total_s": 15.9284,
+        "call_latencies_s": [
+          1.8034,
+          2.5204,
+          2.6921,
+          3.1368,
+          2.1787,
+          2.1341,
+          5.0602,
+          3.2693,
+          2.5594,
+          1.4763,
+          1.3178,
+          2.0204,
+          4.2034,
+          4.5385,
+          2.5507,
+          3.0403,
+          2.4904,
+          2.2004,
+          2.2747,
+          2.0738,
+          2.305,
+          2.4012,
+          1.5931,
+          2.1529,
+          2.9276
+        ]
+      },
+      "llm": {
+        "calls_total": 25,
+        "calls_ok": 25,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 25,
+        "pruned": 0,
+        "confirmed": 10,
+        "reassigned": 0,
+        "accepted": 11,
+        "rejected": 1,
+        "unverified": 0,
+        "input_tokens": 18606,
+        "output_tokens": 1601,
+        "total_tokens": 20207,
+        "cost_rub": 2.1808
+      },
+      "per_100": {
+        "time_per_100_s": 18.521,
+        "cost_per_100_rub": 2.5358
+      },
+      "diff_vs_algo": {
+        "fixed_count": 9,
+        "broken_count": 0,
+        "unchanged_count": 77,
+        "disputed_sent_to_llm": 25,
+        "disputed_resolved_correctly": 19,
+        "fixed_items": [
+          {
+            "vor": "3",
+            "vor_name": "Монтаж Радиорасширителя",
+            "algo_lsr": null,
+            "llm_lsr": "3",
+            "truth_lsr": "3",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "расценка 1 соответствует типу работ (промежуточные устройства) и разделу, количество и единица измерения совпадают с ВОР"
+          },
+          {
+            "vor": "5",
+            "vor_name": "Монтаж Блока управления",
+            "algo_lsr": null,
+            "llm_lsr": "5",
+            "truth_lsr": "5",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат наиболее близок к понятию «блок управления» по функциональному назначению и разделу работ, в отличие от других вариантов, ориентированных на отдельные элементы управления или промежуто"
+          },
+          {
+            "vor": "7",
+            "vor_name": "Монтаж Устройства контрольного конечного",
+            "algo_lsr": null,
+            "llm_lsr": "7",
+            "truth_lsr": "7",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат соответствует разделу, единице измерения и количеству, хотя наименование немного отличается от ВОР — речь идёт о промежуточных устройствах, а не о контрольном конечном, но технологичес"
+          },
+          {
+            "vor": "11",
+            "vor_name": "Монтаж Блока исполнительного радиоканального",
+            "algo_lsr": null,
+            "llm_lsr": "11",
+            "truth_lsr": "11",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "позиция ВОР «Монтаж Блока исполнительного радиоканального» наиболее соответствует расценке «Устройства промежуточные на количество лучей: 1» (кандидат 2) по разделу, типу работ и назначению, в отличие"
+          },
+          {
+            "vor": "13",
+            "vor_name": "Монтаж блока питания",
+            "algo_lsr": null,
+            "llm_lsr": "13",
+            "truth_lsr": "13",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует позиции ВОР — монтаж блока питания, раздел и единица измерения совпадают"
+          },
+          {
+            "vor": "19",
+            "vor_name": "Монтаж Аккумуляторов",
+            "algo_lsr": null,
+            "llm_lsr": "19",
+            "truth_lsr": "19",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат соответствует типу работ (монтажные работы) и единице измерения (шт), подходит для монтажа оборудования, в отличие от остальных вариантов, которые относятся к другим типам устройств"
+          },
+          {
+            "vor": "31",
+            "vor_name": "Монтаж Извещателя теплового",
+            "algo_lsr": null,
+            "llm_lsr": "31",
+            "truth_lsr": "31",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует типу работы (монтаж теплового извещателя) и разделу, остальные варианты описывают иные устройства или типы извещателей"
+          },
+          {
+            "vor": "34",
+            "vor_name": "Монтаж Извещателя дымового",
+            "algo_lsr": null,
+            "llm_lsr": "34",
+            "truth_lsr": "34",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует типу работы (монтаж дымового извещателя), единице измерения (шт) и количеству (265 шт)"
+          },
+          {
+            "vor": "53",
+            "vor_name": "Монтаж Короба кабельного",
+            "algo_lsr": null,
+            "llm_lsr": "53",
+            "truth_lsr": "53",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат соответствует работе по монтажу короба, хотя единица измерения отличается (100 м вместо м), что допустимо при пересчёте объёма"
+          }
+        ],
+        "broken_items": []
+      },
+      "repeat": 3
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "hybrid",
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": 137,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 12,
+      "timing": {
+        "parse_s": 2.9187,
+        "algo_s": 0.1846,
+        "llm_total_s": 6.2851,
+        "llm_call_median_s": 1.6691,
+        "llm_call_p95_s": 3.1081,
+        "llm_first_call_s": 1.4116,
+        "total_s": 9.3885,
+        "call_latencies_s": [
+          1.4116,
+          1.4681,
+          1.4763,
+          1.4789,
+          1.4922,
+          1.8661,
+          1.8461,
+          2.1936,
+          2.3919,
+          1.1222,
+          3.4343,
+          2.8412
+        ]
+      },
+      "llm": {
+        "calls_total": 12,
+        "calls_ok": 12,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 12,
+        "pruned": 0,
+        "confirmed": 12,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 8180,
+        "output_tokens": 615,
+        "total_tokens": 8795,
+        "cost_rub": 0.941
+      },
+      "per_100": {
+        "time_per_100_s": 6.853,
+        "cost_per_100_rub": 0.6869
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 0,
+        "unchanged_count": 137,
+        "disputed_sent_to_llm": 12,
+        "disputed_resolved_correctly": 12,
+        "fixed_items": [],
+        "broken_items": []
+      },
+      "repeat": 1
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "hybrid",
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": 137,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 12,
+      "timing": {
+        "parse_s": 2.7366,
+        "algo_s": 0.1681,
+        "llm_total_s": 6.2557,
+        "llm_call_median_s": 1.7029,
+        "llm_call_p95_s": 3.0415,
+        "llm_first_call_s": 1.4675,
+        "total_s": 9.1605,
+        "call_latencies_s": [
+          1.4675,
+          2.0657,
+          2.0906,
+          3.0078,
+          3.0825,
+          1.7655,
+          1.6122,
+          1.6404,
+          1.5444,
+          1.3218,
+          1.48,
+          2.4428
+        ]
+      },
+      "llm": {
+        "calls_total": 12,
+        "calls_ok": 12,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 1,
+        "no_answer": 1,
+        "disputed_sent": 12,
+        "pruned": 0,
+        "confirmed": 11,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 8180,
+        "output_tokens": 619,
+        "total_tokens": 8799,
+        "cost_rub": 0.9418
+      },
+      "per_100": {
+        "time_per_100_s": 6.687,
+        "cost_per_100_rub": 0.6874
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 0,
+        "unchanged_count": 137,
+        "disputed_sent_to_llm": 12,
+        "disputed_resolved_correctly": 12,
+        "fixed_items": [],
+        "broken_items": []
+      },
+      "repeat": 2
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "hybrid",
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": 137,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 12,
+      "timing": {
+        "parse_s": 2.77,
+        "algo_s": 0.1872,
+        "llm_total_s": 6.982,
+        "llm_call_median_s": 1.5273,
+        "llm_call_p95_s": 4.561,
+        "llm_first_call_s": 1.5238,
+        "total_s": 9.9392,
+        "call_latencies_s": [
+          1.5238,
+          1.5307,
+          1.3138,
+          1.3768,
+          0.795,
+          1.2928,
+          4.4746,
+          4.4846,
+          4.6544,
+          1.4991,
+          1.7387,
+          2.3848
+        ]
+      },
+      "llm": {
+        "calls_total": 12,
+        "calls_ok": 12,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 12,
+        "pruned": 0,
+        "confirmed": 12,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 8180,
+        "output_tokens": 607,
+        "total_tokens": 8787,
+        "cost_rub": 0.9394
+      },
+      "per_100": {
+        "time_per_100_s": 7.255,
+        "cost_per_100_rub": 0.6857
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 0,
+        "unchanged_count": 137,
+        "disputed_sent_to_llm": 12,
+        "disputed_resolved_correctly": 12,
+        "fixed_items": [],
+        "broken_items": []
+      },
+      "repeat": 3
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "hybrid",
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 9.8399,
+        "algo_s": 1.8978,
+        "llm_total_s": 3.4918,
+        "llm_call_median_s": 3.2247,
+        "llm_call_p95_s": 3.2247,
+        "llm_first_call_s": 3.2247,
+        "total_s": 15.2295,
+        "call_latencies_s": [
+          3.2247
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 1,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 818,
+        "output_tokens": 51,
+        "total_tokens": 869,
+        "cost_rub": 0.092
+      },
+      "per_100": {
+        "time_per_100_s": 2.852,
+        "cost_per_100_rub": 0.0172
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "hybrid",
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 9.6599,
+        "algo_s": 0.9416,
+        "llm_total_s": 2.1878,
+        "llm_call_median_s": 1.9313,
+        "llm_call_p95_s": 1.9313,
+        "llm_first_call_s": 1.9313,
+        "total_s": 12.7893,
+        "call_latencies_s": [
+          1.9313
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 1,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 818,
+        "output_tokens": 52,
+        "total_tokens": 870,
+        "cost_rub": 0.0922
+      },
+      "per_100": {
+        "time_per_100_s": 2.395,
+        "cost_per_100_rub": 0.0173
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "hybrid",
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 10.5967,
+        "algo_s": 0.9264,
+        "llm_total_s": 3.2011,
+        "llm_call_median_s": 2.938,
+        "llm_call_p95_s": 2.938,
+        "llm_first_call_s": 2.938,
+        "total_s": 14.7242,
+        "call_latencies_s": [
+          2.938
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 1,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 818,
+        "output_tokens": 52,
+        "total_tokens": 870,
+        "cost_rub": 0.0922
+      },
+      "per_100": {
+        "time_per_100_s": 2.757,
+        "cost_per_100_rub": 0.0173
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "hybrid",
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 2.4198,
+        "algo_s": 0.0949,
+        "llm_total_s": 3.5983,
+        "llm_call_median_s": 3.5104,
+        "llm_call_p95_s": 3.5146,
+        "llm_first_call_s": 3.5058,
+        "total_s": 6.113,
+        "call_latencies_s": [
+          3.5058,
+          3.5151
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1250,
+        "output_tokens": 104,
+        "total_tokens": 1354,
+        "cost_rub": 0.1458
+      },
+      "per_100": {
+        "time_per_100_s": 7.365,
+        "cost_per_100_rub": 0.1757
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "hybrid",
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 1.6381,
+        "algo_s": 0.095,
+        "llm_total_s": 2.9425,
+        "llm_call_median_s": 2.5399,
+        "llm_call_p95_s": 2.8236,
+        "llm_first_call_s": 2.2246,
+        "total_s": 4.6756,
+        "call_latencies_s": [
+          2.2246,
+          2.8551
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1250,
+        "output_tokens": 103,
+        "total_tokens": 1353,
+        "cost_rub": 0.1456
+      },
+      "per_100": {
+        "time_per_100_s": 5.633,
+        "cost_per_100_rub": 0.1754
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "hybrid",
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 1.8912,
+        "algo_s": 0.0974,
+        "llm_total_s": 3.2301,
+        "llm_call_median_s": 2.4949,
+        "llm_call_p95_s": 3.0842,
+        "llm_first_call_s": 1.8401,
+        "total_s": 5.2187,
+        "call_latencies_s": [
+          1.8401,
+          3.1497
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1250,
+        "output_tokens": 104,
+        "total_tokens": 1354,
+        "cost_rub": 0.1458
+      },
+      "per_100": {
+        "time_per_100_s": 6.288,
+        "cost_per_100_rub": 0.1757
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "hybrid",
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 8,
+      "timing": {
+        "parse_s": 6.5382,
+        "algo_s": 0.4722,
+        "llm_total_s": 5.1134,
+        "llm_call_median_s": 2.155,
+        "llm_call_p95_s": 2.8998,
+        "llm_first_call_s": 1.9092,
+        "total_s": 12.1238,
+        "call_latencies_s": [
+          1.9092,
+          1.965,
+          1.9734,
+          2.3367,
+          2.9127,
+          1.5742,
+          2.7728,
+          2.8759
+        ]
+      },
+      "llm": {
+        "calls_total": 8,
+        "calls_ok": 8,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 8,
+        "pruned": 0,
+        "confirmed": 8,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 5302,
+        "output_tokens": 448,
+        "total_tokens": 5750,
+        "cost_rub": 0.6198
+      },
+      "per_100": {
+        "time_per_100_s": 3.268,
+        "cost_per_100_rub": 0.1671
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "hybrid",
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 8,
+      "timing": {
+        "parse_s": 6.761,
+        "algo_s": 0.4687,
+        "llm_total_s": 6.7798,
+        "llm_call_median_s": 2.2409,
+        "llm_call_p95_s": 4.1453,
+        "llm_first_call_s": 1.9313,
+        "total_s": 14.0095,
+        "call_latencies_s": [
+          1.9313,
+          2.0397,
+          2.0706,
+          2.0714,
+          2.4105,
+          3.4586,
+          3.58,
+          4.4496
+        ]
+      },
+      "llm": {
+        "calls_total": 8,
+        "calls_ok": 8,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 8,
+        "pruned": 0,
+        "confirmed": 8,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 5302,
+        "output_tokens": 439,
+        "total_tokens": 5741,
+        "cost_rub": 0.618
+      },
+      "per_100": {
+        "time_per_100_s": 3.776,
+        "cost_per_100_rub": 0.1666
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "hybrid",
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 8,
+      "timing": {
+        "parse_s": 6.5542,
+        "algo_s": 0.5009,
+        "llm_total_s": 5.035,
+        "llm_call_median_s": 2.0478,
+        "llm_call_p95_s": 2.7144,
+        "llm_first_call_s": 1.1148,
+        "total_s": 12.0901,
+        "call_latencies_s": [
+          1.1148,
+          1.5723,
+          2.0337,
+          2.0468,
+          2.0487,
+          2.6319,
+          2.7095,
+          2.7171
+        ]
+      },
+      "llm": {
+        "calls_total": 8,
+        "calls_ok": 8,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 8,
+        "pruned": 0,
+        "confirmed": 8,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 5302,
+        "output_tokens": 430,
+        "total_tokens": 5732,
+        "cost_rub": 0.6162
+      },
+      "per_100": {
+        "time_per_100_s": 3.259,
+        "cost_per_100_rub": 0.1661
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "hybrid",
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 2.2757,
+        "algo_s": 0.093,
+        "llm_total_s": 1.7592,
+        "llm_call_median_s": 1.6919,
+        "llm_call_p95_s": 1.6919,
+        "llm_first_call_s": 1.6919,
+        "total_s": 4.1279,
+        "call_latencies_s": [
+          1.6919
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 1,
+        "no_answer": 1,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 630,
+        "output_tokens": 70,
+        "total_tokens": 700,
+        "cost_rub": 0.077
+      },
+      "per_100": {
+        "time_per_100_s": 4.691,
+        "cost_per_100_rub": 0.0875
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "hybrid",
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 1.8949,
+        "algo_s": 0.0941,
+        "llm_total_s": 2.86,
+        "llm_call_median_s": 2.7913,
+        "llm_call_p95_s": 2.7913,
+        "llm_first_call_s": 2.7913,
+        "total_s": 4.849,
+        "call_latencies_s": [
+          2.7913
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 1,
+        "no_answer": 1,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 630,
+        "output_tokens": 61,
+        "total_tokens": 691,
+        "cost_rub": 0.0752
+      },
+      "per_100": {
+        "time_per_100_s": 5.51,
+        "cost_per_100_rub": 0.0855
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "hybrid",
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 1.7155,
+        "algo_s": 0.0895,
+        "llm_total_s": 3.217,
+        "llm_call_median_s": 3.1464,
+        "llm_call_p95_s": 3.1464,
+        "llm_first_call_s": 3.1464,
+        "total_s": 5.022,
+        "call_latencies_s": [
+          3.1464
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 1,
+        "no_answer": 1,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 630,
+        "output_tokens": 61,
+        "total_tokens": 691,
+        "cost_rub": 0.0752
+      },
+      "per_100": {
+        "time_per_100_s": 5.707,
+        "cost_per_100_rub": 0.0855
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "hybrid",
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 0.92,
+        "algo_s": 0.0208,
+        "llm_total_s": 2.7652,
+        "llm_call_median_s": 2.2827,
+        "llm_call_p95_s": 2.6847,
+        "llm_first_call_s": 1.836,
+        "total_s": 3.7061,
+        "call_latencies_s": [
+          1.836,
+          2.7294
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1307,
+        "output_tokens": 100,
+        "total_tokens": 1407,
+        "cost_rub": 0.1507
+      },
+      "per_100": {
+        "time_per_100_s": 16.113,
+        "cost_per_100_rub": 0.6552
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "hybrid",
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 0.6979,
+        "algo_s": 0.0215,
+        "llm_total_s": 3.0583,
+        "llm_call_median_s": 3.0202,
+        "llm_call_p95_s": 3.0306,
+        "llm_first_call_s": 3.0087,
+        "total_s": 3.7777,
+        "call_latencies_s": [
+          3.0087,
+          3.0318
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1307,
+        "output_tokens": 100,
+        "total_tokens": 1407,
+        "cost_rub": 0.1507
+      },
+      "per_100": {
+        "time_per_100_s": 16.425,
+        "cost_per_100_rub": 0.6552
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "hybrid",
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 0.8726,
+        "algo_s": 0.0235,
+        "llm_total_s": 3.3027,
+        "llm_call_median_s": 3.2604,
+        "llm_call_p95_s": 3.2604,
+        "llm_first_call_s": 3.2605,
+        "total_s": 4.1988,
+        "call_latencies_s": [
+          3.2605,
+          3.2604
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1307,
+        "output_tokens": 100,
+        "total_tokens": 1407,
+        "cost_rub": 0.1507
+      },
+      "per_100": {
+        "time_per_100_s": 18.256,
+        "cost_per_100_rub": 0.6552
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "hybrid",
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": 29,
+      "wrong": 1,
+      "no_pair": 0,
+      "review": 6,
+      "timing": {
+        "parse_s": 2.2394,
+        "algo_s": 0.0693,
+        "llm_total_s": 7.6973,
+        "llm_call_median_s": 3.2175,
+        "llm_call_p95_s": 4.27,
+        "llm_first_call_s": 3.0257,
+        "total_s": 10.006,
+        "call_latencies_s": [
+          3.0257,
+          3.17,
+          3.1921,
+          3.2428,
+          3.2837,
+          4.5988
+        ]
+      },
+      "llm": {
+        "calls_total": 6,
+        "calls_ok": 6,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 2,
+        "no_answer": 2,
+        "disputed_sent": 6,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 6964,
+        "output_tokens": 443,
+        "total_tokens": 7407,
+        "cost_rub": 0.785
+      },
+      "per_100": {
+        "time_per_100_s": 33.353,
+        "cost_per_100_rub": 2.6167
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 1,
+        "unchanged_count": 29,
+        "disputed_sent_to_llm": 6,
+        "disputed_resolved_correctly": 5,
+        "fixed_items": [],
+        "broken_items": [
+          {
+            "vor": "13",
+            "vor_name": "Покрытие кровли фанерой в два слоя с наружными слоями из шпона березы, марка ФК, сорт I/II, шлифованной, толщина 12 мм",
+            "algo_lsr": "19",
+            "llm_lsr": "9",
+            "truth_lsr": "19",
+            "algo_status": "correct",
+            "llm_status": "wrong",
+            "ai_decision": "Переназначено ИИ",
+            "ai_reason": "кандидат №2 соответствует характеристикам фанеры из ВОР (марка ФК, сорт I/II, шлифованная, толщина 12–15 мм), в отличие от кандидата №1, который относится к устройству полов, а не кровли"
+          }
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "hybrid",
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": 29,
+      "wrong": 1,
+      "no_pair": 0,
+      "review": 6,
+      "timing": {
+        "parse_s": 2.1701,
+        "algo_s": 0.0833,
+        "llm_total_s": 5.3627,
+        "llm_call_median_s": 3.3685,
+        "llm_call_p95_s": 4.7921,
+        "llm_first_call_s": 1.6789,
+        "total_s": 7.6161,
+        "call_latencies_s": [
+          1.6789,
+          2.9656,
+          3.1438,
+          4.3221,
+          4.9488,
+          3.5931
+        ]
+      },
+      "llm": {
+        "calls_total": 6,
+        "calls_ok": 6,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 2,
+        "no_answer": 2,
+        "disputed_sent": 6,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 6964,
+        "output_tokens": 460,
+        "total_tokens": 7424,
+        "cost_rub": 0.7884
+      },
+      "per_100": {
+        "time_per_100_s": 25.387,
+        "cost_per_100_rub": 2.628
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 1,
+        "unchanged_count": 29,
+        "disputed_sent_to_llm": 6,
+        "disputed_resolved_correctly": 5,
+        "fixed_items": [],
+        "broken_items": [
+          {
+            "vor": "13",
+            "vor_name": "Покрытие кровли фанерой в два слоя с наружными слоями из шпона березы, марка ФК, сорт I/II, шлифованной, толщина 12 мм",
+            "algo_lsr": "19",
+            "llm_lsr": "9",
+            "truth_lsr": "19",
+            "algo_status": "correct",
+            "llm_status": "wrong",
+            "ai_decision": "Переназначено ИИ",
+            "ai_reason": "кандидат №2 соответствует характеристикам материала из ВОР (фанера с наружными слоями из шпона берёзы, марка ФК, сорт I/II, шлифованная, толщина 12–15 мм), в отличие от кандидата №1, который относится"
+          }
+        ]
+      },
+      "repeat": 2
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "hybrid",
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": 28,
+      "wrong": 2,
+      "no_pair": 0,
+      "review": 6,
+      "timing": {
+        "parse_s": 3.214,
+        "algo_s": 0.0985,
+        "llm_total_s": 6.0948,
+        "llm_call_median_s": 3.6391,
+        "llm_call_p95_s": 4.1097,
+        "llm_first_call_s": 1.734,
+        "total_s": 9.4073,
+        "call_latencies_s": [
+          1.734,
+          3.3029,
+          3.588,
+          3.6902,
+          3.696,
+          4.2476
+        ]
+      },
+      "llm": {
+        "calls_total": 6,
+        "calls_ok": 6,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 1,
+        "no_answer": 1,
+        "disputed_sent": 6,
+        "pruned": 0,
+        "confirmed": 0,
+        "reassigned": 2,
+        "accepted": 2,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 6964,
+        "output_tokens": 450,
+        "total_tokens": 7414,
+        "cost_rub": 0.7864
+      },
+      "per_100": {
+        "time_per_100_s": 31.358,
+        "cost_per_100_rub": 2.6213
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 2,
+        "unchanged_count": 28,
+        "disputed_sent_to_llm": 6,
+        "disputed_resolved_correctly": 4,
+        "fixed_items": [],
+        "broken_items": [
+          {
+            "vor": "5",
+            "vor_name": "Монтаж конструкции каркаса козырька на сварке из труб стальных профильных 50х25х2 мм, вес общий 180 кг, огрунтовка за один раз грунт-эмалью 3 в 1 Profilux DIY гладкая цвет черный. ",
+            "algo_lsr": "5",
+            "llm_lsr": "39",
+            "truth_lsr": "5",
+            "algo_status": "correct",
+            "llm_status": "wrong",
+            "ai_decision": "Переназначено ИИ",
+            "ai_reason": "Кандидат №2 ближе к монтажу каркасных конструкций, хотя параметры профилей не полностью совпадают с ВОР; остальные варианты явно не подходят под монтаж каркаса козырька."
+          },
+          {
+            "vor": "13",
+            "vor_name": "Покрытие кровли фанерой в два слоя с наружными слоями из шпона березы, марка ФК, сорт I/II, шлифованной, толщина 12 мм",
+            "algo_lsr": "19",
+            "llm_lsr": "9",
+            "truth_lsr": "19",
+            "algo_status": "correct",
+            "llm_status": "wrong",
+            "ai_decision": "Переназначено ИИ",
+            "ai_reason": "кандидат №2 соответствует характеристикам фанеры из ВОР (марка ФК, сорт I/II, шлифованная, толщина 12–15 мм), в отличие от кандидата №1, который относится к устройству полов, а не кровли"
+          }
+        ]
+      },
+      "repeat": 3
+    },
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid_local",
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": 79,
+      "wrong": 1,
+      "no_pair": 6,
+      "review": 24,
+      "timing": {
+        "parse_s": 1.9269,
+        "algo_s": 0.0753,
+        "llm_total_s": 322.9735,
+        "llm_call_median_s": 58.8624,
+        "llm_call_p95_s": 79.0253,
+        "llm_first_call_s": 23.9306,
+        "total_s": 324.9757,
+        "call_latencies_s": [
+          23.9306,
+          38.535,
+          56.5786,
+          68.1876,
+          84.099,
+          70.7361,
+          67.3003,
+          56.5917,
+          56.5472,
+          53.7524,
+          58.3061,
+          58.8624,
+          59.5615,
+          58.6283,
+          57.9342,
+          51.7776,
+          51.6303,
+          57.5299,
+          67.4032,
+          67.1995,
+          78.0488,
+          79.2694,
+          73.4735,
+          62.0212,
+          59.8934
+        ]
+      },
+      "llm": {
+        "calls_total": 25,
+        "calls_ok": 25,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 25,
+        "pruned": 0,
+        "confirmed": 10,
+        "reassigned": 0,
+        "accepted": 9,
+        "rejected": 2,
+        "unverified": 0,
+        "input_tokens": 25247,
+        "output_tokens": 2090,
+        "total_tokens": 27337,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 377.879,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": 8,
+        "broken_count": 0,
+        "unchanged_count": 78,
+        "disputed_sent_to_llm": 25,
+        "disputed_resolved_correctly": 18,
+        "fixed_items": [
+          {
+            "vor": "3",
+            "vor_name": "Монтаж Радиорасширителя",
+            "algo_lsr": null,
+            "llm_lsr": "3",
+            "truth_lsr": "3",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант кандидата соответствует технологии монтажа радиорасширителя, так как он устанавливается на количество лучей, что согласуется с позицией ВОР. Другие варианты не соответствуют или не подх"
+          },
+          {
+            "vor": "5",
+            "vor_name": "Монтаж Блока управления",
+            "algo_lsr": null,
+            "llm_lsr": "5",
+            "truth_lsr": "5",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Позиция ВОР 'Монтаж Блока управления' наиболее точно соответствует кандидату 1 'Пульт или табло с количеством сигналов: свыше 20 до 30', так как блок управления обычно включает в себя пульт или табло "
+          },
+          {
+            "vor": "7",
+            "vor_name": "Монтаж Устройства контрольного конечного",
+            "algo_lsr": null,
+            "llm_lsr": "7",
+            "truth_lsr": "7",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Выбранный кандидат соответствует технологии и количеству работ, указанных в ВОР."
+          },
+          {
+            "vor": "9",
+            "vor_name": "Монтаж Модуля входного магнитоконтактного",
+            "algo_lsr": null,
+            "llm_lsr": "9",
+            "truth_lsr": "9",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Второй вариант сметы соответствует по количеству и разделу, а также по ключевым характеристикам, указанным в ВОР."
+          },
+          {
+            "vor": "11",
+            "vor_name": "Монтаж Блока исполнительного радиоканального",
+            "algo_lsr": null,
+            "llm_lsr": "11",
+            "truth_lsr": "11",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Количество устройств промежуточных на количество лучей: 1 соответствует количеству в ВОР, а также технология монтажа Блока исполнительного радиоканального лучше всего описывается этим кандидатом."
+          },
+          {
+            "vor": "13",
+            "vor_name": "Монтаж блока питания",
+            "algo_lsr": null,
+            "llm_lsr": "13",
+            "truth_lsr": "13",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Позиция ВОР 'Монтаж блока питания' наиболее точно соответствует кандидату 1 'Отдельно устанавливаемый: преобразователь или блок питания', так как оба описания относятся к блоку питания и количество ра"
+          },
+          {
+            "vor": "31",
+            "vor_name": "Монтаж Извещателя теплового",
+            "algo_lsr": null,
+            "llm_lsr": "31",
+            "truth_lsr": "31",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант соответствует технологии извещателя теплового, что и указано в ВОР, а остальные варианты не соответствуют или имеют неверное количество."
+          },
+          {
+            "vor": "34",
+            "vor_name": "Монтаж Извещателя дымового",
+            "algo_lsr": null,
+            "llm_lsr": "34",
+            "truth_lsr": "34",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант кандидата наиболее точно соответствует извещателю дымового, так как он включает в себя дымовой фотоэлектрический извещатель, который наиболее вероятно используется в данной позиции ВОР."
+          }
+        ],
+        "broken_items": []
+      },
+      "repeat": 1
+    },
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid_local",
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": 79,
+      "wrong": 1,
+      "no_pair": 6,
+      "review": 24,
+      "timing": {
+        "parse_s": 1.6077,
+        "algo_s": 0.0817,
+        "llm_total_s": 305.1479,
+        "llm_call_median_s": 58.873,
+        "llm_call_p95_s": 77.0072,
+        "llm_first_call_s": 16.6092,
+        "total_s": 306.8373,
+        "call_latencies_s": [
+          16.6092,
+          31.3729,
+          38.9935,
+          50.5505,
+          63.7551,
+          57.473,
+          53.6026,
+          53.2573,
+          53.6584,
+          55.124,
+          60.5231,
+          61.7973,
+          62.761,
+          61.5515,
+          58.873,
+          51.9604,
+          51.297,
+          57.1391,
+          66.6661,
+          67.2837,
+          78.1713,
+          78.2837,
+          72.3508,
+          61.5564,
+          60.0221
+        ]
+      },
+      "llm": {
+        "calls_total": 25,
+        "calls_ok": 25,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 25,
+        "pruned": 0,
+        "confirmed": 10,
+        "reassigned": 0,
+        "accepted": 9,
+        "rejected": 2,
+        "unverified": 0,
+        "input_tokens": 25247,
+        "output_tokens": 2121,
+        "total_tokens": 27368,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 356.788,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": 8,
+        "broken_count": 0,
+        "unchanged_count": 78,
+        "disputed_sent_to_llm": 25,
+        "disputed_resolved_correctly": 18,
+        "fixed_items": [
+          {
+            "vor": "3",
+            "vor_name": "Монтаж Радиорасширителя",
+            "algo_lsr": null,
+            "llm_lsr": "3",
+            "truth_lsr": "3",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант кандидата соответствует технологии монтажа радиорасширителя, так как он устанавливается на количество лучей, что согласуется с позицией ВОР. Другие варианты не соответствуют или не подх"
+          },
+          {
+            "vor": "5",
+            "vor_name": "Монтаж Блока управления",
+            "algo_lsr": null,
+            "llm_lsr": "5",
+            "truth_lsr": "5",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Позиция ВОР 'Монтаж Блока управления' наиболее точно соответствует кандидату 1 'Пульт или табло с количеством сигналов: свыше 20 до 30', так как оба описания относятся к устройствам управления и сигна"
+          },
+          {
+            "vor": "7",
+            "vor_name": "Монтаж Устройства контрольного конечного",
+            "algo_lsr": null,
+            "llm_lsr": "7",
+            "truth_lsr": "7",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Выбранный кандидат соответствует технологии и количеству работ, указанных в ВОР."
+          },
+          {
+            "vor": "9",
+            "vor_name": "Монтаж Модуля входного магнитоконтактного",
+            "algo_lsr": null,
+            "llm_lsr": "9",
+            "truth_lsr": "9",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Второй вариант сметы соответствует по количеству и разделу, а также по типу работы, что делает его наиболее подходящим."
+          },
+          {
+            "vor": "11",
+            "vor_name": "Монтаж Блока исполнительного радиоканального",
+            "algo_lsr": null,
+            "llm_lsr": "11",
+            "truth_lsr": "11",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Количество устройств промежуточных на количество лучей: 1 соответствует количеству в ВОР, а также технология монтажа Блока исполнительного радиоканального лучше всего описывается этим кандидатом."
+          },
+          {
+            "vor": "13",
+            "vor_name": "Монтаж блока питания",
+            "algo_lsr": null,
+            "llm_lsr": "13",
+            "truth_lsr": "13",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Позиция ВОР 'Монтаж блока питания' наиболее точно соответствует кандидату 1 'Отдельно устанавливаемый: преобразователь или блок питания', так как оба описания относятся к блоку питания и количество ра"
+          },
+          {
+            "vor": "31",
+            "vor_name": "Монтаж Извещателя теплового",
+            "algo_lsr": null,
+            "llm_lsr": "31",
+            "truth_lsr": "31",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант соответствует технологии извещателя теплового, что и указано в ВОР, а остальные варианты не соответствуют или имеют неверное количество."
+          },
+          {
+            "vor": "34",
+            "vor_name": "Монтаж Извещателя дымового",
+            "algo_lsr": null,
+            "llm_lsr": "34",
+            "truth_lsr": "34",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант кандидата наиболее точно соответствует извещателю дымового, так как он включает в себя дымовой фотоэлектрический извещатель, который наиболее вероятно используется в данной позиции ВОР."
+          }
+        ],
+        "broken_items": []
+      },
+      "repeat": 2
+    },
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid_local",
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": 79,
+      "wrong": 1,
+      "no_pair": 6,
+      "review": 24,
+      "timing": {
+        "parse_s": 1.5672,
+        "algo_s": 0.0761,
+        "llm_total_s": 322.7026,
+        "llm_call_median_s": 62.8289,
+        "llm_call_p95_s": 76.7125,
+        "llm_first_call_s": 17.7792,
+        "total_s": 324.3459,
+        "call_latencies_s": [
+          17.7792,
+          31.2093,
+          47.0426,
+          55.1021,
+          69.944,
+          64.7067,
+          67.1861,
+          61.0075,
+          65.6529,
+          64.3707,
+          67.2688,
+          63.8761,
+          62.8289,
+          61.3726,
+          60.9053,
+          54.6501,
+          53.7298,
+          58.8112,
+          67.7087,
+          67.3428,
+          77.6167,
+          78.3353,
+          73.0956,
+          62.3132,
+          60.0302
+        ]
+      },
+      "llm": {
+        "calls_total": 25,
+        "calls_ok": 25,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 25,
+        "pruned": 0,
+        "confirmed": 10,
+        "reassigned": 0,
+        "accepted": 9,
+        "rejected": 2,
+        "unverified": 0,
+        "input_tokens": 25247,
+        "output_tokens": 2121,
+        "total_tokens": 27368,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 377.146,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": 8,
+        "broken_count": 0,
+        "unchanged_count": 78,
+        "disputed_sent_to_llm": 25,
+        "disputed_resolved_correctly": 18,
+        "fixed_items": [
+          {
+            "vor": "3",
+            "vor_name": "Монтаж Радиорасширителя",
+            "algo_lsr": null,
+            "llm_lsr": "3",
+            "truth_lsr": "3",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант кандидата соответствует технологии монтажа радиорасширителя, так как он устанавливается на количество лучей, что согласуется с позицией ВОР. Другие варианты не соответствуют или не подх"
+          },
+          {
+            "vor": "5",
+            "vor_name": "Монтаж Блока управления",
+            "algo_lsr": null,
+            "llm_lsr": "5",
+            "truth_lsr": "5",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Позиция ВОР 'Монтаж Блока управления' наиболее точно соответствует кандидату 1 'Пульт или табло с количеством сигналов: свыше 20 до 30', так как оба описания относятся к устройствам управления и сигна"
+          },
+          {
+            "vor": "7",
+            "vor_name": "Монтаж Устройства контрольного конечного",
+            "algo_lsr": null,
+            "llm_lsr": "7",
+            "truth_lsr": "7",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Выбранный кандидат соответствует технологии и количеству работ, указанных в ВОР."
+          },
+          {
+            "vor": "9",
+            "vor_name": "Монтаж Модуля входного магнитоконтактного",
+            "algo_lsr": null,
+            "llm_lsr": "9",
+            "truth_lsr": "9",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Второй вариант сметы соответствует по количеству и разделу, а также по типу работы, что делает его наиболее подходящим."
+          },
+          {
+            "vor": "11",
+            "vor_name": "Монтаж Блока исполнительного радиоканального",
+            "algo_lsr": null,
+            "llm_lsr": "11",
+            "truth_lsr": "11",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Количество устройств промежуточных на количество лучей: 1 соответствует количеству в ВОР, а также технология монтажа Блока исполнительного радиоканального лучше всего описывается этим кандидатом."
+          },
+          {
+            "vor": "13",
+            "vor_name": "Монтаж блока питания",
+            "algo_lsr": null,
+            "llm_lsr": "13",
+            "truth_lsr": "13",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Позиция ВОР 'Монтаж блока питания' наиболее точно соответствует кандидату 1 'Отдельно устанавливаемый: преобразователь или блок питания', так как оба описания относятся к блоку питания и количество ра"
+          },
+          {
+            "vor": "31",
+            "vor_name": "Монтаж Извещателя теплового",
+            "algo_lsr": null,
+            "llm_lsr": "31",
+            "truth_lsr": "31",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант соответствует технологии извещателя теплового, что и указано в ВОР, а остальные варианты не соответствуют или имеют неверное количество."
+          },
+          {
+            "vor": "34",
+            "vor_name": "Монтаж Извещателя дымового",
+            "algo_lsr": null,
+            "llm_lsr": "34",
+            "truth_lsr": "34",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант кандидата наиболее точно соответствует извещателю дымового, так как он включает в себя дымовой фотоэлектрический извещатель, который наиболее вероятно используется в данной позиции ВОР."
+          }
+        ],
+        "broken_items": []
+      },
+      "repeat": 3
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "hybrid_local",
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": 137,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 12,
+      "timing": {
+        "parse_s": 3.1588,
+        "algo_s": 0.2185,
+        "llm_total_s": 189.0923,
+        "llm_call_median_s": 69.7111,
+        "llm_call_p95_s": 86.0222,
+        "llm_first_call_s": 16.7595,
+        "total_s": 192.4696,
+        "call_latencies_s": [
+          16.7595,
+          30.4809,
+          45.3278,
+          58.3391,
+          71.3212,
+          66.9661,
+          70.0587,
+          69.3636,
+          74.4655,
+          79.0866,
+          84.2616,
+          88.174
+        ]
+      },
+      "llm": {
+        "calls_total": 12,
+        "calls_ok": 12,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 12,
+        "pruned": 0,
+        "confirmed": 12,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 11326,
+        "output_tokens": 683,
+        "total_tokens": 12009,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 140.489,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 0,
+        "unchanged_count": 137,
+        "disputed_sent_to_llm": 12,
+        "disputed_resolved_correctly": 12,
+        "fixed_items": [],
+        "broken_items": []
+      },
+      "repeat": 1
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "hybrid_local",
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": 137,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 12,
+      "timing": {
+        "parse_s": 2.7825,
+        "algo_s": 0.3934,
+        "llm_total_s": 148.4238,
+        "llm_call_median_s": 57.7695,
+        "llm_call_p95_s": 78.0245,
+        "llm_first_call_s": 15.794,
+        "total_s": 151.5998,
+        "call_latencies_s": [
+          15.794,
+          22.9189,
+          29.2116,
+          36.0316,
+          54.6157,
+          45.1125,
+          64.411,
+          76.3004,
+          80.1317,
+          69.3157,
+          73.752,
+          60.9232
+        ]
+      },
+      "llm": {
+        "calls_total": 12,
+        "calls_ok": 12,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 12,
+        "pruned": 0,
+        "confirmed": 12,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 11326,
+        "output_tokens": 728,
+        "total_tokens": 12054,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 110.657,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 0,
+        "unchanged_count": 137,
+        "disputed_sent_to_llm": 12,
+        "disputed_resolved_correctly": 12,
+        "fixed_items": [],
+        "broken_items": []
+      },
+      "repeat": 2
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "hybrid_local",
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": 137,
+      "wrong": 0,
+      "no_pair": 0,
+      "review": 12,
+      "timing": {
+        "parse_s": 3.427,
+        "algo_s": 0.2582,
+        "llm_total_s": 132.4113,
+        "llm_call_median_s": 49.7865,
+        "llm_call_p95_s": 60.6456,
+        "llm_first_call_s": 9.5854,
+        "total_s": 136.0965,
+        "call_latencies_s": [
+          9.5854,
+          17.2766,
+          37.2934,
+          45.3019,
+          62.2325,
+          59.3472,
+          58.561,
+          51.6063,
+          53.3507,
+          43.618,
+          47.9668,
+          56.3823
+        ]
+      },
+      "llm": {
+        "calls_total": 12,
+        "calls_ok": 12,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 12,
+        "pruned": 0,
+        "confirmed": 12,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 11326,
+        "output_tokens": 709,
+        "total_tokens": 12035,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 99.341,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 0,
+        "unchanged_count": 137,
+        "disputed_sent_to_llm": 12,
+        "disputed_resolved_correctly": 12,
+        "fixed_items": [],
+        "broken_items": []
+      },
+      "repeat": 3
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "hybrid_local",
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 12.417,
+        "algo_s": 1.02,
+        "llm_total_s": 23.8773,
+        "llm_call_median_s": 23.58,
+        "llm_call_p95_s": 23.58,
+        "llm_first_call_s": 23.58,
+        "total_s": 37.3143,
+        "call_latencies_s": [
+          23.58
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 1,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1090,
+        "output_tokens": 80,
+        "total_tokens": 1170,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 6.988,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "hybrid_local",
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 11.2181,
+        "algo_s": 0.9888,
+        "llm_total_s": 12.4535,
+        "llm_call_median_s": 12.146,
+        "llm_call_p95_s": 12.146,
+        "llm_first_call_s": 12.146,
+        "total_s": 24.6603,
+        "call_latencies_s": [
+          12.146
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 1,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1090,
+        "output_tokens": 78,
+        "total_tokens": 1168,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 4.618,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "hybrid_local",
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 10.894,
+        "algo_s": 1.0642,
+        "llm_total_s": 13.139,
+        "llm_call_median_s": 12.7828,
+        "llm_call_p95_s": 12.7828,
+        "llm_first_call_s": 12.7828,
+        "total_s": 25.0972,
+        "call_latencies_s": [
+          12.7828
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 1,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1090,
+        "output_tokens": 78,
+        "total_tokens": 1168,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 4.7,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "hybrid_local",
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 1.5174,
+        "algo_s": 0.112,
+        "llm_total_s": 33.8421,
+        "llm_call_median_s": 26.3119,
+        "llm_call_p95_s": 32.994,
+        "llm_first_call_s": 18.8874,
+        "total_s": 35.4716,
+        "call_latencies_s": [
+          18.8874,
+          33.7364
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1796,
+        "output_tokens": 117,
+        "total_tokens": 1913,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 42.737,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "hybrid_local",
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 2.6555,
+        "algo_s": 0.0884,
+        "llm_total_s": 17.8922,
+        "llm_call_median_s": 13.8544,
+        "llm_call_p95_s": 17.3988,
+        "llm_first_call_s": 9.9163,
+        "total_s": 20.6361,
+        "call_latencies_s": [
+          9.9163,
+          17.7926
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1796,
+        "output_tokens": 120,
+        "total_tokens": 1916,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 24.863,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "hybrid_local",
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 2.071,
+        "algo_s": 0.0977,
+        "llm_total_s": 17.2625,
+        "llm_call_median_s": 13.4324,
+        "llm_call_p95_s": 16.7896,
+        "llm_first_call_s": 9.7021,
+        "total_s": 19.4313,
+        "call_latencies_s": [
+          9.7021,
+          17.1627
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1796,
+        "output_tokens": 120,
+        "total_tokens": 1916,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 23.411,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "hybrid_local",
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 3,
+      "review": 8,
+      "timing": {
+        "parse_s": 8.0118,
+        "algo_s": 0.5725,
+        "llm_total_s": 169.1679,
+        "llm_call_median_s": 95.7491,
+        "llm_call_p95_s": 112.6014,
+        "llm_first_call_s": 24.6983,
+        "total_s": 177.7523,
+        "call_latencies_s": [
+          24.6983,
+          42.6807,
+          63.1763,
+          86.0083,
+          115.5402,
+          107.1435,
+          105.4899,
+          105.6168
+        ]
+      },
+      "llm": {
+        "calls_total": 8,
+        "calls_ok": 8,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 8,
+        "pruned": 0,
+        "confirmed": 5,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 3,
+        "unverified": 0,
+        "input_tokens": 7466,
+        "output_tokens": 749,
+        "total_tokens": 8215,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 47.912,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "hybrid_local",
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 3,
+      "review": 8,
+      "timing": {
+        "parse_s": 8.1034,
+        "algo_s": 0.4858,
+        "llm_total_s": 89.4697,
+        "llm_call_median_s": 47.0833,
+        "llm_call_p95_s": 59.3472,
+        "llm_first_call_s": 13.6825,
+        "total_s": 98.0588,
+        "call_latencies_s": [
+          13.6825,
+          31.0495,
+          43.309,
+          52.2071,
+          61.0784,
+          56.1323,
+          48.332,
+          45.8347
+        ]
+      },
+      "llm": {
+        "calls_total": 8,
+        "calls_ok": 8,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 8,
+        "pruned": 0,
+        "confirmed": 5,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 3,
+        "unverified": 0,
+        "input_tokens": 7466,
+        "output_tokens": 643,
+        "total_tokens": 8109,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 26.431,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "hybrid_local",
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 3,
+      "review": 8,
+      "timing": {
+        "parse_s": 7.2685,
+        "algo_s": 0.722,
+        "llm_total_s": 90.1705,
+        "llm_call_median_s": 51.6842,
+        "llm_call_p95_s": 63.2204,
+        "llm_first_call_s": 10.7373,
+        "total_s": 98.1609,
+        "call_latencies_s": [
+          10.7373,
+          22.5821,
+          40.0211,
+          53.5118,
+          64.0735,
+          61.6359,
+          58.4487,
+          49.8567
+        ]
+      },
+      "llm": {
+        "calls_total": 8,
+        "calls_ok": 8,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 8,
+        "pruned": 0,
+        "confirmed": 5,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 3,
+        "unverified": 0,
+        "input_tokens": 7466,
+        "output_tokens": 643,
+        "total_tokens": 8109,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 26.458,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "hybrid_local",
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 2.326,
+        "algo_s": 0.0922,
+        "llm_total_s": 18.601,
+        "llm_call_median_s": 18.5098,
+        "llm_call_p95_s": 18.5098,
+        "llm_first_call_s": 18.5098,
+        "total_s": 21.0192,
+        "call_latencies_s": [
+          18.5098
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 1,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 873,
+        "output_tokens": 65,
+        "total_tokens": 938,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 23.885,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "hybrid_local",
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 1.9938,
+        "algo_s": 0.1213,
+        "llm_total_s": 10.341,
+        "llm_call_median_s": 10.2517,
+        "llm_call_p95_s": 10.2517,
+        "llm_first_call_s": 10.2517,
+        "total_s": 12.4562,
+        "call_latencies_s": [
+          10.2517
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 1,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 873,
+        "output_tokens": 65,
+        "total_tokens": 938,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 14.155,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "hybrid_local",
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 1,
+      "timing": {
+        "parse_s": 2.2145,
+        "algo_s": 0.1113,
+        "llm_total_s": 10.332,
+        "llm_call_median_s": 10.2366,
+        "llm_call_p95_s": 10.2366,
+        "llm_first_call_s": 10.2366,
+        "total_s": 12.6577,
+        "call_latencies_s": [
+          10.2366
+        ]
+      },
+      "llm": {
+        "calls_total": 1,
+        "calls_ok": 1,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 1,
+        "pruned": 0,
+        "confirmed": 1,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 873,
+        "output_tokens": 65,
+        "total_tokens": 938,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 14.384,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "hybrid_local",
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 0.9308,
+        "algo_s": 0.0234,
+        "llm_total_s": 34.8456,
+        "llm_call_median_s": 27.0923,
+        "llm_call_p95_s": 34.0336,
+        "llm_first_call_s": 19.3797,
+        "total_s": 35.7998,
+        "call_latencies_s": [
+          19.3797,
+          34.8048
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1775,
+        "output_tokens": 129,
+        "total_tokens": 1904,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 155.651,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 1
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "hybrid_local",
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 0.9694,
+        "algo_s": 0.0235,
+        "llm_total_s": 16.6736,
+        "llm_call_median_s": 12.5012,
+        "llm_call_p95_s": 16.226,
+        "llm_first_call_s": 8.3626,
+        "total_s": 17.6666,
+        "call_latencies_s": [
+          8.3626,
+          16.6399
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1775,
+        "output_tokens": 118,
+        "total_tokens": 1893,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 76.811,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 2
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "hybrid_local",
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": null,
+      "wrong": null,
+      "no_pair": 0,
+      "review": 2,
+      "timing": {
+        "parse_s": 0.8546,
+        "algo_s": 0.0204,
+        "llm_total_s": 16.4217,
+        "llm_call_median_s": 13.2304,
+        "llm_call_p95_s": 16.0672,
+        "llm_first_call_s": 10.0786,
+        "total_s": 17.2967,
+        "call_latencies_s": [
+          10.0786,
+          16.3823
+        ]
+      },
+      "llm": {
+        "calls_total": 2,
+        "calls_ok": 2,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 0,
+        "no_answer": 0,
+        "disputed_sent": 2,
+        "pruned": 0,
+        "confirmed": 2,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 0,
+        "unverified": 0,
+        "input_tokens": 1775,
+        "output_tokens": 118,
+        "total_tokens": 1893,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 75.203,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": null,
+      "repeat": 3
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "hybrid_local",
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": 29,
+      "wrong": 0,
+      "no_pair": 1,
+      "review": 6,
+      "timing": {
+        "parse_s": 2.4463,
+        "algo_s": 0.0776,
+        "llm_total_s": 217.9685,
+        "llm_call_median_s": 146.0535,
+        "llm_call_p95_s": 204.8287,
+        "llm_first_call_s": 28.3856,
+        "total_s": 220.4924,
+        "call_latencies_s": [
+          28.3856,
+          84.0376,
+          116.0245,
+          176.0824,
+          209.9446,
+          189.481
+        ]
+      },
+      "llm": {
+        "calls_total": 6,
+        "calls_ok": 6,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 1,
+        "no_answer": 1,
+        "disputed_sent": 6,
+        "pruned": 0,
+        "confirmed": 4,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 1,
+        "unverified": 0,
+        "input_tokens": 9664,
+        "output_tokens": 663,
+        "total_tokens": 10327,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 734.975,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 1,
+        "unchanged_count": 29,
+        "disputed_sent_to_llm": 6,
+        "disputed_resolved_correctly": 5,
+        "fixed_items": [],
+        "broken_items": [
+          {
+            "vor": "10",
+            "vor_name": "Устройство диффузионной трехслойной мембраны по слою теплоизоляции (Супердиффузионная мембрана (AM) Атмен Standart 120г/м², 70 м2)",
+            "algo_lsr": "14",
+            "llm_lsr": null,
+            "truth_lsr": "14",
+            "algo_status": "correct",
+            "llm_status": "no_pair",
+            "ai_decision": "Отклонено ИИ",
+            "ai_reason": "Кандидаты из сметы ЛСР не соответствуют технологии устройства диффузионной трехслойной мембраны. Предложенные варианты относятся к другим разделам и характеристикам работ."
+          }
+        ]
+      },
+      "repeat": 1
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "hybrid_local",
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": 29,
+      "wrong": 0,
+      "no_pair": 1,
+      "review": 6,
+      "timing": {
+        "parse_s": 2.4373,
+        "algo_s": 0.0672,
+        "llm_total_s": 257.7065,
+        "llm_call_median_s": 78.4612,
+        "llm_call_p95_s": 252.7749,
+        "llm_first_call_s": 18.0936,
+        "total_s": 260.2109,
+        "call_latencies_s": [
+          18.0936,
+          28.693,
+          44.6014,
+          112.321,
+          238.2717,
+          257.6092
+        ]
+      },
+      "llm": {
+        "calls_total": 6,
+        "calls_ok": 6,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 1,
+        "no_answer": 1,
+        "disputed_sent": 6,
+        "pruned": 0,
+        "confirmed": 4,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 1,
+        "unverified": 0,
+        "input_tokens": 9664,
+        "output_tokens": 1267,
+        "total_tokens": 10931,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 867.37,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 1,
+        "unchanged_count": 29,
+        "disputed_sent_to_llm": 6,
+        "disputed_resolved_correctly": 5,
+        "fixed_items": [],
+        "broken_items": [
+          {
+            "vor": "10",
+            "vor_name": "Устройство диффузионной трехслойной мембраны по слою теплоизоляции (Супердиффузионная мембрана (AM) Атмен Standart 120г/м², 70 м2)",
+            "algo_lsr": "14",
+            "llm_lsr": null,
+            "truth_lsr": "14",
+            "algo_status": "correct",
+            "llm_status": "no_pair",
+            "ai_decision": "Отклонено ИИ",
+            "ai_reason": "Выбранный алгоритм и кандидаты из сметы не соответствуют технологии устройства диффузионной трехслойной мембраны. Всем предложенным вариантам отсутствуют характеристики AM Атмен Standart 120г/м², что "
+          }
+        ]
+      },
+      "repeat": 2
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "hybrid_local",
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": 29,
+      "wrong": 0,
+      "no_pair": 1,
+      "review": 6,
+      "timing": {
+        "parse_s": 2.2415,
+        "algo_s": 0.0709,
+        "llm_total_s": 354.968,
+        "llm_call_median_s": 46.6853,
+        "llm_call_p95_s": 294.4631,
+        "llm_first_call_s": 16.7669,
+        "total_s": 357.2804,
+        "call_latencies_s": [
+          16.7669,
+          31.0486,
+          41.7666,
+          51.604,
+          113.1515,
+          354.9003
+        ]
+      },
+      "llm": {
+        "calls_total": 6,
+        "calls_ok": 6,
+        "errors": 0,
+        "timeouts": 0,
+        "invalid": 1,
+        "no_answer": 1,
+        "disputed_sent": 6,
+        "pruned": 0,
+        "confirmed": 4,
+        "reassigned": 0,
+        "accepted": 0,
+        "rejected": 1,
+        "unverified": 0,
+        "input_tokens": 9664,
+        "output_tokens": 1267,
+        "total_tokens": 10931,
+        "cost_rub": 0.0
+      },
+      "per_100": {
+        "time_per_100_s": 1190.935,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": 0,
+        "broken_count": 1,
+        "unchanged_count": 29,
+        "disputed_sent_to_llm": 6,
+        "disputed_resolved_correctly": 5,
+        "fixed_items": [],
+        "broken_items": [
+          {
+            "vor": "10",
+            "vor_name": "Устройство диффузионной трехслойной мембраны по слою теплоизоляции (Супердиффузионная мембрана (AM) Атмен Standart 120г/м², 70 м2)",
+            "algo_lsr": "14",
+            "llm_lsr": null,
+            "truth_lsr": "14",
+            "algo_status": "correct",
+            "llm_status": "no_pair",
+            "ai_decision": "Отклонено ИИ",
+            "ai_reason": "Выбранный алгоритм и кандидаты из сметы не соответствуют технологии устройства диффузионной трехслойной мембраны. Всем предложенным вариантам отсутствуют характеристики AM Атмен Standart 120г/м², что "
+          }
+        ]
+      },
+      "repeat": 3
+    }
+  ],
+  "summary": [
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "algo",
+      "repeats": 3,
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": {
+        "median": 71.0,
+        "min": 71.0,
+        "max": 71.0
+      },
+      "wrong": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "no_pair": {
+        "median": 15.0,
+        "min": 15.0,
+        "max": 15.0
+      },
+      "review": {
+        "median": 24.0,
+        "min": 24.0,
+        "max": 24.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 1.6637,
+          "min": 1.5908,
+          "max": 1.7456
+        },
+        "algo_s": {
+          "median": 0.0955,
+          "min": 0.0941,
+          "max": 0.1017
+        },
+        "llm_total_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "total_s": {
+          "median": 1.7592,
+          "min": 1.6849,
+          "max": 1.8474
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "disputed_sent": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "output_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "total_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 2.046,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "algo",
+      "repeats": 3,
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": {
+        "median": 137.0,
+        "min": 137.0,
+        "max": 137.0
+      },
+      "wrong": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 12.0,
+        "min": 12.0,
+        "max": 12.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 3.8156,
+          "min": 3.6626,
+          "max": 3.9451
+        },
+        "algo_s": {
+          "median": 0.2944,
+          "min": 0.2813,
+          "max": 0.311
+        },
+        "llm_total_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "total_s": {
+          "median": 4.0969,
+          "min": 3.957,
+          "max": 4.2561
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "disputed_sent": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "output_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "total_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 2.99,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "algo",
+      "repeats": 3,
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 12.8474,
+          "min": 11.8282,
+          "max": 15.5304
+        },
+        "algo_s": {
+          "median": 1.4944,
+          "min": 1.1497,
+          "max": 1.5402
+        },
+        "llm_total_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "total_s": {
+          "median": 14.3875,
+          "min": 12.9779,
+          "max": 17.0248
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "disputed_sent": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "output_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "total_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 2.694,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "algo",
+      "repeats": 3,
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 1.8757,
+          "min": 1.55,
+          "max": 2.4815
+        },
+        "algo_s": {
+          "median": 0.0916,
+          "min": 0.0869,
+          "max": 0.0949
+        },
+        "llm_total_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "total_s": {
+          "median": 1.9705,
+          "min": 1.6415,
+          "max": 2.5684
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "disputed_sent": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "output_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "total_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 2.374,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "algo",
+      "repeats": 3,
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 8.0,
+        "min": 8.0,
+        "max": 8.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 6.3929,
+          "min": 6.3927,
+          "max": 6.6335
+        },
+        "algo_s": {
+          "median": 0.4662,
+          "min": 0.4429,
+          "max": 0.4753
+        },
+        "llm_total_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "total_s": {
+          "median": 6.868,
+          "min": 6.8358,
+          "max": 7.0997
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "disputed_sent": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "output_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "total_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 1.851,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "algo",
+      "repeats": 3,
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 1.7428,
+          "min": 1.6324,
+          "max": 2.0249
+        },
+        "algo_s": {
+          "median": 0.0838,
+          "min": 0.0828,
+          "max": 0.0964
+        },
+        "llm_total_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "total_s": {
+          "median": 1.8266,
+          "min": 1.7151,
+          "max": 2.1213
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "disputed_sent": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "output_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "total_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 2.076,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "algo",
+      "repeats": 3,
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 0.7511,
+          "min": 0.6882,
+          "max": 0.8012
+        },
+        "algo_s": {
+          "median": 0.0228,
+          "min": 0.0209,
+          "max": 0.0288
+        },
+        "llm_total_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "total_s": {
+          "median": 0.772,
+          "min": 0.7109,
+          "max": 0.8299
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "disputed_sent": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "output_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "total_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 3.357,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "algo",
+      "repeats": 3,
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": {
+        "median": 30.0,
+        "min": 30.0,
+        "max": 30.0
+      },
+      "wrong": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 6.0,
+        "min": 6.0,
+        "max": 6.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 2.1959,
+          "min": 2.0968,
+          "max": 2.3797
+        },
+        "algo_s": {
+          "median": 0.0712,
+          "min": 0.0675,
+          "max": 0.0728
+        },
+        "llm_total_s": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "llm_call_median_s": 0.0,
+        "llm_call_p95_s": 0.0,
+        "total_s": {
+          "median": 2.2635,
+          "min": 2.1681,
+          "max": 2.4525
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "disputed_sent": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "output_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "total_tokens": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 7.545,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid",
+      "repeats": 3,
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": {
+        "median": 80.0,
+        "min": 80.0,
+        "max": 81.0
+      },
+      "wrong": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "no_pair": {
+        "median": 4.0,
+        "min": 4.0,
+        "max": 5.0
+      },
+      "review": {
+        "median": 24.0,
+        "min": 24.0,
+        "max": 24.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 1.3257,
+          "min": 1.212,
+          "max": 1.3478
+        },
+        "algo_s": {
+          "median": 0.0698,
+          "min": 0.0592,
+          "max": 0.0712
+        },
+        "llm_total_s": {
+          "median": 14.4567,
+          "min": 13.1447,
+          "max": 14.6467
+        },
+        "llm_call_median_s": 2.3443,
+        "llm_call_p95_s": 4.4581,
+        "total_s": {
+          "median": 15.8637,
+          "min": 14.5415,
+          "max": 15.9284
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 25.0,
+          "min": 25.0,
+          "max": 25.0
+        },
+        "disputed_sent": {
+          "median": 25.0,
+          "min": 25.0,
+          "max": 25.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 18606.0,
+          "min": 18606.0,
+          "max": 18606.0
+        },
+        "output_tokens": {
+          "median": 1538.0,
+          "min": 1534.0,
+          "max": 1601.0
+        },
+        "total_tokens": {
+          "median": 20144.0,
+          "min": 20140.0,
+          "max": 20207.0
+        },
+        "cost_rub": {
+          "median": 2.1682,
+          "min": 2.1674,
+          "max": 2.1808
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 18.446,
+        "cost_per_100_rub": 2.5212
+      },
+      "diff_vs_algo": {
+        "fixed_count": {
+          "median": 9.0,
+          "min": 9.0,
+          "max": 10.0
+        },
+        "broken_count": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "unchanged_count": {
+          "median": 77.0,
+          "min": 76.0,
+          "max": 77.0
+        },
+        "disputed_sent_to_llm": {
+          "median": 25.0,
+          "min": 25.0,
+          "max": 25.0
+        },
+        "disputed_resolved_correctly": {
+          "median": 19.0,
+          "min": 19.0,
+          "max": 20.0
+        },
+        "sample_run_fixed": [
+          {
+            "vor": "3",
+            "vor_name": "Монтаж Радиорасширителя",
+            "algo_lsr": null,
+            "llm_lsr": "3",
+            "truth_lsr": "3",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "расценка 1 соответствует типу работ (промежуточные устройства) и разделу, количество и единица измерения совпадают с ВОР"
+          },
+          {
+            "vor": "5",
+            "vor_name": "Монтаж Блока управления",
+            "algo_lsr": null,
+            "llm_lsr": "5",
+            "truth_lsr": "5",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат наиболее близок к понятию «блок управления» по функциональному назначению и разделу работ, в отличие от других вариантов, ориентированных на отдельные элементы управления или промежуто"
+          },
+          {
+            "vor": "7",
+            "vor_name": "Монтаж Устройства контрольного конечного",
+            "algo_lsr": null,
+            "llm_lsr": "7",
+            "truth_lsr": "7",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый кандидат соответствует разделу и единице измерения, хотя наименование немного отличается от ВОР, но в рамках монтажных работ и схожести характеристик может быть приемлемым вариантом"
+          },
+          {
+            "vor": "11",
+            "vor_name": "Монтаж Блока исполнительного радиоканального",
+            "algo_lsr": null,
+            "llm_lsr": "11",
+            "truth_lsr": "11",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "позиция ВОР «Монтаж Блока исполнительного радиоканального» наиболее соответствует расценке «Устройства промежуточные на количество лучей: 1» (кандидат 2) по разделу, типу работ и назначению, в отличие"
+          },
+          {
+            "vor": "13",
+            "vor_name": "Монтаж блока питания",
+            "algo_lsr": null,
+            "llm_lsr": "13",
+            "truth_lsr": "13",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует позиции ВОР — монтаж блока питания, раздел и единица измерения совпадают"
+          },
+          {
+            "vor": "19",
+            "vor_name": "Монтаж Аккумуляторов",
+            "algo_lsr": null,
+            "llm_lsr": "19",
+            "truth_lsr": "19",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат соответствует типу работ (монтажные работы) и единице измерения (шт), подходит для монтажа оборудования, в том числе аккумуляторов"
+          },
+          {
+            "vor": "31",
+            "vor_name": "Монтаж Извещателя теплового",
+            "algo_lsr": null,
+            "llm_lsr": "31",
+            "truth_lsr": "31",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует типу работы (монтаж теплового извещателя) и разделу, остальные варианты описывают иные устройства или типы извещателей"
+          },
+          {
+            "vor": "34",
+            "vor_name": "Монтаж Извещателя дымового",
+            "algo_lsr": null,
+            "llm_lsr": "34",
+            "truth_lsr": "34",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "первый кандидат точно соответствует позиции ВОР — монтаж дымового извещателя, совпадает единица измерения (шт), количество и раздел работ"
+          },
+          {
+            "vor": "53",
+            "vor_name": "Монтаж Короба кабельного",
+            "algo_lsr": null,
+            "llm_lsr": "53",
+            "truth_lsr": "53",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "только первый кандидат соответствует работе по монтажу короба, остальные относятся к другим видам работ"
+          }
+        ],
+        "sample_run_broken": []
+      }
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "hybrid",
+      "repeats": 3,
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": {
+        "median": 137.0,
+        "min": 137.0,
+        "max": 137.0
+      },
+      "wrong": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 12.0,
+        "min": 12.0,
+        "max": 12.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 2.77,
+          "min": 2.7366,
+          "max": 2.9187
+        },
+        "algo_s": {
+          "median": 0.1846,
+          "min": 0.1681,
+          "max": 0.1872
+        },
+        "llm_total_s": {
+          "median": 6.2851,
+          "min": 6.2557,
+          "max": 6.982
+        },
+        "llm_call_median_s": 1.6263,
+        "llm_call_p95_s": 4.4771,
+        "total_s": {
+          "median": 9.3885,
+          "min": 9.1605,
+          "max": 9.9392
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 12.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "disputed_sent": {
+          "median": 12.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 1.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 8180.0,
+          "min": 8180.0,
+          "max": 8180.0
+        },
+        "output_tokens": {
+          "median": 615.0,
+          "min": 607.0,
+          "max": 619.0
+        },
+        "total_tokens": {
+          "median": 8795.0,
+          "min": 8787.0,
+          "max": 8799.0
+        },
+        "cost_rub": {
+          "median": 0.941,
+          "min": 0.9394,
+          "max": 0.9418
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 6.853,
+        "cost_per_100_rub": 0.6869
+      },
+      "diff_vs_algo": {
+        "fixed_count": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "broken_count": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "unchanged_count": {
+          "median": 137.0,
+          "min": 137.0,
+          "max": 137.0
+        },
+        "disputed_sent_to_llm": {
+          "median": 12.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "disputed_resolved_correctly": {
+          "median": 12.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "sample_run_fixed": [],
+        "sample_run_broken": []
+      }
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "hybrid",
+      "repeats": 3,
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 9.8399,
+          "min": 9.6599,
+          "max": 10.5967
+        },
+        "algo_s": {
+          "median": 0.9416,
+          "min": 0.9264,
+          "max": 1.8978
+        },
+        "llm_total_s": {
+          "median": 3.2011,
+          "min": 2.1878,
+          "max": 3.4918
+        },
+        "llm_call_median_s": 2.938,
+        "llm_call_p95_s": 3.196,
+        "total_s": {
+          "median": 14.7242,
+          "min": 12.7893,
+          "max": 15.2295
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "disputed_sent": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 818.0,
+          "min": 818.0,
+          "max": 818.0
+        },
+        "output_tokens": {
+          "median": 52.0,
+          "min": 51.0,
+          "max": 52.0
+        },
+        "total_tokens": {
+          "median": 870.0,
+          "min": 869.0,
+          "max": 870.0
+        },
+        "cost_rub": {
+          "median": 0.0922,
+          "min": 0.092,
+          "max": 0.0922
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 2.757,
+        "cost_per_100_rub": 0.0173
+      }
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "hybrid",
+      "repeats": 3,
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 1.8912,
+          "min": 1.6381,
+          "max": 2.4198
+        },
+        "algo_s": {
+          "median": 0.095,
+          "min": 0.0949,
+          "max": 0.0974
+        },
+        "llm_total_s": {
+          "median": 3.2301,
+          "min": 2.9425,
+          "max": 3.5983
+        },
+        "llm_call_median_s": 3.0024,
+        "llm_call_p95_s": 3.5128,
+        "total_s": {
+          "median": 5.2187,
+          "min": 4.6756,
+          "max": 6.113
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "disputed_sent": {
+          "median": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 1250.0,
+          "min": 1250.0,
+          "max": 1250.0
+        },
+        "output_tokens": {
+          "median": 104.0,
+          "min": 103.0,
+          "max": 104.0
+        },
+        "total_tokens": {
+          "median": 1354.0,
+          "min": 1353.0,
+          "max": 1354.0
+        },
+        "cost_rub": {
+          "median": 0.1458,
+          "min": 0.1456,
+          "max": 0.1458
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 6.288,
+        "cost_per_100_rub": 0.1757
+      }
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "hybrid",
+      "repeats": 3,
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 8.0,
+        "min": 8.0,
+        "max": 8.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 6.5542,
+          "min": 6.5382,
+          "max": 6.761
+        },
+        "algo_s": {
+          "median": 0.4722,
+          "min": 0.4687,
+          "max": 0.5009
+        },
+        "llm_total_s": {
+          "median": 5.1134,
+          "min": 5.035,
+          "max": 6.7798
+        },
+        "llm_call_median_s": 2.071,
+        "llm_call_p95_s": 3.5618,
+        "total_s": {
+          "median": 12.1238,
+          "min": 12.0901,
+          "max": 14.0095
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 8.0,
+          "min": 8.0,
+          "max": 8.0
+        },
+        "disputed_sent": {
+          "median": 8.0,
+          "min": 8.0,
+          "max": 8.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 5302.0,
+          "min": 5302.0,
+          "max": 5302.0
+        },
+        "output_tokens": {
+          "median": 439.0,
+          "min": 430.0,
+          "max": 448.0
+        },
+        "total_tokens": {
+          "median": 5741.0,
+          "min": 5732.0,
+          "max": 5750.0
+        },
+        "cost_rub": {
+          "median": 0.618,
+          "min": 0.6162,
+          "max": 0.6198
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 3.268,
+        "cost_per_100_rub": 0.1666
+      }
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "hybrid",
+      "repeats": 3,
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 1.8949,
+          "min": 1.7155,
+          "max": 2.2757
+        },
+        "algo_s": {
+          "median": 0.093,
+          "min": 0.0895,
+          "max": 0.0941
+        },
+        "llm_total_s": {
+          "median": 2.86,
+          "min": 1.7592,
+          "max": 3.217
+        },
+        "llm_call_median_s": 2.7913,
+        "llm_call_p95_s": 3.1109,
+        "total_s": {
+          "median": 4.849,
+          "min": 4.1279,
+          "max": 5.022
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "disputed_sent": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "no_answer": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 630.0,
+          "min": 630.0,
+          "max": 630.0
+        },
+        "output_tokens": {
+          "median": 61.0,
+          "min": 61.0,
+          "max": 70.0
+        },
+        "total_tokens": {
+          "median": 691.0,
+          "min": 691.0,
+          "max": 700.0
+        },
+        "cost_rub": {
+          "median": 0.0752,
+          "min": 0.0752,
+          "max": 0.077
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 5.51,
+        "cost_per_100_rub": 0.0855
+      }
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "hybrid",
+      "repeats": 3,
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 0.8726,
+          "min": 0.6979,
+          "max": 0.92
+        },
+        "algo_s": {
+          "median": 0.0215,
+          "min": 0.0208,
+          "max": 0.0235
+        },
+        "llm_total_s": {
+          "median": 3.0583,
+          "min": 2.7652,
+          "max": 3.3027
+        },
+        "llm_call_median_s": 3.0202,
+        "llm_call_p95_s": 3.2605,
+        "total_s": {
+          "median": 3.7777,
+          "min": 3.7061,
+          "max": 4.1988
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "disputed_sent": {
+          "median": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 1307.0,
+          "min": 1307.0,
+          "max": 1307.0
+        },
+        "output_tokens": {
+          "median": 100.0,
+          "min": 100.0,
+          "max": 100.0
+        },
+        "total_tokens": {
+          "median": 1407.0,
+          "min": 1407.0,
+          "max": 1407.0
+        },
+        "cost_rub": {
+          "median": 0.1507,
+          "min": 0.1507,
+          "max": 0.1507
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 16.425,
+        "cost_per_100_rub": 0.6552
+      }
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "hybrid",
+      "repeats": 3,
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": {
+        "median": 29.0,
+        "min": 28.0,
+        "max": 29.0
+      },
+      "wrong": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 2.0
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 6.0,
+        "min": 6.0,
+        "max": 6.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 2.2394,
+          "min": 2.1701,
+          "max": 3.214
+        },
+        "algo_s": {
+          "median": 0.0833,
+          "min": 0.0693,
+          "max": 0.0985
+        },
+        "llm_total_s": {
+          "median": 6.0948,
+          "min": 5.3627,
+          "max": 7.6973
+        },
+        "llm_call_median_s": 3.2933,
+        "llm_call_p95_s": 4.6513,
+        "total_s": {
+          "median": 9.4073,
+          "min": 7.6161,
+          "max": 10.006
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "disputed_sent": {
+          "median": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "no_answer": {
+          "median": 2.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 6964.0,
+          "min": 6964.0,
+          "max": 6964.0
+        },
+        "output_tokens": {
+          "median": 450.0,
+          "min": 443.0,
+          "max": 460.0
+        },
+        "total_tokens": {
+          "median": 7414.0,
+          "min": 7407.0,
+          "max": 7424.0
+        },
+        "cost_rub": {
+          "median": 0.7864,
+          "min": 0.785,
+          "max": 0.7884
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 31.358,
+        "cost_per_100_rub": 2.6213
+      },
+      "diff_vs_algo": {
+        "fixed_count": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "broken_count": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 2.0
+        },
+        "unchanged_count": {
+          "median": 29.0,
+          "min": 28.0,
+          "max": 29.0
+        },
+        "disputed_sent_to_llm": {
+          "median": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "disputed_resolved_correctly": {
+          "median": 5.0,
+          "min": 4.0,
+          "max": 5.0
+        },
+        "sample_run_fixed": [],
+        "sample_run_broken": [
+          {
+            "vor": "13",
+            "vor_name": "Покрытие кровли фанерой в два слоя с наружными слоями из шпона березы, марка ФК, сорт I/II, шлифованной, толщина 12 мм",
+            "algo_lsr": "19",
+            "llm_lsr": "9",
+            "truth_lsr": "19",
+            "algo_status": "correct",
+            "llm_status": "wrong",
+            "ai_decision": "Переназначено ИИ",
+            "ai_reason": "кандидат №2 соответствует характеристикам фанеры из ВОР (марка ФК, сорт I/II, шлифованная, толщина 12–15 мм), в отличие от кандидата №1, который относится к устройству полов, а не кровли"
+          }
+        ]
+      }
+    },
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid_local",
+      "repeats": 3,
+      "total_vor": 86,
+      "total_lsr": 86,
+      "has_truth": true,
+      "truth_count": 86,
+      "correct": {
+        "median": 79.0,
+        "min": 79.0,
+        "max": 79.0
+      },
+      "wrong": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "no_pair": {
+        "median": 6.0,
+        "min": 6.0,
+        "max": 6.0
+      },
+      "review": {
+        "median": 24.0,
+        "min": 24.0,
+        "max": 24.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 1.6077,
+          "min": 1.5672,
+          "max": 1.9269
+        },
+        "algo_s": {
+          "median": 0.0761,
+          "min": 0.0753,
+          "max": 0.0817
+        },
+        "llm_total_s": {
+          "median": 322.7026,
+          "min": 305.1479,
+          "max": 322.9735
+        },
+        "llm_call_median_s": 60.5231,
+        "llm_call_p95_s": 78.205,
+        "total_s": {
+          "median": 324.3459,
+          "min": 306.8373,
+          "max": 324.9757
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 25.0,
+          "min": 25.0,
+          "max": 25.0
+        },
+        "disputed_sent": {
+          "median": 25.0,
+          "min": 25.0,
+          "max": 25.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 25247.0,
+          "min": 25247.0,
+          "max": 25247.0
+        },
+        "output_tokens": {
+          "median": 2121.0,
+          "min": 2090.0,
+          "max": 2121.0
+        },
+        "total_tokens": {
+          "median": 27368.0,
+          "min": 27337.0,
+          "max": 27368.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 377.146,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": {
+          "median": 8.0,
+          "min": 8.0,
+          "max": 8.0
+        },
+        "broken_count": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "unchanged_count": {
+          "median": 78.0,
+          "min": 78.0,
+          "max": 78.0
+        },
+        "disputed_sent_to_llm": {
+          "median": 25.0,
+          "min": 25.0,
+          "max": 25.0
+        },
+        "disputed_resolved_correctly": {
+          "median": 18.0,
+          "min": 18.0,
+          "max": 18.0
+        },
+        "sample_run_fixed": [
+          {
+            "vor": "3",
+            "vor_name": "Монтаж Радиорасширителя",
+            "algo_lsr": null,
+            "llm_lsr": "3",
+            "truth_lsr": "3",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант кандидата соответствует технологии монтажа радиорасширителя, так как он устанавливается на количество лучей, что согласуется с позицией ВОР. Другие варианты не соответствуют или не подх"
+          },
+          {
+            "vor": "5",
+            "vor_name": "Монтаж Блока управления",
+            "algo_lsr": null,
+            "llm_lsr": "5",
+            "truth_lsr": "5",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Позиция ВОР 'Монтаж Блока управления' наиболее точно соответствует кандидату 1 'Пульт или табло с количеством сигналов: свыше 20 до 30', так как блок управления обычно включает в себя пульт или табло "
+          },
+          {
+            "vor": "7",
+            "vor_name": "Монтаж Устройства контрольного конечного",
+            "algo_lsr": null,
+            "llm_lsr": "7",
+            "truth_lsr": "7",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Выбранный кандидат соответствует технологии и количеству работ, указанных в ВОР."
+          },
+          {
+            "vor": "9",
+            "vor_name": "Монтаж Модуля входного магнитоконтактного",
+            "algo_lsr": null,
+            "llm_lsr": "9",
+            "truth_lsr": "9",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Второй вариант сметы соответствует по количеству и разделу, а также по ключевым характеристикам, указанным в ВОР."
+          },
+          {
+            "vor": "11",
+            "vor_name": "Монтаж Блока исполнительного радиоканального",
+            "algo_lsr": null,
+            "llm_lsr": "11",
+            "truth_lsr": "11",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Количество устройств промежуточных на количество лучей: 1 соответствует количеству в ВОР, а также технология монтажа Блока исполнительного радиоканального лучше всего описывается этим кандидатом."
+          },
+          {
+            "vor": "13",
+            "vor_name": "Монтаж блока питания",
+            "algo_lsr": null,
+            "llm_lsr": "13",
+            "truth_lsr": "13",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Позиция ВОР 'Монтаж блока питания' наиболее точно соответствует кандидату 1 'Отдельно устанавливаемый: преобразователь или блок питания', так как оба описания относятся к блоку питания и количество ра"
+          },
+          {
+            "vor": "31",
+            "vor_name": "Монтаж Извещателя теплового",
+            "algo_lsr": null,
+            "llm_lsr": "31",
+            "truth_lsr": "31",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант соответствует технологии извещателя теплового, что и указано в ВОР, а остальные варианты не соответствуют или имеют неверное количество."
+          },
+          {
+            "vor": "34",
+            "vor_name": "Монтаж Извещателя дымового",
+            "algo_lsr": null,
+            "llm_lsr": "34",
+            "truth_lsr": "34",
+            "algo_status": "no_pair",
+            "llm_status": "correct",
+            "ai_decision": "Подобрано ИИ",
+            "ai_reason": "Первый вариант кандидата наиболее точно соответствует извещателю дымового, так как он включает в себя дымовой фотоэлектрический извещатель, который наиболее вероятно используется в данной позиции ВОР."
+          }
+        ],
+        "sample_run_broken": []
+      }
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "hybrid_local",
+      "repeats": 3,
+      "total_vor": 137,
+      "total_lsr": 137,
+      "has_truth": true,
+      "truth_count": 137,
+      "correct": {
+        "median": 137.0,
+        "min": 137.0,
+        "max": 137.0
+      },
+      "wrong": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 12.0,
+        "min": 12.0,
+        "max": 12.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 3.1588,
+          "min": 2.7825,
+          "max": 3.427
+        },
+        "algo_s": {
+          "median": 0.2582,
+          "min": 0.2185,
+          "max": 0.3934
+        },
+        "llm_total_s": {
+          "median": 148.4238,
+          "min": 132.4113,
+          "max": 189.0923
+        },
+        "llm_call_median_s": 57.3607,
+        "llm_call_p95_s": 81.1642,
+        "total_s": {
+          "median": 151.5998,
+          "min": 136.0965,
+          "max": 192.4696
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 12.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "disputed_sent": {
+          "median": 12.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 11326.0,
+          "min": 11326.0,
+          "max": 11326.0
+        },
+        "output_tokens": {
+          "median": 709.0,
+          "min": 683.0,
+          "max": 728.0
+        },
+        "total_tokens": {
+          "median": 12035.0,
+          "min": 12009.0,
+          "max": 12054.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 110.657,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "broken_count": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "unchanged_count": {
+          "median": 137.0,
+          "min": 137.0,
+          "max": 137.0
+        },
+        "disputed_sent_to_llm": {
+          "median": 12.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "disputed_resolved_correctly": {
+          "median": 12.0,
+          "min": 12.0,
+          "max": 12.0
+        },
+        "sample_run_fixed": [],
+        "sample_run_broken": []
+      }
+    },
+    {
+      "pair": "Калуга (1 этаж кабинеты)",
+      "mode": "hybrid_local",
+      "repeats": 3,
+      "total_vor": 534,
+      "total_lsr": 534,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 11.2181,
+          "min": 10.894,
+          "max": 12.417
+        },
+        "algo_s": {
+          "median": 1.02,
+          "min": 0.9888,
+          "max": 1.0642
+        },
+        "llm_total_s": {
+          "median": 13.139,
+          "min": 12.4535,
+          "max": 23.8773
+        },
+        "llm_call_median_s": 12.7828,
+        "llm_call_p95_s": 22.5003,
+        "total_s": {
+          "median": 25.0972,
+          "min": 24.6603,
+          "max": 37.3143
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "disputed_sent": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 1090.0,
+          "min": 1090.0,
+          "max": 1090.0
+        },
+        "output_tokens": {
+          "median": 78.0,
+          "min": 78.0,
+          "max": 80.0
+        },
+        "total_tokens": {
+          "median": 1168.0,
+          "min": 1168.0,
+          "max": 1170.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 4.7,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Помещение 163",
+      "mode": "hybrid_local",
+      "repeats": 3,
+      "total_vor": 83,
+      "total_lsr": 83,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 2.071,
+          "min": 1.5174,
+          "max": 2.6555
+        },
+        "algo_s": {
+          "median": 0.0977,
+          "min": 0.0884,
+          "max": 0.112
+        },
+        "llm_total_s": {
+          "median": 17.8922,
+          "min": 17.2625,
+          "max": 33.8421
+        },
+        "llm_call_median_s": 17.4777,
+        "llm_call_p95_s": 30.0242,
+        "total_s": {
+          "median": 20.6361,
+          "min": 19.4313,
+          "max": 35.4716
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "disputed_sent": {
+          "median": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 1796.0,
+          "min": 1796.0,
+          "max": 1796.0
+        },
+        "output_tokens": {
+          "median": 120.0,
+          "min": 117.0,
+          "max": 120.0
+        },
+        "total_tokens": {
+          "median": 1916.0,
+          "min": 1913.0,
+          "max": 1916.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 24.863,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Чайная Анастасьевка",
+      "mode": "hybrid_local",
+      "repeats": 3,
+      "total_vor": 371,
+      "total_lsr": 371,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 3.0,
+        "min": 3.0,
+        "max": 3.0
+      },
+      "review": {
+        "median": 8.0,
+        "min": 8.0,
+        "max": 8.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 8.0118,
+          "min": 7.2685,
+          "max": 8.1034
+        },
+        "algo_s": {
+          "median": 0.5725,
+          "min": 0.4858,
+          "max": 0.722
+        },
+        "llm_total_s": {
+          "median": 90.1705,
+          "min": 89.4697,
+          "max": 169.1679
+        },
+        "llm_call_median_s": 52.8594,
+        "llm_call_p95_s": 106.9145,
+        "total_s": {
+          "median": 98.1609,
+          "min": 98.0588,
+          "max": 177.7523
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 8.0,
+          "min": 8.0,
+          "max": 8.0
+        },
+        "disputed_sent": {
+          "median": 8.0,
+          "min": 8.0,
+          "max": 8.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 7466.0,
+          "min": 7466.0,
+          "max": 7466.0
+        },
+        "output_tokens": {
+          "median": 643.0,
+          "min": 643.0,
+          "max": 749.0
+        },
+        "total_tokens": {
+          "median": 8109.0,
+          "min": 8109.0,
+          "max": 8215.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 26.458,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Ремонт и утеплитель",
+      "mode": "hybrid_local",
+      "repeats": 3,
+      "total_vor": 88,
+      "total_lsr": 88,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 2.2145,
+          "min": 1.9938,
+          "max": 2.326
+        },
+        "algo_s": {
+          "median": 0.1113,
+          "min": 0.0922,
+          "max": 0.1213
+        },
+        "llm_total_s": {
+          "median": 10.341,
+          "min": 10.332,
+          "max": 18.601
+        },
+        "llm_call_median_s": 10.2517,
+        "llm_call_p95_s": 17.684,
+        "total_s": {
+          "median": 12.6577,
+          "min": 12.4562,
+          "max": 21.0192
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "disputed_sent": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 873.0,
+          "min": 873.0,
+          "max": 873.0
+        },
+        "output_tokens": {
+          "median": 65.0,
+          "min": 65.0,
+          "max": 65.0
+        },
+        "total_tokens": {
+          "median": 938.0,
+          "min": 938.0,
+          "max": 938.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 14.384,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Приложение №2.3",
+      "mode": "hybrid_local",
+      "repeats": 3,
+      "total_vor": 23,
+      "total_lsr": 23,
+      "has_truth": false,
+      "truth_count": 0,
+      "correct": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "wrong": {
+        "median": null,
+        "min": null,
+        "max": null
+      },
+      "no_pair": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "review": {
+        "median": 2.0,
+        "min": 2.0,
+        "max": 2.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 0.9308,
+          "min": 0.8546,
+          "max": 0.9694
+        },
+        "algo_s": {
+          "median": 0.0234,
+          "min": 0.0204,
+          "max": 0.0235
+        },
+        "llm_total_s": {
+          "median": 16.6736,
+          "min": 16.4217,
+          "max": 34.8456
+        },
+        "llm_call_median_s": 16.5111,
+        "llm_call_p95_s": 30.9485,
+        "total_s": {
+          "median": 17.6666,
+          "min": 17.2967,
+          "max": 35.7998
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "disputed_sent": {
+          "median": 2.0,
+          "min": 2.0,
+          "max": 2.0
+        },
+        "no_answer": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 1775.0,
+          "min": 1775.0,
+          "max": 1775.0
+        },
+        "output_tokens": {
+          "median": 118.0,
+          "min": 118.0,
+          "max": 129.0
+        },
+        "total_tokens": {
+          "median": 1893.0,
+          "min": 1893.0,
+          "max": 1904.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 76.811,
+        "cost_per_100_rub": 0.0
+      }
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "hybrid_local",
+      "repeats": 3,
+      "total_vor": 30,
+      "total_lsr": 48,
+      "has_truth": true,
+      "truth_count": 30,
+      "correct": {
+        "median": 29.0,
+        "min": 29.0,
+        "max": 29.0
+      },
+      "wrong": {
+        "median": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "no_pair": {
+        "median": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "review": {
+        "median": 6.0,
+        "min": 6.0,
+        "max": 6.0
+      },
+      "timing": {
+        "parse_s": {
+          "median": 2.4373,
+          "min": 2.2415,
+          "max": 2.4463
+        },
+        "algo_s": {
+          "median": 0.0709,
+          "min": 0.0672,
+          "max": 0.0776
+        },
+        "llm_total_s": {
+          "median": 257.7065,
+          "min": 217.9685,
+          "max": 354.968
+        },
+        "llm_call_median_s": 98.1793,
+        "llm_call_p95_s": 272.2029,
+        "total_s": {
+          "median": 260.2109,
+          "min": 220.4924,
+          "max": 357.2804
+        }
+      },
+      "llm": {
+        "calls_total": {
+          "median": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "disputed_sent": {
+          "median": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "no_answer": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "timeouts": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "input_tokens": {
+          "median": 9664.0,
+          "min": 9664.0,
+          "max": 9664.0
+        },
+        "output_tokens": {
+          "median": 1267.0,
+          "min": 663.0,
+          "max": 1267.0
+        },
+        "total_tokens": {
+          "median": 10931.0,
+          "min": 10327.0,
+          "max": 10931.0
+        },
+        "cost_rub": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "per_100": {
+        "time_per_100_s": 867.37,
+        "cost_per_100_rub": 0.0
+      },
+      "diff_vs_algo": {
+        "fixed_count": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "broken_count": {
+          "median": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "unchanged_count": {
+          "median": 29.0,
+          "min": 29.0,
+          "max": 29.0
+        },
+        "disputed_sent_to_llm": {
+          "median": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "disputed_resolved_correctly": {
+          "median": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "sample_run_fixed": [],
+        "sample_run_broken": [
+          {
+            "vor": "10",
+            "vor_name": "Устройство диффузионной трехслойной мембраны по слою теплоизоляции (Супердиффузионная мембрана (AM) Атмен Standart 120г/м², 70 м2)",
+            "algo_lsr": "14",
+            "llm_lsr": null,
+            "truth_lsr": "14",
+            "algo_status": "correct",
+            "llm_status": "no_pair",
+            "ai_decision": "Отклонено ИИ",
+            "ai_reason": "Кандидаты из сметы ЛСР не соответствуют технологии устройства диффузионной трехслойной мембраны. Предложенные варианты относятся к другим разделам и характеристикам работ."
+          }
+        ]
+      }
+    }
+  ]
+}
