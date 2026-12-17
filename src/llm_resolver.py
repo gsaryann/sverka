@@ -39,11 +39,39 @@ try:
 except (ImportError, ModuleNotFoundError):
     openai = None
 
-from parsers import Item
-from match import similarity, evaluate_pair, apply_formulation_warnings
+from parsers import Item, normalize_text
+from match import (
+    similarity,
+    evaluate_pair,
+    apply_formulation_warnings,
+    classify_lsr_code,
+    is_vor_work_item,
+)
 from units import to_base
 
 logger = logging.getLogger(__name__)
+
+# ==============================================================================
+# Защитные правила применения ответов ИИ-арбитра (Задание 15)
+# Применяются ПОСЛЕ получения ответа модели (кэш хранит сырой ответ без изменений).
+# ==============================================================================
+ENABLE_GUARD_WORK_TO_MATERIAL: bool = True   # Правило 1: работа ВОР не переназначается на материал (ФСБЦ/ФССЦ/ТЦ/ТСЦ)
+ENABLE_GUARD_NO_OVERRIDE_ALGO: bool = True   # Правило 2: модель только спасает «без пары», не перебивает пару алгоритма
+
+_EXTRA_EARTHWORK_VERBS = {
+    "планировка", "срезка", "валка", "трелевка", "корчевка",
+    "отсыпка", "дробление", "фрезерование",
+}
+
+
+def is_guard_work_item(name: str) -> bool:
+    """Проверяет, начинается ли позиция ВОР с глагола работы (включая земляные/подготовительные работы)."""
+    if is_vor_work_item(name):
+        return True
+    norm = normalize_text(name)
+    if not norm:
+        return False
+    return norm.split()[0] in _EXTRA_EARTHWORK_VERBS
 
 WORK_PREFIXES = (
     "монтаж", "установка", "демонтаж", "прокладка", "подключение",
@@ -485,7 +513,9 @@ def resolve(results: List[Dict[str, Any]], vor: List[Item], lsr: List[Item], cli
     stats = {
         "calls": 0, "cache_hits": 0, "accepted": 0, "confirmed": 0,
         "reassigned": 0, "rejected": 0, "said_null": 0, "invalid": 0,
-        "errors": 0, "ambiguities_checked": 0, "unverified": 0, "pruned": 0
+        "errors": 0, "ambiguities_checked": 0, "unverified": 0, "pruned": 0,
+        "blocked_by_guard": 0, "blocked_work_to_material": 0, "blocked_override_algo": 0,
+        "guard_events": [],
     }
 
     vi = {id(v): i for i, v in enumerate(vor)}
@@ -687,8 +717,76 @@ def resolve(results: List[Dict[str, Any]], vor: List[Item], lsr: List[Item], cli
         t["resolved"] = False
         evaluated_tasks.append(t)
 
+    # Фаза 0: Защитные правила применения ответов модели (Задание 15)
+    for t in evaluated_tasks:
+        cur_j = t["cur_j"]
+        new_j = t["new_j"]
+        conf = t["conf"]
+        reason = t["reason"]
+        action = t["action"]
+        r = t["r"]
+        v = t["v"]
+
+        # Правило 1: работа ВОР не переназначается/не привязывается к материалу (ФСБЦ/ФССЦ/ТЦ/ТСЦ)
+        if (
+            ENABLE_GUARD_WORK_TO_MATERIAL
+            and conf >= min_conf
+            and action != "REJECT"
+            and new_j is not None
+            and new_j != cur_j
+            and is_guard_work_item(v.name)
+            and classify_lsr_code(getattr(lsr[new_j], "code", "") or "") == "material"
+        ):
+            stats["blocked_by_guard"] += 1
+            stats["blocked_work_to_material"] += 1
+            proposed_num = str(lsr[new_j].num)
+            stats["guard_events"].append({
+                "vor": str(v.num),
+                "rule": "work_to_material",
+                "action": action,
+                "algo_lsr": str(lsr[cur_j].num) if cur_j is not None else None,
+                "proposed_lsr": proposed_num,
+                "reason": reason,
+            })
+            r["ai_decision"] = "Отклонено защитой (работа не переназначается на материал)"
+            r["ai_reason"] = reason
+            note = f"Защита отклонила назначение материала ЛСР №{proposed_num} для работы (довод ИИ: {reason})"
+            r["explanation"] = f"{r.get('explanation', '')}; {note}".strip("; ")
+            if cur_j is not None:
+                r["cls"] = "Кандидат — требуется проверка"
+            t["resolved"] = True
+            continue
+
+        # Правило 2: модель только спасает позиции «без пары», не перебивает существующую пару алгоритма
+        if (
+            ENABLE_GUARD_NO_OVERRIDE_ALGO
+            and cur_j is not None
+            and conf >= min_conf
+            and (action == "REJECT" or (action == "REASSIGN" and new_j != cur_j))
+        ):
+            stats["blocked_by_guard"] += 1
+            stats["blocked_override_algo"] += 1
+            proposed_num = str(lsr[new_j].num) if (action == "REASSIGN" and new_j is not None) else None
+            stats["guard_events"].append({
+                "vor": str(v.num),
+                "rule": "no_override_algo",
+                "action": action,
+                "algo_lsr": str(lsr[cur_j].num),
+                "proposed_lsr": proposed_num,
+                "reason": reason,
+            })
+            r["cls"] = "Кандидат — требуется проверка"
+            r["ai_decision"] = "Заблокировано защитой (сохранена пара алгоритма)"
+            r["ai_reason"] = reason
+            prop_txt = f"переназначить на ЛСР №{proposed_num}" if proposed_num else "отклонить пару"
+            note = f"Защита сохранила выбор алгоритма (ИИ предлагал {prop_txt}: {reason})"
+            r["explanation"] = f"{r.get('explanation', '')}; {note}".strip("; ")
+            t["resolved"] = True
+
     # Фаза 1: Обработка явных отказов (REJECT) и низкой уверенности модели
     for t in evaluated_tasks:
+        if t["resolved"]:
+            continue
         cur_j = t["cur_j"]
         conf = t["conf"]
         reason = t["reason"]
