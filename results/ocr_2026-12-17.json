@@ -1,7 +1,7 @@
 {
   "meta": {
     "date": "2026-12-17",
-    "commit": "3c2d80a",
+    "commit": "8eef572",
     "python": "3.12.10",
     "platform": "Windows-11-10.0.26300-SP0",
     "conf_threshold": 0.85
@@ -14,10 +14,10 @@
       "dpi": 150,
       "degraded": false,
       "pages": 5,
-      "ocr_s": 18.89,
-      "sec_per_page": 3.78,
-      "proj_5p_s": 18.9,
-      "proj_20p_s": 75.6,
+      "ocr_s": 20.43,
+      "sec_per_page": 4.09,
+      "proj_5p_s": 20.4,
+      "proj_20p_s": 81.7,
       "error": null,
       "ref_count": 30,
       "ocr_count": 31,
@@ -74,10 +74,10 @@
       "dpi": 300,
       "degraded": false,
       "pages": 5,
-      "ocr_s": 17.67,
-      "sec_per_page": 3.53,
-      "proj_5p_s": 17.7,
-      "proj_20p_s": 70.7,
+      "ocr_s": 21.73,
+      "sec_per_page": 4.35,
+      "proj_5p_s": 21.7,
+      "proj_20p_s": 86.9,
       "error": null,
       "ref_count": 30,
       "ocr_count": 30,
@@ -145,10 +145,10 @@
       "dpi": 100,
       "degraded": true,
       "pages": 5,
-      "ocr_s": 16.18,
-      "sec_per_page": 3.24,
-      "proj_5p_s": 16.2,
-      "proj_20p_s": 64.7,
+      "ocr_s": 17.07,
+      "sec_per_page": 3.41,
+      "proj_5p_s": 17.1,
+      "proj_20p_s": 68.3,
       "error": "Не удалось распознать таблицу VOR на скане: не найдены заголовки колонок («№ п/п», «Наименование работ», «Ед. изм.», «Кол-во»).",
       "ref_count": 30,
       "ocr_count": 0,
@@ -281,10 +281,10 @@
       "dpi": 150,
       "degraded": false,
       "pages": 5,
-      "ocr_s": 21.82,
-      "sec_per_page": 4.36,
-      "proj_5p_s": 21.8,
-      "proj_20p_s": 87.3,
+      "ocr_s": 20.09,
+      "sec_per_page": 4.02,
+      "proj_5p_s": 20.1,
+      "proj_20p_s": 80.4,
       "error": "Не удалось распознать таблицу VOR на скане: не найдены заголовки колонок («№ п/п», «Наименование работ», «Ед. изм.», «Кол-во»).",
       "ref_count": 30,
       "ocr_count": 0,
@@ -417,10 +417,10 @@
       "dpi": 300,
       "degraded": false,
       "pages": 5,
-      "ocr_s": 22.97,
-      "sec_per_page": 4.59,
-      "proj_5p_s": 23.0,
-      "proj_20p_s": 91.9,
+      "ocr_s": 21.21,
+      "sec_per_page": 4.24,
+      "proj_5p_s": 21.2,
+      "proj_20p_s": 84.8,
       "error": null,
       "ref_count": 30,
       "ocr_count": 30,
@@ -488,19 +488,19 @@
       "dpi": 150,
       "degraded": false,
       "pages": 9,
-      "ocr_s": 37.89,
-      "sec_per_page": 4.21,
-      "proj_5p_s": 21.0,
-      "proj_20p_s": 84.2,
+      "ocr_s": 55.89,
+      "sec_per_page": 6.21,
+      "proj_5p_s": 31.0,
+      "proj_20p_s": 124.2,
       "error": null,
       "ref_count": 128,
       "ocr_count": 112,
       "found_by_num": 112,
       "name_ok": 111,
-      "unit_ok": 102,
+      "unit_ok": 107,
       "qty_ok": 112,
-      "all_ok": 101,
-      "all_ok_pct": 78.9,
+      "all_ok": 106,
+      "all_ok_pct": 82.8,
       "qty_ok_pct": 87.5,
       "digit_error_pct": 12.5,
       "low_conf_count": 38,
@@ -527,26 +527,6 @@
           "ocr_conf": null
         },
         {
-          "num": "28",
-          "kind": "field_mismatch",
-          "name_sim": 0.941,
-          "ref_unit": "м /шт",
-          "ocr_unit": "М /ШT",
-          "ref_qty": 120.0,
-          "ocr_qty": 120.0,
-          "ocr_conf": 0.72
-        },
-        {
-          "num": "30",
-          "kind": "field_mismatch",
-          "name_sim": 0.924,
-          "ref_unit": "т / шт.",
-          "ocr_unit": "Т/ШT.",
-          "ref_qty": 0.1728,
-          "ocr_qty": 0.1728,
-          "ocr_conf": 0.7563
-        },
-        {
           "num": "31",
           "kind": "field_mismatch",
           "name_sim": 0.911,
@@ -564,16 +544,6 @@
           "ocr_unit": null,
           "ocr_qty": null,
           "ocr_conf": null
-        },
-        {
-          "num": "33",
-          "kind": "field_mismatch",
-          "name_sim": 1.0,
-          "ref_unit": "шт/м2",
-          "ocr_unit": "ШT/М2",
-          "ref_qty": 4.0,
-          "ocr_qty": 4.0,
-          "ocr_conf": 0.6904
         },
         {
           "num": "35",
@@ -619,6 +589,34 @@
           "ocr_unit": null,
           "ocr_qty": null,
           "ocr_conf": null
+        },
+        {
+          "num": "57",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 8.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "58",
+          "kind": "field_mismatch",
+          "name_sim": 0.981,
+          "ref_unit": "шт",
+          "ocr_unit": "WT",
+          "ref_qty": 48.0,
+          "ocr_qty": 48.0,
+          "ocr_conf": 0.5293
+        },
+        {
+          "num": "59",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 8.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
         }
       ]
     },
@@ -629,19 +627,19 @@
       "dpi": 300,
       "degraded": false,
       "pages": 9,
-      "ocr_s": 41.29,
-      "sec_per_page": 4.59,
-      "proj_5p_s": 22.9,
-      "proj_20p_s": 91.7,
+      "ocr_s": 88.78,
+      "sec_per_page": 9.86,
+      "proj_5p_s": 49.3,
+      "proj_20p_s": 197.3,
       "error": null,
       "ref_count": 128,
       "ocr_count": 111,
       "found_by_num": 111,
       "name_ok": 110,
-      "unit_ok": 100,
+      "unit_ok": 107,
       "qty_ok": 111,
-      "all_ok": 99,
-      "all_ok_pct": 77.3,
+      "all_ok": 106,
+      "all_ok_pct": 82.8,
       "qty_ok_pct": 86.7,
       "digit_error_pct": 13.3,
       "low_conf_count": 52,
@@ -659,36 +657,6 @@
           "ocr_conf": 0.9727
         },
         {
-          "num": "28",
-          "kind": "field_mismatch",
-          "name_sim": 0.971,
-          "ref_unit": "м /шт",
-          "ocr_unit": "М /ШT",
-          "ref_qty": 120.0,
-          "ocr_qty": 120.0,
-          "ocr_conf": 0.6729
-        },
-        {
-          "num": "30",
-          "kind": "field_mismatch",
-          "name_sim": 0.939,
-          "ref_unit": "т / шт.",
-          "ocr_unit": "Т /ШT.",
-          "ref_qty": 0.1728,
-          "ocr_qty": 0.1728,
-          "ocr_conf": 0.7435
-        },
-        {
-          "num": "31",
-          "kind": "field_mismatch",
-          "name_sim": 0.956,
-          "ref_unit": "т / шт",
-          "ocr_unit": "Т /ШT",
-          "ref_qty": 0.2,
-          "ocr_qty": 0.2,
-          "ocr_conf": 0.7369
-        },
-        {
           "num": "32",
           "kind": "missing",
           "ref_unit": "шт",
@@ -696,16 +664,6 @@
           "ocr_unit": null,
           "ocr_qty": null,
           "ocr_conf": null
-        },
-        {
-          "num": "33",
-          "kind": "field_mismatch",
-          "name_sim": 1.0,
-          "ref_unit": "шт/м2",
-          "ocr_unit": "ШT/м2",
-          "ref_qty": 4.0,
-          "ocr_qty": 4.0,
-          "ocr_conf": 0.6968
         },
         {
           "num": "35",
@@ -760,13 +718,50 @@
           "ocr_unit": null,
           "ocr_qty": null,
           "ocr_conf": null
+        },
+        {
+          "num": "57",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 8.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "59",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 8.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "81",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 16.8,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "101",
+          "kind": "field_mismatch",
+          "name_sim": 1.0,
+          "ref_unit": "кг",
+          "ocr_unit": "",
+          "ref_qty": 12.81,
+          "ocr_qty": 12.81,
+          "ocr_conf": 0.941
         }
       ]
     }
   ],
   "vladivostok_e2e": {
     "text_layer": {
-      "algo_s": 0.1148,
+      "algo_s": 0.0945,
       "vor_parsed": 30,
       "truth_total": 30,
       "correct": 30,
@@ -777,12 +772,12 @@
       "review": 6,
       "low_conf_review": 0,
       "bad_positions": [],
-      "vor_parse_s": 1.178,
-      "lsr_parse_s": 1.743,
-      "total_s": 3.036
+      "vor_parse_s": 1.076,
+      "lsr_parse_s": 1.532,
+      "total_s": 2.703
     },
     "cyrillic_150dpi": {
-      "algo_s": 0.0602,
+      "algo_s": 0.0855,
       "vor_parsed": 31,
       "truth_total": 30,
       "correct": 30,
@@ -801,12 +796,12 @@
           "cls": "Нет в рассматриваемой смете"
         }
       ],
-      "vor_parse_s": 18.89,
-      "lsr_parse_s": 1.743,
-      "total_s": 20.69
+      "vor_parse_s": 20.43,
+      "lsr_parse_s": 1.532,
+      "total_s": 22.05
     },
     "cyrillic_300dpi": {
-      "algo_s": 0.0668,
+      "algo_s": 0.0893,
       "vor_parsed": 30,
       "truth_total": 30,
       "correct": 30,
@@ -817,9 +812,9 @@
       "review": 12,
       "low_conf_review": 9,
       "bad_positions": [],
-      "vor_parse_s": 17.67,
-      "lsr_parse_s": 1.743,
-      "total_s": 19.48
+      "vor_parse_s": 21.73,
+      "lsr_parse_s": 1.532,
+      "total_s": 23.35
     }
   }
 }

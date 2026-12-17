@@ -279,19 +279,38 @@ def _detect_grid_lines(img: Any) -> Tuple[List[int], List[int]]:
     return row_ys, col_xs
 
 
+_MIXED_LATIN_TO_CYR = str.maketrans({
+    "A": "А", "B": "В", "C": "С", "E": "Е", "H": "Н", "K": "К",
+    "M": "М", "O": "О", "P": "Р", "T": "Т", "X": "Х",
+    "a": "а", "c": "с", "e": "е", "o": "о", "p": "р", "x": "х",
+})
+_HAS_CYR_RE = re.compile(r"[А-Яа-яЁё]")
+_HAS_LAT_HOMOGLYPH_RE = re.compile(r"[ABCEHKMOPTXaceopx]")
+
+
+def _fix_mixed_script_word(word: str) -> str:
+    """В слове, где уже есть кириллица, заменяет латинские омоглифы (Eд. -> Ед.)."""
+    if _HAS_CYR_RE.search(word) and _HAS_LAT_HOMOGLYPH_RE.search(word):
+        return word.translate(_MIXED_LATIN_TO_CYR)
+    return word
+
+
 def _normalize_ocr_cell(text: str) -> str:
-    """Минимальная безопасная нормализация типовых OCR-артефактов в шапках/единицах без подмены цифр."""
+    """Безопасная нормализация типовых OCR-омоглифов (греческие/латинские буквы вместо кириллицы) без подмены цифр."""
     s = _s(text)
     if not s:
         return ""
-    # Типовая латиница в шапках («№ n/n», «№ B», «ЛСP»)
-    low = s.lower()
-    if low in ("№ n/n", "n/n", "№ п/n", "№ n/п", "no п/п"):
+    # Греческая π/Π в шапках («π/π», «$N π/π», «$№ π/π»)
+    if re.fullmatch(r"[$§]?\s*(?:№|no|n)?\s*[пnπΠ]/[пnπΠ]", s, re.I):
         return "№ п/п"
+    low = s.lower()
     if low in ("№ b", "№ в"):
         return "№ в"
-    if low == "лcp" or low == "лсp":
-        return "ЛСР"
+    if re.fullmatch(r"(?:№\s*в\s*)?(?:jcp|лcp|лсp)", low):
+        return "№ в ЛСР" if "№" in low else "ЛСР"
+    # Исправляем латинские омоглифы внутри смешанных кириллическо-латинских слов (например «Eд.» -> «Ед.»)
+    if _HAS_CYR_RE.search(s) and _HAS_LAT_HOMOGLYPH_RE.search(s):
+        s = re.sub(r"[A-Za-zА-Яа-яЁё]+", lambda m: _fix_mixed_script_word(m.group(0)), s)
     # Верхний индекс степени в единицах измерения
     s = s.replace("м²", "м2").replace("м³", "м3")
     return s

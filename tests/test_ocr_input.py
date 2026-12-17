@@ -156,6 +156,31 @@ class TestOcrTableConfidenceAndWarnings:
         assert "3" in gap_warns[0]["reason"]
         assert "5" in gap_warns[0]["reason"]
 
+    def test_header_with_ocr_homoglyphs_is_recognized(self):
+        parsers._PARSE_WARNINGS.clear()
+        raw_rows = [
+            ["$N π/π", "№ в JCP", "Наименование работ", "Eд. ИЗМ.", "Кол-во"],
+            ["1", "", "Очистка территории от снега", "м2", "575"],
+            ["2", "", "Валка деревьев твердых пород", "шт.", "38"],
+        ]
+        norm_rows = [[ocr_input._normalize_ocr_cell(c) for c in r] for r in raw_rows]
+        tables = [(1, norm_rows, [[0.95] * 5 for _ in range(3)])]
+
+        items = ocr_input.parse_ocr_tables(tables, doc="VOR", conf_threshold=0.85)
+        assert len(items) == 2
+        assert [it.num for it in items] == ["1", "2"]
+        assert [it.qty for it in items] == [575.0, 38.0]
+
+    def test_header_with_bare_greek_pi_slash_pi_and_countertest_normal_text(self):
+        assert ocr_input._normalize_ocr_cell("π/π") == "№ п/п"
+        assert ocr_input._normalize_ocr_cell("$№ π/π") == "№ п/п"
+        assert ocr_input._normalize_ocr_cell("Eд. ИЗМ.") == "Ед. ИЗМ."
+        # Контртест: нормальная кириллица и чисто латинские обозначения марок не ломаются
+        assert ocr_input._normalize_ocr_cell("Единица") == "Единица"
+        assert ocr_input._normalize_ocr_cell("Ед.") == "Ед."
+        assert ocr_input._normalize_ocr_cell("Изоспан D") == "Изоспан D"
+        assert ocr_input._normalize_ocr_cell("ГОСТ 8267-93") == "ГОСТ 8267-93"
+
 
 class TestOcrUnavailableAndLimits:
     def test_scan_pdf_and_image_without_ocr_raise_clear_message(self, tmp_path, monkeypatch):
