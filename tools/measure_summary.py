@@ -62,7 +62,7 @@ PAIRS: List[Tuple[str, Path, Path]] = [
     ),
 ]
 
-LOCAL_PAIR_NAMES = {"Дворец молодёжи", "Владивосток (PDF+Excel)"}
+LOCAL_PAIR_NAMES = {p[0] for p in PAIRS}
 
 
 def _sanitize_model_name(name: str) -> str:
@@ -146,6 +146,8 @@ def run_eval(repeats: int = 3, run_local: bool = True, out_path: Optional[Path] 
             "lsr_sheet": reg["passport"]["lsr_sheet"],
             "lsr_sheet_count": lsr_sheets,
             "groups_count": len(reg["groups"]),
+            "status_counts": reg["passport"]["status_counts"],
+            "group_counts": reg["group_counts"],
             "total_risk_rub": reg["passport"]["total_risk_rub"],
             "lsr_rates_sum_rub": reg["passport"]["lsr_rates_sum_rub"],
             "template": {
@@ -172,6 +174,7 @@ def run_eval(repeats: int = 3, run_local: bool = True, out_path: Optional[Path] 
                         "input_tokens": s_ai.get("input_tokens", 0),
                         "output_tokens": s_ai.get("output_tokens", 0),
                         "cost_rub": _estimate_cost_rub(s_ai.get("input_tokens", 0), s_ai.get("output_tokens", 0)),
+                        "raw_overview": s_ai.get("raw_overview", ""),
                         "overview": s_ai["overview"],
                         "topic": s_ai.get("topic", ""),
                         "top_notes": s_ai.get("top_notes", []),
@@ -210,6 +213,7 @@ def run_eval(repeats: int = 3, run_local: bool = True, out_path: Optional[Path] 
                 "elapsed_s": s_loc.get("elapsed_s", 0.0),
                 "input_tokens": s_loc.get("input_tokens", 0),
                 "output_tokens": s_loc.get("output_tokens", 0),
+                "raw_overview": s_loc.get("raw_overview", ""),
                 "overview": s_loc["overview"],
                 "topic": s_loc.get("topic", ""),
                 "top_notes": s_loc.get("top_notes", []),

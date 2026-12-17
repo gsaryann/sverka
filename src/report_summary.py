@@ -1,15 +1,17 @@
 """Резюме сверки и паспорт пары документов («Provenance Before Prose»).
 
 Архитектура:
-1. Детерминированный реестр фактов (`build_claims_registry`): все числа, статусы,
-   суммы рисков, предупреждения парсера и состав групп считаются строго в коде.
+1. Детерминированный реестр фактов (`build_claims_registry`): точная классификация
+   строк по реальным константам статусов из `match.py` / `format_rows` (без поиска
+   подстрок), подсчёт сумм и построение словаря меток `placeholder_map`.
 2. Шаблонное резюме (`render_template_summary`): работает всегда и без ИИ
    (в режиме `algo` языковая модель никогда не вызывается).
-3. Опциональный слой ИИ-формулировок (`generate_summary`): в режимах `hybrid`
-   и `hybrid_local` отправляет модели ТОЛЬКО компактный реестр фактов (не таблицу
-   целиком) и строго проверяет ответ (`verify_ai_summary`): каждое число и номер
-   строки в тексте модели обязаны присутствовать в реестре. При нарушении — один
-   повтор и тихий откат к шаблонному резюме.
+3. Опциональный слой ИИ-формулировок (`generate_summary`): модель НЕ пишет числа
+   вручную, а вставляет метки из реестра (`{passport.vor_count}`,
+   `{group.unit_mismatch.count}`, `{row.34.risk}` и т.д.). Код проверяет каждую
+   метку, отсутствие сырых цифр, запрещённые слова и утверждения об отсутствии
+   («нет», «отсутствуют», «не обнаружено» допустимы только при нулевом значении
+   в реестре), после чего сам подставляет числа (`render_ai_placeholders`).
 """
 
 from __future__ import annotations
@@ -29,6 +31,19 @@ from parsers import Item
 LSR_RATES_SUM_LABEL = "Сумма по расценкам ЛСР без накладных расходов, прибыли и НДС"
 MULTISHEET_LSR_WARNING = "Выбран автоматически по наибольшему числу позиций, проверьте"
 
+# Точные константы статусов из src/match.py и web/web_app.py (format_rows)
+EXACT_MATCHED_STATUSES = frozenset({
+    "Совпало",
+    "Совпало (с пересчетом единиц)",
+    "Совпало (с пересчётом единиц)",
+})
+EXACT_UNIT_MISMATCH_STATUSES = frozenset({"Расхождение единиц"})
+EXACT_QTY_MISMATCH_STATUSES = frozenset({"Расхождение объёма", "Расхождение объема"})
+EXACT_CHAR_MISMATCH_STATUSES = frozenset({"Расхождение характеристик"})
+EXACT_MISSING_LSR_STATUSES = frozenset({"Нет в рассматриваемой смете"})
+EXACT_MISSING_VOR_STATUSES = frozenset({"Нет в ВОР"})
+EXACT_REVIEW_STATUSES = frozenset({"Кандидат — требуется проверка", "Дубль"})
+
 FORBIDDEN_AI_WORDS: Tuple[str, ...] = (
     "гарантируем",
     "гарантировано",
@@ -43,7 +58,7 @@ FORBIDDEN_AI_WORDS: Tuple[str, ...] = (
     "мошенничеств",
 )
 
-# Приоритет групп проблем (от самых критичных для сметчика к информационным)
+# Взаимоисключающие группы проблем (в сумме с «Совпало» всегда равны len(rows))
 GROUP_SPECS: List[Tuple[str, str, str]] = [
     (
         "unit_mismatch",
@@ -66,14 +81,14 @@ GROUP_SPECS: List[Tuple[str, str, str]] = [
         "Проверьте, учтена ли позиция в другой расценке или другом разделе сметы.",
     ),
     (
-        "needs_review",
-        "Требует проверки сметчика",
-        "Проверьте соответствие формулировки и выбранной расценки вручную.",
+        "missing_in_vor",
+        "Отсутствует в ВОР",
+        "Проверьте, является ли позиция ЛСР материалом/ресурсом к работе или лишней строкой сметы.",
     ),
     (
-        "ocr_low_conf",
-        "Низкая уверенность OCR",
-        "Сверьте распознанные цифры (количество и единицы) с исходным сканом.",
+        "needs_review",
+        "Требует проверки сметчика",
+        "Проверьте соответствие формулировки, распознанных цифр (OCR) и выбранной расценки вручную.",
     ),
 ]
 
@@ -133,7 +148,6 @@ def count_excel_sheets(path: Any) -> int:
 
 
 def _detect_source_kind(filename: str, items: Sequence[Item]) -> str:
-    """Определяет способ чтения документа (Excel / Word / PDF / OCR)."""
     if any(getattr(it, "source", "") == "ocr" for it in items):
         ext = Path(filename).suffix.lower() if filename else ""
         if ext in (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".bmp"):
@@ -159,7 +173,7 @@ def _row_risk(row: Dict[str, Any]) -> float:
         return 0.0
     try:
         f = float(val)
-        return f if f == f else 0.0  # NaN guard
+        return f if f == f else 0.0
     except (TypeError, ValueError):
         return 0.0
 
@@ -185,46 +199,34 @@ def _format_rub(amount: float) -> str:
     return f"{s} ₽"
 
 
-_NUM_TOKEN_RE = re.compile(
-    r"(?<![A-Za-zА-Яа-яЁё\d])"
-    r"(\d{1,3}(?:[\s\u00a0]\d{3})+(?:[.,]\d+)?|\d+(?:[.,]\d+)?)"
-    r"(?![A-Za-zА-Яа-яЁё\d])"
-)
-# Для извлечения чисел из наименований/шифров (включая «3х2.5», «ЩРН-12», «02-21-21»)
-_EMBEDDED_NUM_RE = re.compile(r"\d+(?:[.,]\d+)?")
+def classify_row_group(cls_raw: str, upper: str) -> Optional[str]:
+    """Точная классификация строки по реальным константам статусов (без поиска подстрок).
 
+    Возвращает ID проблемной группы или None, если строка относится к «Совпало».
+    Гарантирует взаимоисключаемость и полное соответствие `stats` из `format_rows`.
+    """
+    c = (cls_raw or "").strip()
+    u = (upper or "").strip()
 
-def _parse_num_token(tok: str) -> Optional[float]:
-    cleaned = tok.replace("\u00a0", "").replace(" ", "").replace(",", ".")
-    try:
-        return float(cleaned)
-    except ValueError:
+    if u == "Отсутствует в документе" or c in EXACT_MISSING_LSR_STATUSES or c in EXACT_MISSING_VOR_STATUSES:
+        if c in EXACT_MISSING_VOR_STATUSES:
+            return "missing_in_vor"
+        return "missing_in_lsr"
+
+    if u == "Требует проверки" or c in EXACT_REVIEW_STATUSES:
+        return "needs_review"
+
+    if c in EXACT_UNIT_MISMATCH_STATUSES:
+        return "unit_mismatch"
+    if c in EXACT_QTY_MISMATCH_STATUSES:
+        return "qty_mismatch"
+    if c in EXACT_CHAR_MISMATCH_STATUSES:
+        return "char_mismatch"
+
+    if c in EXACT_MATCHED_STATUSES or u == "Совпало":
         return None
 
-
-def _extract_numbers(text: str) -> List[Tuple[str, float]]:
-    out: List[Tuple[str, float]] = []
-    for m in _NUM_TOKEN_RE.finditer(text or ""):
-        raw = m.group(1)
-        val = _parse_num_token(raw)
-        if val is not None:
-            out.append((raw, val))
-    return out
-
-
-def _add_allowed_number(bucket: Set[float], val: Optional[float], include_rounded: bool = False) -> None:
-    if val is None:
-        return
-    try:
-        f = float(val)
-    except (TypeError, ValueError):
-        return
-    if f != f:  # NaN
-        return
-    bucket.add(round(f, 4))
-    bucket.add(round(f, 2))
-    if include_rounded:
-        bucket.add(float(round(f)))
+    return "needs_review"
 
 
 def build_claims_registry(
@@ -241,22 +243,9 @@ def build_claims_registry(
     app_version: Optional[str] = None,
     threshold: float = 0.50,
 ) -> Dict[str, Any]:
-    """Строит детерминированный реестр фактов сверки (паспорт, группы, разрешённые числа)."""
+    """Строит детерминированный реестр фактов сверки (паспорт, группы, метки)."""
     parse_warnings_list = list(parse_warnings or [])
     llm_stats_dict = dict(llm_stats or {})
-
-    # Индекс OCR-пометок по номеру строки / позиции ВОР
-    ocr_low_rows: Set[int] = set()
-    ocr_low_vor_nums: Set[str] = set()
-    for it in vor:
-        if getattr(it, "ocr_low_conf", False):
-            if getattr(it, "row", None):
-                try:
-                    ocr_low_rows.add(int(it.row))
-                except (TypeError, ValueError):
-                    pass
-            if getattr(it, "num", None) is not None:
-                ocr_low_vor_nums.add(str(it.num))
 
     ocr_used = any(getattr(it, "source", "") == "ocr" for it in vor) or any(
         getattr(it, "source", "") == "ocr" for it in lsr
@@ -265,7 +254,6 @@ def build_claims_registry(
         1 for it in lsr if getattr(it, "ocr_low_conf", False)
     )
 
-    # Лист ЛСР
     lsr_sheet = ""
     for it in lsr:
         sh = (getattr(it, "sheet", "") or "").strip()
@@ -275,7 +263,6 @@ def build_claims_registry(
     sheet_count = max(1, int(lsr_sheet_count or 1))
     lsr_sheet_warning = MULTISHEET_LSR_WARNING if sheet_count > 1 else ""
 
-    # Сумма по расценкам ЛСР (без НР, СП и НДС)
     lsr_priced_count = 0
     lsr_rates_sum = 0.0
     for it in lsr:
@@ -290,7 +277,6 @@ def build_claims_registry(
             lsr_priced_count += 1
     lsr_rates_sum_rub: Optional[float] = round(lsr_rates_sum, 2) if lsr_priced_count > 0 else None
 
-    # Обход строк таблицы результатов
     status_counts: Dict[str, int] = {
         "Совпало": 0,
         "Расхождение": 0,
@@ -303,6 +289,7 @@ def build_claims_registry(
     valid_row_nums: List[int] = []
     valid_vor_nums: List[str] = []
     risk_candidates: List[Dict[str, Any]] = []
+    row_risk_map: Dict[int, float] = {}
 
     group_rows: Dict[str, List[Tuple[int, str, float]]] = {spec[0]: [] for spec in GROUP_SPECS}
 
@@ -314,11 +301,21 @@ def build_claims_registry(
             valid_vor_nums.append(vnum)
 
         upper = str(row.get("Верхний статус") or "").strip()
-        if upper:
-            status_counts[upper] = status_counts.get(upper, 0) + 1
-
         cls_raw = str(row.get("Результат алгоритма") or "").strip()
-        cls_low = cls_raw.lower()
+        gid = classify_row_group(cls_raw, upper)
+
+        # Если верхний статус не передан, выводим его согласованно с группой
+        if not upper:
+            if gid is None:
+                upper = "Совпало"
+            elif gid in ("unit_mismatch", "qty_mismatch", "char_mismatch"):
+                upper = "Расхождение"
+            elif gid in ("missing_in_lsr", "missing_in_vor"):
+                upper = "Отсутствует в документе"
+            else:
+                upper = "Требует проверки"
+        status_counts[upper] = status_counts.get(upper, 0) + 1
+
         ai_dec = str(row.get("Решение ИИ-арбитра") or "").strip()
         has_lsr_pair = bool(str(row.get("ЛСР №") or "").strip() or str(row.get("ЛСР: наименование") or "").strip())
 
@@ -330,52 +327,46 @@ def build_claims_registry(
 
         risk = _row_risk(row)
         total_risk += risk
+        row_risk_map[rnum] = round(risk, 2)
         if risk > 0:
             risk_candidates.append(
                 {
                     "row_num": rnum,
                     "vor_num": vnum or str(rnum),
-                    "vor_name": str(row.get("ВОР: наименование") or "").strip()[:120],
+                    "vor_name": str(row.get("ВОР: наименование") or row.get("ЛСР: наименование") or "").strip()[:120],
                     "status": cls_raw or upper,
                     "risk_rub": round(risk, 2),
                 }
             )
 
-        # Классификация в группы проблем
-        if "единиц" in cls_low:
-            group_rows["unit_mismatch"].append((rnum, vnum, risk))
-        elif "объём" in cls_low or "объем" in cls_low:
-            group_rows["qty_mismatch"].append((rnum, vnum, risk))
-        elif "характеристик" in cls_low:
-            group_rows["char_mismatch"].append((rnum, vnum, risk))
-        elif cls_raw in ("Нет в рассматриваемой смете", "Нет в ВОР") or upper == "Отсутствует в документе":
-            group_rows["missing_in_lsr"].append((rnum, vnum, risk))
-        elif upper == "Требует проверки" or "требуется проверка" in cls_low or cls_raw == "Дубль":
-            group_rows["needs_review"].append((rnum, vnum, risk))
-
-        if rnum in ocr_low_rows or (vnum and vnum in ocr_low_vor_nums):
-            group_rows["ocr_low_conf"].append((rnum, vnum, risk))
+        if gid is not None:
+            group_rows[gid].append((rnum, vnum, risk))
 
     total_risk_rub = round(total_risk, 2)
     risk_candidates.sort(key=lambda x: (-x["risk_rub"], x["row_num"]))
     top_risk_items = risk_candidates[:3]
 
     groups: List[Dict[str, Any]] = []
+    group_counts: Dict[str, int] = {}
+    group_risks: Dict[str, float] = {}
     for gid, title, hint in GROUP_SPECS:
         entries = group_rows[gid]
-        if not entries:
-            continue
-        groups.append(
-            {
-                "id": gid,
-                "title": title,
-                "count": len(entries),
-                "risk_rub": round(sum(e[2] for e in entries), 2),
-                "row_nums": [e[0] for e in entries],
-                "vor_nums": [e[1] for e in entries if e[1]],
-                "hint": hint,
-            }
-        )
+        cnt = len(entries)
+        r_sum = round(sum(e[2] for e in entries), 2)
+        group_counts[gid] = cnt
+        group_risks[gid] = r_sum
+        if cnt > 0:
+            groups.append(
+                {
+                    "id": gid,
+                    "title": title,
+                    "count": cnt,
+                    "risk_rub": r_sum,
+                    "row_nums": [e[0] for e in entries],
+                    "vor_nums": [e[1] for e in entries if e[1]],
+                    "hint": hint,
+                }
+            )
 
     blocked_by_guard = int(llm_stats_dict.get("blocked_by_guard", 0) or 0)
     resolved_app_version = app_version or get_app_version()
@@ -408,56 +399,47 @@ def build_claims_registry(
         "threshold": float(threshold),
     }
 
-    # Собираем множество всех допустимых чисел строго из реестра
-    allowed: Set[float] = set()
-    for int_val in (
-        len(vor),
-        len(lsr),
-        len(rows),
-        sheet_count,
-        ocr_low_conf_count,
-        len(parse_warnings_list),
-        matched_by_algo,
-        matched_by_ai,
-        matched_by_algo + matched_by_ai,
-        blocked_by_guard,
-        len(groups),
-        len(top_risk_items),
-    ):
-        _add_allowed_number(allowed, float(int_val))
-
-    for cnt in status_counts.values():
-        _add_allowed_number(allowed, float(cnt))
-
-    # Допускаем 0 как базовый факт при отсутствии рисков/расхождений
-    _add_allowed_number(allowed, 0.0)
-    _add_allowed_number(allowed, total_risk_rub, include_rounded=True)
+    # Словарь меток-плейсхолдеров (только из них код подставляет числа в текст ИИ)
+    placeholder_map: Dict[str, str] = {
+        "passport.vor_count": str(len(vor)),
+        "passport.lsr_count": str(len(lsr)),
+        "passport.rows_count": str(len(rows)),
+        "passport.total_risk_rub": _format_rub(total_risk_rub),
+        "passport.lsr_sheet_count": str(sheet_count),
+        "passport.parse_warnings_count": str(len(parse_warnings_list)),
+        "passport.ocr_low_conf_count": str(ocr_low_conf_count),
+        "passport.matched_by_algo": str(matched_by_algo),
+        "passport.matched_by_ai": str(matched_by_ai),
+        "passport.blocked_by_guard": str(blocked_by_guard),
+        "status.matched": str(status_counts.get("Совпало", 0)),
+        "status.discrepancy": str(status_counts.get("Расхождение", 0)),
+        "status.missing": str(status_counts.get("Отсутствует в документе", 0)),
+        "status.needs_review": str(status_counts.get("Требует проверки", 0)),
+    }
     if lsr_rates_sum_rub is not None:
-        _add_allowed_number(allowed, lsr_rates_sum_rub, include_rounded=True)
-    _add_allowed_number(allowed, float(threshold))
+        placeholder_map["passport.lsr_rates_sum_rub"] = _format_rub(lsr_rates_sum_rub)
 
-    for rn in valid_row_nums:
-        _add_allowed_number(allowed, float(rn))
-    for vn in valid_vor_nums:
-        for m in _EMBEDDED_NUM_RE.finditer(vn):
-            val = _parse_num_token(m.group(0))
-            _add_allowed_number(allowed, val)
+    for gid, _, _ in GROUP_SPECS:
+        placeholder_map[f"group.{gid}.count"] = str(group_counts[gid])
+        placeholder_map[f"group.{gid}.risk"] = _format_rub(group_risks[gid])
 
+    for rnum, rval in row_risk_map.items():
+        placeholder_map[f"row.{rnum}.num"] = str(rnum)
+        placeholder_map[f"row.{rnum}.risk"] = _format_rub(rval)
+
+    # Компактный список меток для промпта (не раздуваем 534 строками — даём только нужные!)
+    prompt_placeholders: Dict[str, str] = {
+        k: v for k, v in placeholder_map.items() if not k.startswith("row.")
+    }
+    featured_rows: List[int] = [it["row_num"] for it in top_risk_items]
     for g in groups:
-        _add_allowed_number(allowed, float(g["count"]))
-        _add_allowed_number(allowed, g["risk_rub"], include_rounded=True)
+        for rn in g["row_nums"][:3]:
+            if rn not in featured_rows:
+                featured_rows.append(rn)
+    for rn in featured_rows[:12]:
+        prompt_placeholders[f"row.{rn}.num"] = placeholder_map[f"row.{rn}.num"]
+        prompt_placeholders[f"row.{rn}.risk"] = placeholder_map[f"row.{rn}.risk"]
 
-    for item in top_risk_items:
-        _add_allowed_number(allowed, float(item["row_num"]))
-        _add_allowed_number(allowed, item["risk_rub"], include_rounded=True)
-        for m in _EMBEDDED_NUM_RE.finditer(item["vor_name"]):
-            _add_allowed_number(allowed, _parse_num_token(m.group(0)))
-
-    if lsr_sheet:
-        for m in _EMBEDDED_NUM_RE.finditer(lsr_sheet):
-            _add_allowed_number(allowed, _parse_num_token(m.group(0)))
-
-    # Компактный пакет для LLM (никогда не включает полную таблицу)
     sample_names = [
         str(it.name).strip()[:80]
         for it in vor[:5]
@@ -467,10 +449,8 @@ def build_claims_registry(
         "vor_count": len(vor),
         "lsr_count": len(lsr),
         "mode": mode,
-        "matched_by_algo": matched_by_algo,
-        "matched_by_ai": matched_by_ai,
-        "blocked_by_guard": blocked_by_guard,
         "status_counts": status_counts,
+        "group_counts": group_counts,
         "total_risk_rub": total_risk_rub,
         "lsr_rates_sum_rub": lsr_rates_sum_rub,
         "lsr_sheet": lsr_sheet,
@@ -485,20 +465,22 @@ def build_claims_registry(
                 "title": g["title"],
                 "count": g["count"],
                 "risk_rub": g["risk_rub"],
-                "sample_row_nums": g["row_nums"][:5],
+                "sample_row_nums": g["row_nums"][:3],
             }
             for g in groups
         ],
         "top_risk_items": top_risk_items,
         "sample_work_names": sample_names,
+        "placeholders": prompt_placeholders,
     }
 
     return {
         "passport": passport,
         "groups": groups,
+        "group_counts": group_counts,
         "valid_row_nums": sorted(set(valid_row_nums)),
         "valid_vor_nums": valid_vor_nums,
-        "allowed_numbers": sorted(allowed),
+        "placeholder_map": placeholder_map,
         "compact_for_llm": compact_for_llm,
     }
 
@@ -557,14 +539,133 @@ def render_template_summary(registry: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
-_ROW_REF_RE = re.compile(
-    r"(?:строк[аеиу]?\s*№?\s*|поз(?:ици[яиейю]|[\.\s])\s*№?\s*|№\s*)(\d+)",
+_PLACEHOLDER_RE = re.compile(r"\{([^{}]+)\}")
+_CLAUSE_SPLIT_RE = re.compile(r"[.!?;]+|\s*,\s*(?:но|однако|при этом|а)\s+", re.IGNORECASE)
+_ABSENCE_RE = re.compile(
+    r"\b(?:нет|отсутствуют|отсутствует|не\s+обнаружен[оы]?|не\s+выявлен[оы]?|без\s+расхождени[йя]|полное\s+совпадение)\b",
+    re.IGNORECASE,
+)
+# Исключения: констатация названия статуса («нет в вор», «нет в лср», «отсутствует в лср/вор»)
+_STATUS_LABEL_ABSENCE_RE = re.compile(
+    r"\b(?:нет|отсутству\w*)\s+в\s+(?:вор|лср|рассматриваемой\s+смете|смете|документе)\b",
     re.IGNORECASE,
 )
 
 
+def _substitute_placeholders(text: str, pmap: Dict[str, str]) -> str:
+    return _PLACEHOLDER_RE.sub(lambda m: pmap[m.group(1)], text or "")
+
+
+def render_ai_placeholders(ai_payload: Dict[str, Any], registry: Dict[str, Any]) -> Dict[str, Any]:
+    """Подставляет значения из реестра вместо всех меток `{...}` в проверенном ответе модели."""
+    pmap = registry["placeholder_map"]
+    out_notes = []
+    for note in ai_payload.get("top_notes") or []:
+        out_notes.append(
+            {
+                "row_num": int(note["row_num"]),
+                "text": _substitute_placeholders(str(note.get("text") or ""), pmap).strip(),
+            }
+        )
+    return {
+        "overview": _substitute_placeholders(str(ai_payload.get("overview") or ""), pmap).strip(),
+        "top_notes": out_notes,
+        "topic": _substitute_placeholders(str(ai_payload.get("topic") or ""), pmap).strip(),
+    }
+
+
+def _check_absence_claims(rendered_text: str, field_name: str, registry: Dict[str, Any]) -> List[str]:
+    """Проверяет утверждения об отсутствии («нет», «отсутствуют», «не обнаружено» и т.д.)."""
+    errors: List[str] = []
+    p = registry["passport"]
+    sc = p["status_counts"]
+    gc = registry.get("group_counts") or {}
+
+    for clause in _CLAUSE_SPLIT_RE.split(rendered_text or ""):
+        cl = clause.strip()
+        if not cl:
+            continue
+        # Убираем упоминания названий статусов «нет в ВОР» / «отсутствует в ЛСР», чтобы не путать с отрицанием
+        cl_for_neg = _STATUS_LABEL_ABSENCE_RE.sub("", cl)
+        if not _ABSENCE_RE.search(cl_for_neg):
+            continue
+
+        low = cl_for_neg.lower()
+        checked_specific = False
+
+        if "полное совпадение" in low:
+            checked_specific = True
+            non_matched = sc.get("Расхождение", 0) + sc.get("Отсутствует в документе", 0) + sc.get("Требует проверки", 0)
+            if non_matched != 0:
+                errors.append(
+                    f"Ложное утверждение о полном совпадении в {field_name} (несовпавших позиций: {non_matched})"
+                )
+
+        if "единиц" in low:
+            checked_specific = True
+            if gc.get("unit_mismatch", 0) != 0:
+                errors.append(
+                    f"Ложное утверждение об отсутствии расхождений единиц в {field_name} (в реестре: {gc.get('unit_mismatch', 0)})"
+                )
+        if "объём" in low or "объем" in low:
+            checked_specific = True
+            if gc.get("qty_mismatch", 0) != 0:
+                errors.append(
+                    f"Ложное утверждение об отсутствии расхождений объёма в {field_name} (в реестре: {gc.get('qty_mismatch', 0)})"
+                )
+        if "характеристик" in low:
+            checked_specific = True
+            if gc.get("char_mismatch", 0) != 0:
+                errors.append(
+                    f"Ложное утверждение об отсутствии расхождений характеристик в {field_name} (в реестре: {gc.get('char_mismatch', 0)})"
+                )
+        if "проверк" in low:
+            checked_specific = True
+            if gc.get("needs_review", 0) != 0:
+                errors.append(
+                    f"Ложное утверждение об отсутствии позиций на проверку в {field_name} (в реестре: {gc.get('needs_review', 0)})"
+                )
+        if "отсутствующ" in low:
+            checked_specific = True
+            if sc.get("Отсутствует в документе", 0) != 0:
+                errors.append(
+                    f"Ложное утверждение об отсутствии пропущенных позиций в {field_name} (в реестре: {sc.get('Отсутствует в документе', 0)})"
+                )
+        if "предупреждени" in low:
+            checked_specific = True
+            if p.get("parse_warnings_count", 0) != 0:
+                errors.append(
+                    f"Ложное утверждение об отсутствии предупреждений в {field_name} (в реестре: {p.get('parse_warnings_count', 0)})"
+                )
+        if "блокировк" in low:
+            checked_specific = True
+            if p.get("blocked_by_guard", 0) != 0:
+                errors.append(
+                    f"Ложное утверждение об отсутствии блокировок в {field_name} (в реестре: {p.get('blocked_by_guard', 0)})"
+                )
+        if "риск" in low:
+            checked_specific = True
+            if float(p.get("total_risk_rub", 0.0)) > 0.0:
+                errors.append(
+                    f"Ложное утверждение об отсутствии риска в {field_name} (в реестре: {p.get('total_risk_rub')})"
+                )
+
+        if not checked_specific and ("расхождени" in low or "проблем" in low or "ошибок" in low):
+            if sc.get("Расхождение", 0) != 0:
+                errors.append(
+                    f"Ложное утверждение об отсутствии расхождений в {field_name} (в реестре: {sc.get('Расхождение', 0)})"
+                )
+
+    return errors
+
+
 def verify_ai_summary(ai_payload: Any, registry: Dict[str, Any]) -> Tuple[bool, List[str]]:
-    """Строгая программная проверка резюме от ИИ по реестру фактов."""
+    """Строгая программная проверка резюме от ИИ:
+    1) только метки `{key}` из `placeholder_map`, никаких сырых цифр;
+    2) валидные `row_num` в `top_notes`;
+    3) отсутствие запрещённых слов;
+    4) проверка утверждений об отсутствии по реестру.
+    """
     errors: List[str] = []
     if not isinstance(ai_payload, dict):
         return False, ["Ответ модели не является JSON-объектом"]
@@ -591,23 +692,13 @@ def verify_ai_summary(ai_payload: Any, registry: Dict[str, Any]) -> Tuple[bool, 
         errors.append("Слишком много элементов в top_notes")
 
     valid_rows: Set[int] = set(int(x) for x in registry.get("valid_row_nums", []))
-    valid_vor_ints: Set[int] = set()
-    for vn in registry.get("valid_vor_nums", []):
-        if str(vn).isdigit():
-            valid_vor_ints.add(int(vn))
+    valid_vor_ints: Set[int] = {int(vn) for vn in registry.get("valid_vor_nums", []) if str(vn).isdigit()}
     valid_any_ref = valid_rows | valid_vor_ints
+    pmap: Dict[str, str] = registry.get("placeholder_map") or {}
 
-    allowed_nums: List[float] = list(registry.get("allowed_numbers", []))
-
-    def _is_number_allowed(v: float) -> bool:
-        for a in allowed_nums:
-            if abs(v - a) <= 0.015:
-                return True
-        return False
-
-    texts_to_check: List[Tuple[str, str]] = [("overview", overview)]
+    fields_to_check: List[Tuple[str, str]] = [("overview", overview)]
     if topic:
-        texts_to_check.append(("topic", topic))
+        fields_to_check.append(("topic", topic))
 
     for i, note in enumerate(top_notes):
         if not isinstance(note, dict):
@@ -624,39 +715,59 @@ def verify_ai_summary(ai_payload: Any, registry: Dict[str, Any]) -> Tuple[bool, 
         if not isinstance(ntext, str) or not ntext.strip():
             errors.append(f"Пустой текст в top_notes[{i}]")
         else:
-            texts_to_check.append((f"top_notes[{i}]", ntext))
+            fields_to_check.append((f"top_notes[{i}]", ntext))
 
-    # Проверка запрещённых слов, ссылок на строки и всех чисел
-    for field_name, txt in texts_to_check:
-        low = txt.lower()
+    for field_name, raw_txt in fields_to_check:
+        # 1. Проверка незакрытых фигурных скобок
+        if raw_txt.count("{") != raw_txt.count("}"):
+            errors.append(f"Непарные фигурные скобки в {field_name}")
+
+        # 2. Каждая метка {key} обязана присутствовать в реестре
+        unknown_tags: List[str] = []
+        for tag in _PLACEHOLDER_RE.findall(raw_txt):
+            if tag not in pmap:
+                unknown_tags.append(tag)
+        if unknown_tags:
+            errors.append(f"Неизвестные метки в {field_name}: {', '.join('{' + t + '}' for t in unknown_tags)}")
+
+        # 3. В тексте вне меток запрещены любые цифры (числа модель писать не должна!)
+        stripped = _PLACEHOLDER_RE.sub("", raw_txt)
+        if re.search(r"\d", stripped):
+            errors.append(
+                f"В {field_name} указаны сырые цифры вне меток — используйте только метки {{...}} из placeholders"
+            )
+
+        # 4. Проверка запрещённых слов и утверждений об отсутствии (на подставленном тексте, если все метки валидны)
+        check_txt = _substitute_placeholders(raw_txt, pmap) if not unknown_tags else stripped
+        low = check_txt.lower()
         for bad in FORBIDDEN_AI_WORDS:
             if bad in low:
                 errors.append(f"Запрещённая формулировка «{bad}» в {field_name}")
 
         if field_name != "topic":
-            for m in _ROW_REF_RE.finditer(txt):
-                ref_num = int(m.group(1))
-                if ref_num not in valid_any_ref:
-                    errors.append(f"Несуществующая строка №{ref_num} в {field_name}")
-
-            for raw_tok, val in _extract_numbers(txt):
-                if not _is_number_allowed(val):
-                    errors.append(f"Число «{raw_tok}» ({val}) из {field_name} отсутствует в реестре фактов")
+            errors.extend(_check_absence_claims(check_txt, field_name, registry))
 
     return (len(errors) == 0), errors
 
 
 SUMMARY_SYSTEM_PROMPT = (
-    "Ты помощник инженера-сметчика. Тебе передан компактный JSON-реестр уже посчитанных "
-    "фактов сверки ВОР и ЛСР. Сформулируй краткое деловое резюме на русском языке.\n"
+    "Ты помощник инженера-сметчика. Тебе передан JSON-реестр фактов сверки ВОР и ЛСР "
+    "и словарь меток `placeholders`.\n"
     "СТРОГИЕ ПРАВИЛА:\n"
-    "1. Используй ТОЛЬКО числа и номера строк, которые есть в переданном JSON. "
-    "НЕ округляй с выдумыванием новых чисел, НЕ складывай и НЕ вычисляй новые проценты или суммы.\n"
-    "2. Запрещены слова: «гарантируем», «гарантировано», «точно верно», «100%», «очевидно», «безусловно».\n"
-    "3. Верни СТРОГО JSON без markdown-обёрток вида:\n"
-    '{"overview": "2–3 предложения резюме", '
-    '"top_notes": [{"row_num": 1, "text": "краткий комментарий"}], '
-    '"topic": "короткая тема работ (3–6 слов без чисел)"}'
+    "1. ЗАПРЕЩЕНО писать любые цифры и числа вручную в полях `overview`, `top_notes[].text` и `topic`! "
+    "Вместо каждого числа, суммы или номера строки вставляй ТОЛЬКО точную метку из `placeholders`, "
+    "например: `{passport.vor_count}`, `{status.matched}`, `{group.unit_mismatch.count}`, "
+    "`{passport.total_risk_rub}`, `{row.34.num}`, `{row.34.risk}`.\n"
+    "2. Символ `₽` уже входит в метки риска и сумм — не дописывай «руб.» после метки риска.\n"
+    "3. НЕ пиши слова «нет», «отсутствуют», «не обнаружено», «не выявлено», «полное совпадение» "
+    "про категорию, у которой значение в реестре больше нуля.\n"
+    "4. Запрещены слова: «гарантируем», «гарантировано», «точно верно», «100%», «очевидно», «безусловно».\n"
+    "5. `top_notes` — не более 3 элементов (только если есть позиции с риском или проблемами; "
+    "если проблем нет — пустой список `[]`). `row_num` в `top_notes` — целое число.\n"
+    "6. Верни СТРОГО JSON без markdown-обёрток:\n"
+    '{"overview": "2–3 предложения с метками {key}", '
+    '"top_notes": [{"row_num": 1, "text": "Строка {row.1.num}: риск {row.1.risk}"}], '
+    '"topic": "короткая тема работ без цифр"}'
 )
 
 
@@ -712,7 +823,7 @@ def generate_summary(
     cache_path: Optional[str] = "results/summary_cache.json",
     use_cache: bool = True,
 ) -> Dict[str, Any]:
-    """Возвращает резюме: в режиме `algo` всегда шаблон; в ИИ-режимах — проверенный текст ИИ с откатом к шаблону."""
+    """Возвращает резюме: в режиме `algo` всегда шаблон; в ИИ-режимах — проверенный текст с подстановкой меток."""
     tpl = render_template_summary(registry)
 
     if mode not in AI_MODES or client is None:
@@ -722,19 +833,19 @@ def generate_summary(
     provider = str(getattr(client, "provider", "unknown"))
     model_name = str(getattr(client, "model", "unknown"))
     cache_key = hashlib.sha1(
-        json.dumps({"p": provider, "m": model_name, "c": compact}, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        json.dumps({"v": 2, "p": provider, "m": model_name, "c": compact}, ensure_ascii=False, sort_keys=True).encode("utf-8")
     ).hexdigest()
 
     if use_cache and cache_path:
         cache_data = _load_cache(cache_path)
-        cached_item = cache_data.get(cache_key)
-        if isinstance(cached_item, dict):
-            ok_c, _ = verify_ai_summary(cached_item, registry)
+        cached_raw = cache_data.get(cache_key)
+        if isinstance(cached_raw, dict):
+            ok_c, _ = verify_ai_summary(cached_raw, registry)
             if ok_c:
+                rendered_c = render_ai_placeholders(cached_raw, registry)
                 return {
-                    "overview": cached_item["overview"].strip(),
-                    "top_notes": cached_item.get("top_notes", []),
-                    "topic": cached_item.get("topic", "").strip(),
+                    **rendered_c,
+                    "raw_overview": cached_raw.get("overview", ""),
                     "source": "ai",
                     "badge": "составлено ИИ",
                     "cached": True,
@@ -747,7 +858,7 @@ def generate_summary(
                 }
 
     base_user_prompt = (
-        "Реестр фактов сверки (JSON):\n"
+        "Реестр фактов сверки и доступные метки (JSON):\n"
         + json.dumps(compact, ensure_ascii=False)
     )
 
@@ -760,7 +871,7 @@ def generate_summary(
     attempts = 0
     user_prompt = base_user_prompt
 
-    for attempt in range(2):
+    for _ in range(2):
         attempts += 1
         try:
             raw = client.ask(SUMMARY_SYSTEM_PROMPT, user_prompt)
@@ -776,18 +887,20 @@ def generate_summary(
             in_tok = max(0, int(getattr(client, "total_input_tokens", 0) or 0) - in_before)
             out_tok = max(0, int(getattr(client, "total_output_tokens", 0) or 0) - out_before)
 
-            clean_payload = {
+            raw_clean = {
                 "overview": parsed["overview"].strip(),
                 "top_notes": parsed.get("top_notes", []),
                 "topic": str(parsed.get("topic", "")).strip(),
             }
             if use_cache and cache_path:
                 cache_data = _load_cache(cache_path)
-                cache_data[cache_key] = clean_payload
+                cache_data[cache_key] = raw_clean
                 _save_cache(cache_path, cache_data)
 
+            rendered = render_ai_placeholders(raw_clean, registry)
             return {
-                **clean_payload,
+                **rendered,
+                "raw_overview": raw_clean["overview"],
                 "source": "ai",
                 "badge": "составлено ИИ",
                 "cached": False,
@@ -801,12 +914,11 @@ def generate_summary(
 
         violations += 1
         all_errors.extend(errs)
-        # Один повтор с указанием конкретных нарушений
         user_prompt = (
             base_user_prompt
             + "\n\nПредыдущий ответ отклонён проверкой из-за нарушений:\n- "
             + "\n- ".join(errs[:5])
-            + "\nИсправь ответ, используя ТОЛЬКО числа и номера строк из JSON выше."
+            + "\nИсправь ответ: НЕ пиши ни одной цифры вручную, используй ТОЛЬКО метки {key} из `placeholders`."
         )
 
     elapsed_s = round(time.perf_counter() - t0, 3)
@@ -816,6 +928,7 @@ def generate_summary(
     fallback = dict(tpl)
     fallback.update(
         {
+            "raw_overview": "",
             "cached": False,
             "attempts": attempts,
             "violations": violations,
