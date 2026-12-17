@@ -515,6 +515,34 @@ def _normalize_ocr_unit(unit: str) -> str:
     return u
 
 
+def _warn_missing_sequence_numbers(items: Sequence[Item], doc: str) -> None:
+    """Проверяет целочисленные номера «№ п/п» на пропуски и добавляет предупреждение парсера."""
+    int_nums = sorted({int(it.num) for it in items if re.fullmatch(r"\d+", str(it.num).strip())})
+    if len(int_nums) < 2:
+        return
+    start_n = 1 if int_nums[0] <= 3 else int_nums[0]
+    end_n = int_nums[-1]
+    if end_n - start_n > 5000:
+        return
+    missing = sorted(set(range(start_n, end_n + 1)) - set(int_nums))
+    if not missing:
+        return
+    preview = ", ".join(str(x) for x in missing[:15])
+    suffix = "..." if len(missing) > 15 else ""
+    _PARSE_WARNINGS.append(
+        dict(
+            doc=doc,
+            sheet="OCR",
+            row=0,
+            text=f"№ п/п {start_n}..{end_n}",
+            reason=(
+                f"возможно пропущены строки при OCR (пропуски в нумерации № п/п: "
+                f"{preview}{suffix}; всего пропущено {len(missing)})"
+            ),
+        )
+    )
+
+
 def parse_ocr_tables(
     tables: Sequence[Tuple[int, Sequence[Sequence[str]], Sequence[Sequence[float]]]],
     doc: str = "VOR",
@@ -623,6 +651,7 @@ def parse_ocr_tables(
             f"На скане найдены заголовки {doc}, но распознать позиции не удалось. "
             "Проверьте качество изображения или загрузите документ в Excel/Word."
         )
+    _warn_missing_sequence_numbers(all_items, doc=doc)
     return all_items
 
 

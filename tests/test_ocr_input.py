@@ -131,6 +131,31 @@ class TestOcrTableConfidenceAndWarnings:
         assert items[1].ocr_low_conf is True
         assert any("уверенност" in w.get("reason", "").lower() for w in warns)
 
+    def test_missing_sequence_numbers_adds_parse_warning(self):
+        parsers._PARSE_WARNINGS.clear()
+        tables = [
+            (
+                1,
+                [
+                    ["№ п/п", "Наименование работ", "Ед. изм.", "Кол-во"],
+                    ["1", "Демонтаж перегородок", "м2", "10"],
+                    ["2", "Устройство стяжки", "м2", "20"],
+                    ["4", "Окраска стен", "м2", "30"],
+                    ["6", "Монтаж светильников", "шт", "5"],
+                ],
+                [[0.99] * 4 for _ in range(5)],
+            )
+        ]
+
+        items = ocr_input.parse_ocr_tables(tables, doc="VOR", conf_threshold=0.85)
+        warns = get_parse_warnings()
+
+        assert [it.num for it in items] == ["1", "2", "4", "6"]
+        gap_warns = [w for w in warns if "пропущ" in w.get("reason", "").lower()]
+        assert len(gap_warns) == 1
+        assert "3" in gap_warns[0]["reason"]
+        assert "5" in gap_warns[0]["reason"]
+
 
 class TestOcrUnavailableAndLimits:
     def test_scan_pdf_and_image_without_ocr_raise_clear_message(self, tmp_path, monkeypatch):

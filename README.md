@@ -151,11 +151,13 @@ python web/web_app.py
 pip install -r requirements-ocr.txt
 ```
 
-Проверка, что движок установлен и виден системе (при первом запуске один раз скачаются локальные ONNX-веса ~15 МБ, далее распознавание работает полностью офлайн):
+Проверка, что движок установлен и виден системе (при первом запуске на этапе установки однократно скачиваются локальные ONNX-веса **17,73 МБ** в `<site-packages>/rapidocr/models/`, далее распознавание документов работает полностью офлайн без сетевых обращений):
 
 ```powershell
 python -c "import sys; sys.path.insert(0, 'src'); import ocr_input; print('OCR available:', ocr_input.is_ocr_available()); ocr_input._get_engine(); print('Engine ready!')"
 ```
+
+**Установка в закрытом контуре без интернета (офлайн):** перенесите в каталог `<site-packages>/rapidocr/models/` 3 файла моделей (`PP-OCRv6_det_small.onnx` — 9,47 МБ, `ch_ppocr_mobile_v2.0_cls_mobile.onnx` — 0,56 МБ, `cyrillic_PP-OCRv5_rec_mobile.onnx` — 7,70 МБ) вместе с установленными wheel-пакетами из `requirements-ocr.txt`. После этого интернет не требуется ни на старте, ни при распознавании.
 
 ---
 
