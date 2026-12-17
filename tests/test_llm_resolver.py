@@ -339,12 +339,13 @@ class T(unittest.TestCase):
                 r["conflict_reason"] = "Конкуренция за сметную расценку"
 
         cache1 = self._cache_file("llm_order_cache")
-        res_forward, _ = resolve(b, vor, lsr, Fake(smart_fake), mode="arbitration", cache_path=cache1, verbose=False)
-        map_forward = {r["vor"]: r["lsr"] for r in res_forward if r.get("vor")}
-
-        b_reversed = [b[1], b[0]] + [r for r in b if r.get("vor") is None]
         cache2 = self._cache_file("llm_order_cache")
-        res_reversed, _ = resolve(b_reversed, vor, lsr, Fake(smart_fake), mode="arbitration", cache_path=cache2, verbose=False)
+        b_reversed = [b[1], b[0]] + [r for r in b if r.get("vor") is None]
+        from unittest.mock import patch
+        with patch.dict(resolve.__globals__, {"ENABLE_GUARD_NO_OVERRIDE_ALGO": False}):
+            res_forward, _ = resolve(b, vor, lsr, Fake(smart_fake), mode="arbitration", cache_path=cache1, verbose=False)
+            res_reversed, _ = resolve(b_reversed, vor, lsr, Fake(smart_fake), mode="arbitration", cache_path=cache2, verbose=False)
+        map_forward = {r["vor"]: r["lsr"] for r in res_forward if r.get("vor")}
         map_reversed = {r["vor"]: r["lsr"] for r in res_reversed if r.get("vor")}
 
         # Более приоритетная позиция №1 гарантированно забирает строку 20 независимо от порядка

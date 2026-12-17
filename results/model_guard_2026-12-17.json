@@ -1,0 +1,1554 @@
+{
+  "meta": {
+    "date": "2026-12-17",
+    "commit": "3c2d80a",
+    "python": "3.12.10",
+    "repeats_cloud": 3
+  },
+  "cloud": [
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid",
+      "match_rules_enabled": true,
+      "algo_baseline": {
+        "total_vor": 86,
+        "truth_count": 86,
+        "has_truth": true,
+        "correct": 71,
+        "wrong": 0,
+        "no_pair": 15,
+        "review": 24
+      },
+      "cloud_cost_rub": 6.5202,
+      "states": {
+        "S0": {
+          "repeats": 3,
+          "correct": {
+            "median": 80.0,
+            "min": 80.0,
+            "max": 81.0
+          },
+          "wrong": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "no_pair": {
+            "median": 5.0,
+            "min": 4.0,
+            "max": 5.0
+          },
+          "review": {
+            "median": 24.0,
+            "min": 24.0,
+            "max": 24.0
+          },
+          "fixed": {
+            "median": 9.0,
+            "min": 9.0,
+            "max": 10.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 80,
+              "wrong": 1,
+              "no_pair": 5,
+              "review": 24,
+              "fixed": 9,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 25,
+              "cache_hits": 0,
+              "seconds": 14.79
+            },
+            {
+              "repeat": 2,
+              "correct": 81,
+              "wrong": 1,
+              "no_pair": 4,
+              "review": 24,
+              "fixed": 10,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 25,
+              "cache_hits": 0,
+              "seconds": 14.44
+            },
+            {
+              "repeat": 3,
+              "correct": 80,
+              "wrong": 1,
+              "no_pair": 5,
+              "review": 24,
+              "fixed": 9,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 25,
+              "cache_hits": 0,
+              "seconds": 10.79
+            }
+          ]
+        },
+        "S1": {
+          "repeats": 3,
+          "correct": {
+            "median": 80.0,
+            "min": 80.0,
+            "max": 81.0
+          },
+          "wrong": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "no_pair": {
+            "median": 5.0,
+            "min": 4.0,
+            "max": 5.0
+          },
+          "review": {
+            "median": 24.0,
+            "min": 24.0,
+            "max": 24.0
+          },
+          "fixed": {
+            "median": 9.0,
+            "min": 9.0,
+            "max": 10.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 80,
+              "wrong": 1,
+              "no_pair": 5,
+              "review": 24,
+              "fixed": 9,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 25,
+              "seconds": 0.09
+            },
+            {
+              "repeat": 2,
+              "correct": 81,
+              "wrong": 1,
+              "no_pair": 4,
+              "review": 24,
+              "fixed": 10,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 25,
+              "seconds": 0.1
+            },
+            {
+              "repeat": 3,
+              "correct": 80,
+              "wrong": 1,
+              "no_pair": 5,
+              "review": 24,
+              "fixed": 9,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 25,
+              "seconds": 0.1
+            }
+          ]
+        },
+        "S2": {
+          "repeats": 3,
+          "correct": {
+            "median": 80.0,
+            "min": 80.0,
+            "max": 81.0
+          },
+          "wrong": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "no_pair": {
+            "median": 5.0,
+            "min": 4.0,
+            "max": 5.0
+          },
+          "review": {
+            "median": 24.0,
+            "min": 24.0,
+            "max": 24.0
+          },
+          "fixed": {
+            "median": 9.0,
+            "min": 9.0,
+            "max": 10.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 80,
+              "wrong": 1,
+              "no_pair": 5,
+              "review": 24,
+              "fixed": 9,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 25,
+              "seconds": 0.09
+            },
+            {
+              "repeat": 2,
+              "correct": 81,
+              "wrong": 1,
+              "no_pair": 4,
+              "review": 24,
+              "fixed": 10,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 25,
+              "seconds": 0.09
+            },
+            {
+              "repeat": 3,
+              "correct": 80,
+              "wrong": 1,
+              "no_pair": 5,
+              "review": 24,
+              "fixed": 9,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 25,
+              "seconds": 0.07
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pair": "Кристалл (освещение)",
+      "mode": "hybrid",
+      "match_rules_enabled": true,
+      "algo_baseline": {
+        "total_vor": 137,
+        "truth_count": 137,
+        "has_truth": true,
+        "correct": 137,
+        "wrong": 0,
+        "no_pair": 0,
+        "review": 12
+      },
+      "cloud_cost_rub": 2.8202,
+      "states": {
+        "S0": {
+          "repeats": 3,
+          "correct": {
+            "median": 137.0,
+            "min": 137.0,
+            "max": 137.0
+          },
+          "wrong": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "no_pair": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "review": {
+            "median": 12.0,
+            "min": 12.0,
+            "max": 12.0
+          },
+          "fixed": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 137,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 12,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 12,
+              "cache_hits": 0,
+              "seconds": 6.71
+            },
+            {
+              "repeat": 2,
+              "correct": 137,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 12,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 12,
+              "cache_hits": 0,
+              "seconds": 5.84
+            },
+            {
+              "repeat": 3,
+              "correct": 137,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 12,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 12,
+              "cache_hits": 0,
+              "seconds": 6.08
+            }
+          ]
+        },
+        "S1": {
+          "repeats": 3,
+          "correct": {
+            "median": 137.0,
+            "min": 137.0,
+            "max": 137.0
+          },
+          "wrong": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "no_pair": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "review": {
+            "median": 12.0,
+            "min": 12.0,
+            "max": 12.0
+          },
+          "fixed": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 137,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 12,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 12,
+              "seconds": 0.18
+            },
+            {
+              "repeat": 2,
+              "correct": 137,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 12,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 1,
+              "cache_hits": 11,
+              "seconds": 2.51
+            },
+            {
+              "repeat": 3,
+              "correct": 137,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 12,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 12,
+              "seconds": 0.17
+            }
+          ]
+        },
+        "S2": {
+          "repeats": 3,
+          "correct": {
+            "median": 137.0,
+            "min": 137.0,
+            "max": 137.0
+          },
+          "wrong": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "no_pair": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "review": {
+            "median": 12.0,
+            "min": 12.0,
+            "max": 12.0
+          },
+          "fixed": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 137,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 12,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 12,
+              "seconds": 0.16
+            },
+            {
+              "repeat": 2,
+              "correct": 137,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 12,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 12,
+              "seconds": 0.17
+            },
+            {
+              "repeat": 3,
+              "correct": 137,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 12,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 12,
+              "seconds": 0.18
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "hybrid",
+      "match_rules_enabled": true,
+      "algo_baseline": {
+        "total_vor": 30,
+        "truth_count": 30,
+        "has_truth": true,
+        "correct": 30,
+        "wrong": 0,
+        "no_pair": 0,
+        "review": 6
+      },
+      "cloud_cost_rub": 2.3672,
+      "states": {
+        "S0": {
+          "repeats": 3,
+          "correct": {
+            "median": 28.0,
+            "min": 28.0,
+            "max": 29.0
+          },
+          "wrong": {
+            "median": 2.0,
+            "min": 1.0,
+            "max": 2.0
+          },
+          "no_pair": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "review": {
+            "median": 6.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "fixed": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "broken": {
+            "median": 2.0,
+            "min": 1.0,
+            "max": 2.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 28,
+              "wrong": 2,
+              "no_pair": 0,
+              "review": 6,
+              "fixed": 0,
+              "broken": 2,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 6,
+              "cache_hits": 0,
+              "seconds": 6.95
+            },
+            {
+              "repeat": 2,
+              "correct": 28,
+              "wrong": 2,
+              "no_pair": 0,
+              "review": 6,
+              "fixed": 0,
+              "broken": 2,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 6,
+              "cache_hits": 0,
+              "seconds": 5.68
+            },
+            {
+              "repeat": 3,
+              "correct": 29,
+              "wrong": 1,
+              "no_pair": 0,
+              "review": 6,
+              "fixed": 0,
+              "broken": 1,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 6,
+              "cache_hits": 0,
+              "seconds": 5.53
+            }
+          ]
+        },
+        "S1": {
+          "repeats": 3,
+          "correct": {
+            "median": 29.0,
+            "min": 29.0,
+            "max": 30.0
+          },
+          "wrong": {
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "no_pair": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "review": {
+            "median": 6.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "fixed": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "broken": {
+            "median": 1.0,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "blocked": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "blocked_useful": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 29,
+              "wrong": 1,
+              "no_pair": 0,
+              "review": 6,
+              "fixed": 0,
+              "broken": 1,
+              "blocked": 1,
+              "blocked_useful": 1,
+              "blocked_harmful": 0,
+              "calls": 1,
+              "cache_hits": 5,
+              "seconds": 3.0
+            },
+            {
+              "repeat": 2,
+              "correct": 29,
+              "wrong": 1,
+              "no_pair": 0,
+              "review": 6,
+              "fixed": 0,
+              "broken": 1,
+              "blocked": 1,
+              "blocked_useful": 1,
+              "blocked_harmful": 0,
+              "calls": 1,
+              "cache_hits": 5,
+              "seconds": 3.42
+            },
+            {
+              "repeat": 3,
+              "correct": 30,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 6,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 1,
+              "blocked_useful": 1,
+              "blocked_harmful": 0,
+              "calls": 2,
+              "cache_hits": 4,
+              "seconds": 3.3
+            }
+          ]
+        },
+        "S2": {
+          "repeats": 3,
+          "correct": {
+            "median": 30.0,
+            "min": 30.0,
+            "max": 30.0
+          },
+          "wrong": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "no_pair": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "review": {
+            "median": 6.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "fixed": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 5.0,
+            "min": 4.0,
+            "max": 5.0
+          },
+          "blocked_useful": {
+            "median": 5.0,
+            "min": 4.0,
+            "max": 5.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 30,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 6,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 5,
+              "blocked_useful": 5,
+              "blocked_harmful": 0,
+              "calls": 1,
+              "cache_hits": 5,
+              "seconds": 2.93
+            },
+            {
+              "repeat": 2,
+              "correct": 30,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 6,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 5,
+              "blocked_useful": 5,
+              "blocked_harmful": 0,
+              "calls": 1,
+              "cache_hits": 5,
+              "seconds": 3.72
+            },
+            {
+              "repeat": 3,
+              "correct": 30,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 6,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 4,
+              "blocked_useful": 4,
+              "blocked_harmful": 0,
+              "calls": 2,
+              "cache_hits": 4,
+              "seconds": 5.32
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "stress_vladivostok_rules_off": {
+    "pair": "Владивосток (PDF+XLSX)",
+    "mode": "hybrid",
+    "match_rules_enabled": false,
+    "algo_baseline": {
+      "total_vor": 30,
+      "truth_count": 30,
+      "has_truth": true,
+      "correct": 11,
+      "wrong": 8,
+      "no_pair": 11,
+      "review": 19
+    },
+    "cloud_cost_rub": 2.2196,
+    "states": {
+      "S0": {
+        "repeats": 1,
+        "correct": {
+          "median": 26.0,
+          "min": 26.0,
+          "max": 26.0
+        },
+        "wrong": {
+          "median": 4.0,
+          "min": 4.0,
+          "max": 4.0
+        },
+        "no_pair": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "review": {
+          "median": 19.0,
+          "min": 19.0,
+          "max": 19.0
+        },
+        "fixed": {
+          "median": 15.0,
+          "min": 15.0,
+          "max": 15.0
+        },
+        "broken": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "blocked": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "blocked_useful": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "blocked_harmful": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "runs": [
+          {
+            "repeat": 1,
+            "correct": 26,
+            "wrong": 4,
+            "no_pair": 0,
+            "review": 19,
+            "fixed": 15,
+            "broken": 0,
+            "blocked": 0,
+            "blocked_useful": 0,
+            "blocked_harmful": 0,
+            "calls": 19,
+            "cache_hits": 0,
+            "seconds": 11.48
+          }
+        ]
+      },
+      "S1": {
+        "repeats": 1,
+        "correct": {
+          "median": 26.0,
+          "min": 26.0,
+          "max": 26.0
+        },
+        "wrong": {
+          "median": 4.0,
+          "min": 4.0,
+          "max": 4.0
+        },
+        "no_pair": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "review": {
+          "median": 19.0,
+          "min": 19.0,
+          "max": 19.0
+        },
+        "fixed": {
+          "median": 15.0,
+          "min": 15.0,
+          "max": 15.0
+        },
+        "broken": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "blocked": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "blocked_useful": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "blocked_harmful": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "runs": [
+          {
+            "repeat": 1,
+            "correct": 26,
+            "wrong": 4,
+            "no_pair": 0,
+            "review": 19,
+            "fixed": 15,
+            "broken": 0,
+            "blocked": 0,
+            "blocked_useful": 0,
+            "blocked_harmful": 0,
+            "calls": 0,
+            "cache_hits": 19,
+            "seconds": 0.1
+          }
+        ]
+      },
+      "S2": {
+        "repeats": 1,
+        "correct": {
+          "median": 21.0,
+          "min": 21.0,
+          "max": 21.0
+        },
+        "wrong": {
+          "median": 9.0,
+          "min": 9.0,
+          "max": 9.0
+        },
+        "no_pair": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "review": {
+          "median": 19.0,
+          "min": 19.0,
+          "max": 19.0
+        },
+        "fixed": {
+          "median": 10.0,
+          "min": 10.0,
+          "max": 10.0
+        },
+        "broken": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "blocked": {
+          "median": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "blocked_useful": {
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "blocked_harmful": {
+          "median": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "runs": [
+          {
+            "repeat": 1,
+            "correct": 21,
+            "wrong": 9,
+            "no_pair": 0,
+            "review": 19,
+            "fixed": 10,
+            "broken": 0,
+            "blocked": 5,
+            "blocked_useful": 0,
+            "blocked_harmful": 5,
+            "calls": 0,
+            "cache_hits": 19,
+            "seconds": 0.08
+          }
+        ]
+      }
+    }
+  },
+  "local": [
+    {
+      "pair": "Дворец молодёжи",
+      "mode": "hybrid_local",
+      "match_rules_enabled": true,
+      "algo_baseline": {
+        "total_vor": 86,
+        "truth_count": 86,
+        "has_truth": true,
+        "correct": 71,
+        "wrong": 0,
+        "no_pair": 15,
+        "review": 24
+      },
+      "cloud_cost_rub": 0.0,
+      "states": {
+        "S0": {
+          "repeats": 1,
+          "correct": {
+            "median": 77.0,
+            "min": 77.0,
+            "max": 77.0
+          },
+          "wrong": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "no_pair": {
+            "median": 8.0,
+            "min": 8.0,
+            "max": 8.0
+          },
+          "review": {
+            "median": 24.0,
+            "min": 24.0,
+            "max": 24.0
+          },
+          "fixed": {
+            "median": 6.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 77,
+              "wrong": 1,
+              "no_pair": 8,
+              "review": 24,
+              "fixed": 6,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 24,
+              "cache_hits": 0,
+              "seconds": 746.99
+            }
+          ]
+        },
+        "S1": {
+          "repeats": 1,
+          "correct": {
+            "median": 78.0,
+            "min": 78.0,
+            "max": 78.0
+          },
+          "wrong": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "no_pair": {
+            "median": 7.0,
+            "min": 7.0,
+            "max": 7.0
+          },
+          "review": {
+            "median": 24.0,
+            "min": 24.0,
+            "max": 24.0
+          },
+          "fixed": {
+            "median": 7.0,
+            "min": 7.0,
+            "max": 7.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 78,
+              "wrong": 1,
+              "no_pair": 7,
+              "review": 24,
+              "fixed": 7,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 1,
+              "cache_hits": 24,
+              "seconds": 23.31
+            }
+          ]
+        },
+        "S2": {
+          "repeats": 1,
+          "correct": {
+            "median": 78.0,
+            "min": 78.0,
+            "max": 78.0
+          },
+          "wrong": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "no_pair": {
+            "median": 7.0,
+            "min": 7.0,
+            "max": 7.0
+          },
+          "review": {
+            "median": 24.0,
+            "min": 24.0,
+            "max": 24.0
+          },
+          "fixed": {
+            "median": 7.0,
+            "min": 7.0,
+            "max": 7.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 78,
+              "wrong": 1,
+              "no_pair": 7,
+              "review": 24,
+              "fixed": 7,
+              "broken": 0,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 0,
+              "cache_hits": 25,
+              "seconds": 0.07
+            }
+          ]
+        }
+      }
+    },
+    {
+      "pair": "Владивосток (PDF+XLSX)",
+      "mode": "hybrid_local",
+      "match_rules_enabled": true,
+      "algo_baseline": {
+        "total_vor": 30,
+        "truth_count": 30,
+        "has_truth": true,
+        "correct": 30,
+        "wrong": 0,
+        "no_pair": 0,
+        "review": 6
+      },
+      "cloud_cost_rub": 0.0,
+      "states": {
+        "S0": {
+          "repeats": 1,
+          "correct": {
+            "median": 29.0,
+            "min": 29.0,
+            "max": 29.0
+          },
+          "wrong": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "no_pair": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "review": {
+            "median": 6.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "fixed": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "broken": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 29,
+              "wrong": 0,
+              "no_pair": 1,
+              "review": 6,
+              "fixed": 0,
+              "broken": 1,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 6,
+              "cache_hits": 0,
+              "seconds": 247.31
+            }
+          ]
+        },
+        "S1": {
+          "repeats": 1,
+          "correct": {
+            "median": 29.0,
+            "min": 29.0,
+            "max": 29.0
+          },
+          "wrong": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "no_pair": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "review": {
+            "median": 6.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "fixed": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "broken": {
+            "median": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "blocked": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_useful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 29,
+              "wrong": 0,
+              "no_pair": 1,
+              "review": 6,
+              "fixed": 0,
+              "broken": 1,
+              "blocked": 0,
+              "blocked_useful": 0,
+              "blocked_harmful": 0,
+              "calls": 1,
+              "cache_hits": 5,
+              "seconds": 89.25
+            }
+          ]
+        },
+        "S2": {
+          "repeats": 1,
+          "correct": {
+            "median": 30.0,
+            "min": 30.0,
+            "max": 30.0
+          },
+          "wrong": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "no_pair": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "review": {
+            "median": 6.0,
+            "min": 6.0,
+            "max": 6.0
+          },
+          "fixed": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "broken": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "blocked": {
+            "median": 2.0,
+            "min": 2.0,
+            "max": 2.0
+          },
+          "blocked_useful": {
+            "median": 2.0,
+            "min": 2.0,
+            "max": 2.0
+          },
+          "blocked_harmful": {
+            "median": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "runs": [
+            {
+              "repeat": 1,
+              "correct": 30,
+              "wrong": 0,
+              "no_pair": 0,
+              "review": 6,
+              "fixed": 0,
+              "broken": 0,
+              "blocked": 2,
+              "blocked_useful": 2,
+              "blocked_harmful": 0,
+              "calls": 1,
+              "cache_hits": 5,
+              "seconds": 89.55
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
