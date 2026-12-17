@@ -1,0 +1,825 @@
+{
+  "meta": {
+    "date": "2026-12-17",
+    "commit": "3c2d80a",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "conf_threshold": 0.85
+  },
+  "benchmarks": [
+    {
+      "doc": "Владивосток ВОР",
+      "tag": "cyrillic_150dpi",
+      "lang": "cyrillic",
+      "dpi": 150,
+      "degraded": false,
+      "pages": 5,
+      "ocr_s": 18.89,
+      "sec_per_page": 3.78,
+      "proj_5p_s": 18.9,
+      "proj_20p_s": 75.6,
+      "error": null,
+      "ref_count": 30,
+      "ocr_count": 31,
+      "found_by_num": 30,
+      "name_ok": 28,
+      "unit_ok": 28,
+      "qty_ok": 29,
+      "all_ok": 27,
+      "all_ok_pct": 90.0,
+      "qty_ok_pct": 96.7,
+      "digit_error_pct": 3.3,
+      "low_conf_count": 1,
+      "wrong_qty_confs": [
+        1.0
+      ],
+      "right_qty_min_conf": 0.823,
+      "error_examples": [
+        {
+          "num": "1",
+          "kind": "field_mismatch",
+          "name_sim": 0.025,
+          "ref_unit": "м",
+          "ocr_unit": "4",
+          "ref_qty": 4.6,
+          "ocr_qty": 5.0,
+          "ocr_conf": 0.9998
+        },
+        {
+          "num": "2",
+          "kind": "field_mismatch",
+          "name_sim": 0.525,
+          "ref_unit": "м2",
+          "ocr_unit": "М2",
+          "ref_qty": 0.588,
+          "ocr_qty": 0.588,
+          "ocr_conf": 0.9354
+        },
+        {
+          "num": "21",
+          "kind": "field_mismatch",
+          "name_sim": 0.952,
+          "ref_unit": "шт",
+          "ocr_unit": "",
+          "ref_qty": 2.0,
+          "ocr_qty": 2.0,
+          "ocr_conf": 0.9989
+        }
+      ]
+    },
+    {
+      "doc": "Владивосток ВОР",
+      "tag": "cyrillic_300dpi",
+      "lang": "cyrillic",
+      "dpi": 300,
+      "degraded": false,
+      "pages": 5,
+      "ocr_s": 17.67,
+      "sec_per_page": 3.53,
+      "proj_5p_s": 17.7,
+      "proj_20p_s": 70.7,
+      "error": null,
+      "ref_count": 30,
+      "ocr_count": 30,
+      "found_by_num": 30,
+      "name_ok": 29,
+      "unit_ok": 29,
+      "qty_ok": 28,
+      "all_ok": 26,
+      "all_ok_pct": 86.7,
+      "qty_ok_pct": 93.3,
+      "digit_error_pct": 6.7,
+      "low_conf_count": 9,
+      "wrong_qty_confs": [
+        0.803,
+        0.846
+      ],
+      "right_qty_min_conf": 0.668,
+      "error_examples": [
+        {
+          "num": "1",
+          "kind": "field_mismatch",
+          "name_sim": 1.0,
+          "ref_unit": "м",
+          "ocr_unit": "М",
+          "ref_qty": 4.6,
+          "ocr_qty": 4.0,
+          "ocr_conf": 0.8032
+        },
+        {
+          "num": "6",
+          "kind": "field_mismatch",
+          "name_sim": 0.678,
+          "ref_unit": "м2",
+          "ocr_unit": "М2",
+          "ref_qty": 11.736,
+          "ocr_qty": 11.736,
+          "ocr_conf": 0.8931
+        },
+        {
+          "num": "18",
+          "kind": "field_mismatch",
+          "name_sim": 0.983,
+          "ref_unit": "м",
+          "ocr_unit": "М",
+          "ref_qty": 6.3,
+          "ocr_qty": 6.0,
+          "ocr_conf": 0.8458
+        },
+        {
+          "num": "21",
+          "kind": "field_mismatch",
+          "name_sim": 0.964,
+          "ref_unit": "шт",
+          "ocr_unit": "",
+          "ref_qty": 2.0,
+          "ocr_qty": 2.0,
+          "ocr_conf": 0.9982
+        }
+      ]
+    },
+    {
+      "doc": "Владивосток ВОР",
+      "tag": "cyrillic_degraded_100dpi",
+      "lang": "cyrillic",
+      "dpi": 100,
+      "degraded": true,
+      "pages": 5,
+      "ocr_s": 16.18,
+      "sec_per_page": 3.24,
+      "proj_5p_s": 16.2,
+      "proj_20p_s": 64.7,
+      "error": "Не удалось распознать таблицу VOR на скане: не найдены заголовки колонок («№ п/п», «Наименование работ», «Ед. изм.», «Кол-во»).",
+      "ref_count": 30,
+      "ocr_count": 0,
+      "found_by_num": 0,
+      "name_ok": 0,
+      "unit_ok": 0,
+      "qty_ok": 0,
+      "all_ok": 0,
+      "all_ok_pct": 0.0,
+      "qty_ok_pct": 0.0,
+      "digit_error_pct": 100.0,
+      "low_conf_count": 0,
+      "wrong_qty_confs": [],
+      "right_qty_min_conf": null,
+      "error_examples": [
+        {
+          "num": "1",
+          "kind": "missing",
+          "ref_unit": "м",
+          "ref_qty": 4.6,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "2",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 0.588,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "3",
+          "kind": "missing",
+          "ref_unit": "1т груза",
+          "ref_qty": 0.025284,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "4",
+          "kind": "missing",
+          "ref_unit": "1т груза",
+          "ref_qty": 0.025284,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "5",
+          "kind": "missing",
+          "ref_unit": "т",
+          "ref_qty": 0.18,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "6",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 11.736,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "7",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 18.27,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "8",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 18.27,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "9",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 18.27,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "10",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 18.27,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "11",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 8.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "12",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 23.2,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        }
+      ]
+    },
+    {
+      "doc": "Владивосток ВОР",
+      "tag": "eslav_150dpi",
+      "lang": "eslav",
+      "dpi": 150,
+      "degraded": false,
+      "pages": 5,
+      "ocr_s": 21.82,
+      "sec_per_page": 4.36,
+      "proj_5p_s": 21.8,
+      "proj_20p_s": 87.3,
+      "error": "Не удалось распознать таблицу VOR на скане: не найдены заголовки колонок («№ п/п», «Наименование работ», «Ед. изм.», «Кол-во»).",
+      "ref_count": 30,
+      "ocr_count": 0,
+      "found_by_num": 0,
+      "name_ok": 0,
+      "unit_ok": 0,
+      "qty_ok": 0,
+      "all_ok": 0,
+      "all_ok_pct": 0.0,
+      "qty_ok_pct": 0.0,
+      "digit_error_pct": 100.0,
+      "low_conf_count": 0,
+      "wrong_qty_confs": [],
+      "right_qty_min_conf": null,
+      "error_examples": [
+        {
+          "num": "1",
+          "kind": "missing",
+          "ref_unit": "м",
+          "ref_qty": 4.6,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "2",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 0.588,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "3",
+          "kind": "missing",
+          "ref_unit": "1т груза",
+          "ref_qty": 0.025284,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "4",
+          "kind": "missing",
+          "ref_unit": "1т груза",
+          "ref_qty": 0.025284,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "5",
+          "kind": "missing",
+          "ref_unit": "т",
+          "ref_qty": 0.18,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "6",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 11.736,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "7",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 18.27,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "8",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 18.27,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "9",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 18.27,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "10",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 18.27,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "11",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 8.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "12",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 23.2,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        }
+      ]
+    },
+    {
+      "doc": "Владивосток ВОР",
+      "tag": "eslav_300dpi",
+      "lang": "eslav",
+      "dpi": 300,
+      "degraded": false,
+      "pages": 5,
+      "ocr_s": 22.97,
+      "sec_per_page": 4.59,
+      "proj_5p_s": 23.0,
+      "proj_20p_s": 91.9,
+      "error": null,
+      "ref_count": 30,
+      "ocr_count": 30,
+      "found_by_num": 30,
+      "name_ok": 29,
+      "unit_ok": 29,
+      "qty_ok": 28,
+      "all_ok": 26,
+      "all_ok_pct": 86.7,
+      "qty_ok_pct": 93.3,
+      "digit_error_pct": 6.7,
+      "low_conf_count": 2,
+      "wrong_qty_confs": [
+        0.917,
+        0.955
+      ],
+      "right_qty_min_conf": 0.67,
+      "error_examples": [
+        {
+          "num": "1",
+          "kind": "field_mismatch",
+          "name_sim": 1.0,
+          "ref_unit": "м",
+          "ocr_unit": "М",
+          "ref_qty": 4.6,
+          "ocr_qty": 4.0,
+          "ocr_conf": 0.9171
+        },
+        {
+          "num": "6",
+          "kind": "field_mismatch",
+          "name_sim": 0.644,
+          "ref_unit": "м2",
+          "ocr_unit": "М2",
+          "ref_qty": 11.736,
+          "ocr_qty": 11.736,
+          "ocr_conf": 0.9092
+        },
+        {
+          "num": "18",
+          "kind": "field_mismatch",
+          "name_sim": 0.983,
+          "ref_unit": "м",
+          "ocr_unit": "М",
+          "ref_qty": 6.3,
+          "ocr_qty": 6.0,
+          "ocr_conf": 0.9553
+        },
+        {
+          "num": "21",
+          "kind": "field_mismatch",
+          "name_sim": 0.964,
+          "ref_unit": "шт",
+          "ocr_unit": "",
+          "ref_qty": 2.0,
+          "ocr_qty": 2.0,
+          "ocr_conf": 0.9993
+        }
+      ]
+    },
+    {
+      "doc": "Челябинск ВОР",
+      "tag": "cyrillic_150dpi",
+      "lang": "cyrillic",
+      "dpi": 150,
+      "degraded": false,
+      "pages": 9,
+      "ocr_s": 37.89,
+      "sec_per_page": 4.21,
+      "proj_5p_s": 21.0,
+      "proj_20p_s": 84.2,
+      "error": null,
+      "ref_count": 128,
+      "ocr_count": 112,
+      "found_by_num": 112,
+      "name_ok": 111,
+      "unit_ok": 102,
+      "qty_ok": 112,
+      "all_ok": 101,
+      "all_ok_pct": 78.9,
+      "qty_ok_pct": 87.5,
+      "digit_error_pct": 12.5,
+      "low_conf_count": 38,
+      "wrong_qty_confs": [],
+      "right_qty_min_conf": 0.508,
+      "error_examples": [
+        {
+          "num": "15",
+          "kind": "field_mismatch",
+          "name_sim": 0.66,
+          "ref_unit": "м2",
+          "ocr_unit": "М2",
+          "ref_qty": 2000.0,
+          "ocr_qty": 2000.0,
+          "ocr_conf": 0.8962
+        },
+        {
+          "num": "24",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 51.6,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "28",
+          "kind": "field_mismatch",
+          "name_sim": 0.941,
+          "ref_unit": "м /шт",
+          "ocr_unit": "М /ШT",
+          "ref_qty": 120.0,
+          "ocr_qty": 120.0,
+          "ocr_conf": 0.72
+        },
+        {
+          "num": "30",
+          "kind": "field_mismatch",
+          "name_sim": 0.924,
+          "ref_unit": "т / шт.",
+          "ocr_unit": "Т/ШT.",
+          "ref_qty": 0.1728,
+          "ocr_qty": 0.1728,
+          "ocr_conf": 0.7563
+        },
+        {
+          "num": "31",
+          "kind": "field_mismatch",
+          "name_sim": 0.911,
+          "ref_unit": "т / шт",
+          "ocr_unit": "Т/WT",
+          "ref_qty": 0.2,
+          "ocr_qty": 0.2,
+          "ocr_conf": 0.7449
+        },
+        {
+          "num": "32",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 2.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "33",
+          "kind": "field_mismatch",
+          "name_sim": 1.0,
+          "ref_unit": "шт/м2",
+          "ocr_unit": "ШT/М2",
+          "ref_qty": 4.0,
+          "ocr_qty": 4.0,
+          "ocr_conf": 0.6904
+        },
+        {
+          "num": "35",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 4.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "36",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 8.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "40",
+          "kind": "missing",
+          "ref_unit": "м3",
+          "ref_qty": 2.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "50",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 6.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "54",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 2.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        }
+      ]
+    },
+    {
+      "doc": "Челябинск ВОР",
+      "tag": "cyrillic_300dpi",
+      "lang": "cyrillic",
+      "dpi": 300,
+      "degraded": false,
+      "pages": 9,
+      "ocr_s": 41.29,
+      "sec_per_page": 4.59,
+      "proj_5p_s": 22.9,
+      "proj_20p_s": 91.7,
+      "error": null,
+      "ref_count": 128,
+      "ocr_count": 111,
+      "found_by_num": 111,
+      "name_ok": 110,
+      "unit_ok": 100,
+      "qty_ok": 111,
+      "all_ok": 99,
+      "all_ok_pct": 77.3,
+      "qty_ok_pct": 86.7,
+      "digit_error_pct": 13.3,
+      "low_conf_count": 52,
+      "wrong_qty_confs": [],
+      "right_qty_min_conf": 0.503,
+      "error_examples": [
+        {
+          "num": "20",
+          "kind": "field_mismatch",
+          "name_sim": 1.0,
+          "ref_unit": "м",
+          "ocr_unit": "",
+          "ref_qty": 130.2,
+          "ocr_qty": 130.2,
+          "ocr_conf": 0.9727
+        },
+        {
+          "num": "28",
+          "kind": "field_mismatch",
+          "name_sim": 0.971,
+          "ref_unit": "м /шт",
+          "ocr_unit": "М /ШT",
+          "ref_qty": 120.0,
+          "ocr_qty": 120.0,
+          "ocr_conf": 0.6729
+        },
+        {
+          "num": "30",
+          "kind": "field_mismatch",
+          "name_sim": 0.939,
+          "ref_unit": "т / шт.",
+          "ocr_unit": "Т /ШT.",
+          "ref_qty": 0.1728,
+          "ocr_qty": 0.1728,
+          "ocr_conf": 0.7435
+        },
+        {
+          "num": "31",
+          "kind": "field_mismatch",
+          "name_sim": 0.956,
+          "ref_unit": "т / шт",
+          "ocr_unit": "Т /ШT",
+          "ref_qty": 0.2,
+          "ocr_qty": 0.2,
+          "ocr_conf": 0.7369
+        },
+        {
+          "num": "32",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 2.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "33",
+          "kind": "field_mismatch",
+          "name_sim": 1.0,
+          "ref_unit": "шт/м2",
+          "ocr_unit": "ШT/м2",
+          "ref_qty": 4.0,
+          "ocr_qty": 4.0,
+          "ocr_conf": 0.6968
+        },
+        {
+          "num": "35",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 4.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "36",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 8.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "37",
+          "kind": "missing",
+          "ref_unit": "м2",
+          "ref_qty": 10.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "40",
+          "kind": "missing",
+          "ref_unit": "м3",
+          "ref_qty": 2.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "50",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 6.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        },
+        {
+          "num": "54",
+          "kind": "missing",
+          "ref_unit": "шт",
+          "ref_qty": 2.0,
+          "ocr_unit": null,
+          "ocr_qty": null,
+          "ocr_conf": null
+        }
+      ]
+    }
+  ],
+  "vladivostok_e2e": {
+    "text_layer": {
+      "algo_s": 0.1148,
+      "vor_parsed": 30,
+      "truth_total": 30,
+      "correct": 30,
+      "wrong": 0,
+      "no_pair": 0,
+      "missing_from_ocr": 0,
+      "missing_nums": [],
+      "review": 6,
+      "low_conf_review": 0,
+      "bad_positions": [],
+      "vor_parse_s": 1.178,
+      "lsr_parse_s": 1.743,
+      "total_s": 3.036
+    },
+    "cyrillic_150dpi": {
+      "algo_s": 0.0602,
+      "vor_parsed": 31,
+      "truth_total": 30,
+      "correct": 30,
+      "wrong": 0,
+      "no_pair": 1,
+      "missing_from_ocr": 0,
+      "missing_nums": [],
+      "review": 7,
+      "low_conf_review": 2,
+      "bad_positions": [
+        {
+          "vor": "1",
+          "status": "no_pair",
+          "pred": null,
+          "truth": "1",
+          "cls": "Нет в рассматриваемой смете"
+        }
+      ],
+      "vor_parse_s": 18.89,
+      "lsr_parse_s": 1.743,
+      "total_s": 20.69
+    },
+    "cyrillic_300dpi": {
+      "algo_s": 0.0668,
+      "vor_parsed": 30,
+      "truth_total": 30,
+      "correct": 30,
+      "wrong": 0,
+      "no_pair": 0,
+      "missing_from_ocr": 0,
+      "missing_nums": [],
+      "review": 12,
+      "low_conf_review": 9,
+      "bad_positions": [],
+      "vor_parse_s": 17.67,
+      "lsr_parse_s": 1.743,
+      "total_s": 19.48
+    }
+  }
+}
