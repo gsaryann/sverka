@@ -4,6 +4,9 @@ const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 
 let ROWS = [];
+let currentSummaryBundle = null;
+let activeGroupId = null;
+let activeGroupRowNums = null;
 let currentProjectTitle = 'Сверка сметной документации';
 let currentProjectId = null;
 let currentUser = null;
@@ -92,6 +95,7 @@ function wdiff(a, b) {
 function visible() {
   const q = S.q.trim().toLowerCase();
   return ROWS.filter(r => {
+    if (activeGroupRowNums && !activeGroupRowNums.has(r.vor_row ?? r.n) && !activeGroupRowNums.has(r.n)) return false;
     if (S.fl === 'need' && !need(r)) return false;
     if (S.fl === 'done' && !S.dec[r.n]) return false;
     if (['ok', 'unit', 'part', 'diff', 'none'].includes(S.fl) && r.st !== S.fl) return false;
@@ -925,6 +929,7 @@ async function runCompare() {
 
       const item = {
         n: idx + 1,
+        vor_row: (r['ВОР строка'] != null && r['ВОР строка'] !== '') ? parseInt(r['ВОР строка'], 10) : (idx + 1),
         vor_num: r['ВОР №'],
         lsr_num: r['ЛСР №'],
         vor: r['ВОР: наименование'],
@@ -971,6 +976,9 @@ async function runCompare() {
     $('#files-lbl').textContent = `${vorName} · ${ROWS.length} → ${lsrName} ▾`;
 
     closeM();
+    activeGroupId = null;
+    activeGroupRowNums = null;
+    renderSummaryPanel(data.summary_bundle || null);
     render(true);
     if (pendingCount > 0) {
       toast(`Сверка завершена: сопоставлено ${ROWS.length} поз. (требуют решения: ${pendingCount})`);
@@ -1432,6 +1440,143 @@ if (wModeEl && ollamaHintEl) {
   wModeEl.addEventListener('change', () => {
     ollamaHintEl.style.display = wModeEl.value === 'hybrid_local' ? 'block' : 'none';
   });
+}
+
+// ==================== РЕЗЮМЕ СВЕРКИ И ПАСПОРТ ПАРЫ ====================
+function renderSummaryPanel(bundle) {
+  currentSummaryBundle = bundle || null;
+  const panel = $('#summary-panel');
+  if (!panel) return;
+  panel.replaceChildren();
+  if (!bundle || !bundle.passport || !bundle.summary) {
+    panel.style.display = 'none';
+    return;
+  }
+
+  const p = bundle.passport;
+  const s = bundle.summary;
+  const groups = Array.isArray(bundle.groups) ? bundle.groups : [];
+
+  // Заголовок и пометка источника (ИИ / автоматический отчёт)
+  const head = document.createElement('div');
+  head.style.cssText = 'display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;';
+
+  const title = document.createElement('strong');
+  title.textContent = 'Резюме сверки';
+  head.appendChild(title);
+
+  const badge = document.createElement('span');
+  badge.style.cssText = 'font-size:11px; padding:2px 8px; border-radius:10px; background:#e6ebf1; color:#1f3a5f;';
+  badge.textContent = s.badge || 'автоматический отчёт';
+  head.appendChild(badge);
+
+  if (s.topic) {
+    const topicEl = document.createElement('span');
+    topicEl.style.cssText = 'font-size:12px; color:var(--mut, #5f6f84);';
+    topicEl.textContent = '· ' + s.topic;
+    head.appendChild(topicEl);
+  }
+  panel.appendChild(head);
+
+  // Основной текст резюме
+  const ov = document.createElement('div');
+  ov.style.cssText = 'margin-bottom:8px; line-height:1.45;';
+  ov.textContent = s.overview || '';
+  panel.appendChild(ov);
+
+  // Предупреждение о многолистовой книге ЛСР
+  if (p.lsr_sheet_warning) {
+    const warn = document.createElement('div');
+    warn.style.cssText = 'margin-bottom:8px; padding:6px 10px; border-radius:6px; background:#fff3e0; color:#8a3b12; font-size:12px;';
+    warn.textContent = `Лист ЛСР: «${p.lsr_sheet || '—'}» (из ${p.lsr_sheet_count || 1}) — ${p.lsr_sheet_warning}.`;
+    panel.appendChild(warn);
+  }
+
+  // Кликабельные группы проблем (фильтруют таблицу по row_nums)
+  if (groups.length > 0) {
+    const gWrap = document.createElement('div');
+    gWrap.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;';
+
+    groups.forEach(g => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip';
+      const isAct = activeGroupId === g.id;
+      if (isAct) {
+        btn.style.cssText = 'border-color:#1f3a5f; background:#1f3a5f; color:#fff;';
+      }
+      const riskTxt = g.risk_rub > 0 ? ` · ${fm(g.risk_rub)} ₽` : '';
+      btn.textContent = `${g.title}: ${g.count}${riskTxt}`;
+      btn.title = g.hint || '';
+      btn.onclick = () => {
+        if (activeGroupId === g.id) {
+          activeGroupId = null;
+          activeGroupRowNums = null;
+        } else {
+          activeGroupId = g.id;
+          activeGroupRowNums = new Set(g.row_nums || []);
+          S.fl = 'all';
+        }
+        renderSummaryPanel(currentSummaryBundle);
+        first();
+        render(true);
+      };
+      gWrap.appendChild(btn);
+    });
+
+    if (activeGroupId) {
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'chip';
+      resetBtn.textContent = 'Сбросить фильтр группы';
+      resetBtn.onclick = () => {
+        activeGroupId = null;
+        activeGroupRowNums = null;
+        renderSummaryPanel(currentSummaryBundle);
+        render(true);
+      };
+      gWrap.appendChild(resetBtn);
+    }
+    panel.appendChild(gWrap);
+  }
+
+  // Сворачиваемый паспорт пары документов (по умолчанию свёрнут)
+  const details = document.createElement('details');
+  const sumEl = document.createElement('summary');
+  sumEl.style.cssText = 'cursor:pointer; color:#1f3a5f; font-weight:600; font-size:12px;';
+  sumEl.textContent = 'Паспорт пары документов';
+  details.appendChild(sumEl);
+
+  const list = document.createElement('div');
+  list.style.cssText = 'display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:4px 16px; margin-top:8px; font-size:12px;';
+
+  const ratesVal = p.lsr_rates_sum_rub != null ? `${fm(p.lsr_rates_sum_rub)} ₽` : 'нет данных';
+  const lsrSheetInfo = `${p.lsr_sheet || '—'} (из ${p.lsr_sheet_count || 1})`;
+  const fields = [
+    ['ВОР', `${p.vor_filename || '—'} (${p.vor_source_kind || '—'}, ${p.vor_count ?? 0} поз.)`],
+    ['ЛСР', `${p.lsr_filename || '—'} (${p.lsr_source_kind || '—'}, ${p.lsr_count ?? 0} поз.)`],
+    ['Лист ЛСР', lsrSheetInfo],
+    ['Режим / версия', `${p.mode || 'algo'} · ${p.app_version || '—'} (thr=${p.threshold ?? 0.5})`],
+    ['Сопоставлено алг. / ИИ', `${p.matched_by_algo ?? 0} / ${p.matched_by_ai ?? 0} (заблок. защитой: ${p.blocked_by_guard ?? 0})`],
+    ['OCR / предупреждения', `${p.ocr_used ? 'да' : 'нет'} (низк. увер.: ${p.ocr_low_conf_count ?? 0}) · парсер: ${p.parse_warnings_count ?? 0}`],
+    ['Суммарный риск', `${fm(p.total_risk_rub || 0)} ₽`],
+    [p.lsr_rates_sum_label || 'Сумма по расценкам ЛСР', ratesVal]
+  ];
+
+  fields.forEach(([k, v]) => {
+    const row = document.createElement('div');
+    const b = document.createElement('b');
+    b.textContent = k + ': ';
+    const sp = document.createElement('span');
+    sp.textContent = v;
+    row.appendChild(b);
+    row.appendChild(sp);
+    list.appendChild(row);
+  });
+
+  details.appendChild(list);
+  panel.appendChild(details);
+  panel.style.display = 'block';
 }
 
 // Старт
