@@ -143,6 +143,20 @@ python web/web_app.py
 3. **Пароль и параметры в `.env`:** убедитесь, что в `.env` указан верный `DB_PASS`, а база `sverka_db` создана.
 4. **Проверка состояния через API:** откройте `http://127.0.0.1:5000/api/health` — при работающей БД ответ будет `{"ok": true, "db": true}` (при недоступной БД — `{"ok": true, "db": false}`).
 
+### Локальное распознавание сканов (OCR, необязательно)
+
+Приложение работает с Excel (`.xlsx`), Word (`.docx`) и PDF с текстовым слоем без OCR. Если нужно загружать **сканированные PDF**, PDF с битой кодировкой или изображения таблиц (`.png`, `.jpg`, `.jpeg`, `.tif`, `.tiff`), установите локальный OCR-движок (`RapidOCR` + `ONNX Runtime`, работает полностью на компьютере, без облака):
+
+```powershell
+pip install -r requirements-ocr.txt
+```
+
+Проверка, что движок установлен и виден системе (при первом запуске один раз скачаются локальные ONNX-веса ~15 МБ, далее распознавание работает полностью офлайн):
+
+```powershell
+python -c "import sys; sys.path.insert(0, 'src'); import ocr_input; print('OCR available:', ocr_input.is_ocr_available()); ocr_input._get_engine(); print('Engine ready!')"
+```
+
 ---
 
 ## 💻 Запуск через командную строку (CLI)

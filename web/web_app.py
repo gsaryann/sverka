@@ -276,7 +276,7 @@ def sanitize_formula(val: Any) -> Any:
     return val
 
 
-ALLOWED_UPLOAD_EXTENSIONS = {'.xlsx', '.docx', '.pdf'}
+ALLOWED_UPLOAD_EXTENSIONS = {'.xlsx', '.docx', '.pdf', '.png', '.jpg', '.jpeg', '.tif', '.tiff'}
 
 
 def _save_uploaded_doc(file_storage, tmp_files_to_clean: List[Path]) -> Path:
@@ -285,7 +285,8 @@ def _save_uploaded_doc(file_storage, tmp_files_to_clean: List[Path]) -> Path:
     ext = Path(filename).suffix.lower() if filename else '.xlsx'
     if ext not in ALLOWED_UPLOAD_EXTENSIONS:
         raise ValueError(
-            f"Неподдерживаемый формат файла ({ext or 'без расширения'}). Поддерживаются .xlsx, .docx, .pdf."
+            f"Неподдерживаемый формат файла ({ext or 'без расширения'}). "
+            "Поддерживаются .xlsx, .docx, .pdf, .png, .jpg, .jpeg, .tif."
         )
     tmp = tempfile.NamedTemporaryFile(delete=False, suffix=ext)
     tmp_path = Path(tmp.name)
@@ -471,6 +472,9 @@ def format_rows(results: List[Dict[str, Any]], vor: List[Item], lsr: List[Item],
         high_status = r.get('upper_status') or match.upper_status(
             status, r.get('formulation_warning', False)
         )
+        ocr_low = bool((v and getattr(v, 'ocr_low_conf', False)) or (l and getattr(l, 'ocr_low_conf', False)))
+        if ocr_low and high_status not in ("Отсутствует в документе", "Требует проверки"):
+            high_status = "Требует проверки"
         stats[high_status] = stats.get(high_status, 0) + 1
 
         unit_price = getattr(l, 'unit_price', None) if l else None
@@ -604,6 +608,9 @@ def api_compare():
                 f"{compat_msg} Обращение к ИИ-арбитру заблокировано: "
                 "предотвращен нецелевой расход бюджета токенов на несогласованные документы."
             )
+        if any(getattr(it, 'source', '') == 'ocr' for it in vor) or any(getattr(it, 'source', '') == 'ocr' for it in lsr):
+            ocr_note = "Документ распознан автоматически (OCR) — проверьте строки с пометкой и предупреждения парсера."
+            warning_msg = f"{warning_msg} {ocr_note}".strip() if warning_msg else ocr_note
             if mode in ('hybrid', 'arbitration', 'hybrid_weak', 'model_only', 'hybrid_local'):
                 mode = 'algo'
 
@@ -748,6 +755,9 @@ def api_compare_stream():
                 f"{compat_msg} Обращение к ИИ-арбитру заблокировано: "
                 "предотвращен нецелевой расход бюджета токенов на несогласованные документы."
             )
+        if any(getattr(it, 'source', '') == 'ocr' for it in vor) or any(getattr(it, 'source', '') == 'ocr' for it in lsr):
+            ocr_note = "Документ распознан автоматически (OCR) — проверьте строки с пометкой и предупреждения парсера."
+            warning_msg = f"{warning_msg} {ocr_note}".strip() if warning_msg else ocr_note
 
     except Exception as e:
         for p in tmp_files_to_clean:

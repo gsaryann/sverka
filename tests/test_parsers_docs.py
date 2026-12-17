@@ -578,8 +578,8 @@ class TestWebApiDocUpload:
 
     def test_index_html_accept_attribute(self):
         html = (Path(__file__).resolve().parent.parent / "web" / "index.html").read_text(encoding="utf-8")
-        assert 'id="f-vor" accept=".xlsx,.docx,.pdf"' in html
-        assert 'id="f-lsr" accept=".xlsx,.docx,.pdf"' in html
+        assert 'id="f-vor" accept=".xlsx,.docx,.pdf,.png,.jpg,.jpeg,.tif,.tiff"' in html
+        assert 'id="f-lsr" accept=".xlsx,.docx,.pdf,.png,.jpg,.jpeg,.tif,.tiff"' in html
 
 
 

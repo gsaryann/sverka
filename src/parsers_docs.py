@@ -523,15 +523,22 @@ def parse_pdf(path: str, doc: str = "VOR") -> List[Item]:
 
     # Проверка 1: растровый скан без текстового слоя
     if total_nonspace < 20 and pages_with_images > 0:
+        import ocr_input
+        if ocr_input.is_ocr_available():
+            return ocr_input.parse_pdf_ocr(path, doc)
         raise ValueError(
-            "Похоже, это скан без текстового слоя. Распознавание сканов пока не поддерживается."
+            "Похоже, это скан без текстового слоя. "
+            + ocr_input.get_ocr_unavailable_message()
         )
 
     # Проверка 2: текстовый слой есть, но кодировка битая (почти нет кириллицы)
     if total_nonspace >= 50 and (total_cyr / total_nonspace) < MIN_CYRILLIC_RATIO:
+        import ocr_input
+        if ocr_input.is_ocr_available():
+            return ocr_input.parse_pdf_ocr(path, doc)
         raise ValueError(
             "Похоже, текст в PDF не читается (повреждённая кодировка шрифтов или скан). "
-            "Распознавание сканов пока не поддерживается."
+            + ocr_input.get_ocr_unavailable_message()
         )
 
     if not extracted_tables:

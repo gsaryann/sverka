@@ -51,7 +51,9 @@ class Item:
     total_price: Optional[float] = None    # Сметная стоимость позиции (Колонка 16 ЛСР 421/пр / «Всего по позиции»)
     base_price: Optional[float] = None     # Цена за единицу в базисном уровне цен (Колонка 12 ЛСР 421/пр)
     page: int = 0                   # Номер страницы PDF или таблицы Word (0 для Excel)
-    source: str = ""                # Источник / имя файла документа
+    source: str = ""                # Источник / имя файла документа (или 'ocr')
+    ocr_confidence: Optional[float] = None  # Минимальная уверенность OCR в числовых полях (ед./кол-во)
+    ocr_low_conf: bool = False      # True, если уверенность OCR в числовых полях ниже порога
 
     def __post_init__(self):
         if not self.name_norm:
@@ -485,15 +487,18 @@ def _read(path: str, doc: str) -> List[Item]:
 
 
 def _dispatch_read(path: str, doc: str) -> List[Item]:
-    """Выбирает парсер по расширению файла (.xlsx, .docx, .pdf)."""
+    """Выбирает парсер по расширению файла (.xlsx, .docx, .pdf, изображения)."""
     ext = os.path.splitext(str(path))[1].lower()
     if ext in (".xlsx", ".xlsm", ""):
         return _read(path, doc)
     if ext in (".docx", ".pdf"):
         from parsers_docs import parse_doc
         return parse_doc(path, doc)
+    if ext in (".png", ".jpg", ".jpeg", ".tif", ".tiff"):
+        from ocr_input import parse_image_ocr
+        return parse_image_ocr(path, doc)
     raise ValueError(
-        f"Неподдерживаемый формат файла: {ext}. Поддерживаются .xlsx, .docx, .pdf."
+        f"Неподдерживаемый формат файла: {ext}. Поддерживаются .xlsx, .docx, .pdf, .png, .jpg, .jpeg, .tif."
     )
 
 
