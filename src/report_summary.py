@@ -418,6 +418,8 @@ def build_claims_registry(
     }
     if lsr_rates_sum_rub is not None:
         placeholder_map["passport.lsr_rates_sum_rub"] = _format_rub(lsr_rates_sum_rub)
+    if lsr_sheet:
+        placeholder_map["passport.lsr_sheet"] = lsr_sheet
 
     for gid, _, _ in GROUP_SPECS:
         placeholder_map[f"group.{gid}.count"] = str(group_counts[gid])
@@ -542,7 +544,7 @@ def render_template_summary(registry: Dict[str, Any]) -> Dict[str, Any]:
 _PLACEHOLDER_RE = re.compile(r"\{([^{}]+)\}")
 _CLAUSE_SPLIT_RE = re.compile(r"[.!?;]+|\s*,\s*(?:но|однако|при этом|а)\s+", re.IGNORECASE)
 _ABSENCE_RE = re.compile(
-    r"\b(?:нет|отсутствуют|отсутствует|не\s+обнаружен[оы]?|не\s+выявлен[оы]?|без\s+расхождени[йя]|полное\s+совпадение)\b",
+    r"\b(?:нет|отсутствуют|отсутствует|не\s+обнаружен[оыа]?|не\s+выявлен[оыа]?|не\s+найден[оыа]?|не\s+зафиксирован[оыа]?|без\s+расхождени[йя]|полное\s+совпадение)\b",
     re.IGNORECASE,
 )
 # Исключения: констатация названия статуса («нет в вор», «нет в лср», «отсутствует в лср/вор»)
@@ -591,69 +593,72 @@ def _check_absence_claims(rendered_text: str, field_name: str, registry: Dict[st
             continue
 
         low = cl_for_neg.lower()
-        checked_specific = False
+        checked_discrepancy_subtype = False
+        non_matched = (
+            sc.get("Расхождение", 0)
+            + sc.get("Отсутствует в документе", 0)
+            + sc.get("Требует проверки", 0)
+        )
 
         if "полное совпадение" in low:
-            checked_specific = True
-            non_matched = sc.get("Расхождение", 0) + sc.get("Отсутствует в документе", 0) + sc.get("Требует проверки", 0)
             if non_matched != 0:
                 errors.append(
                     f"Ложное утверждение о полном совпадении в {field_name} (несовпавших позиций: {non_matched})"
                 )
 
         if "единиц" in low:
-            checked_specific = True
+            checked_discrepancy_subtype = True
             if gc.get("unit_mismatch", 0) != 0:
                 errors.append(
                     f"Ложное утверждение об отсутствии расхождений единиц в {field_name} (в реестре: {gc.get('unit_mismatch', 0)})"
                 )
         if "объём" in low or "объем" in low:
-            checked_specific = True
+            checked_discrepancy_subtype = True
             if gc.get("qty_mismatch", 0) != 0:
                 errors.append(
                     f"Ложное утверждение об отсутствии расхождений объёма в {field_name} (в реестре: {gc.get('qty_mismatch', 0)})"
                 )
         if "характеристик" in low:
-            checked_specific = True
+            checked_discrepancy_subtype = True
             if gc.get("char_mismatch", 0) != 0:
                 errors.append(
                     f"Ложное утверждение об отсутствии расхождений характеристик в {field_name} (в реестре: {gc.get('char_mismatch', 0)})"
                 )
         if "проверк" in low:
-            checked_specific = True
             if gc.get("needs_review", 0) != 0:
                 errors.append(
                     f"Ложное утверждение об отсутствии позиций на проверку в {field_name} (в реестре: {gc.get('needs_review', 0)})"
                 )
-        if "отсутствующ" in low:
-            checked_specific = True
+        if "отсутствующ" in low or "пропущен" in low or "пропуск" in low:
             if sc.get("Отсутствует в документе", 0) != 0:
                 errors.append(
                     f"Ложное утверждение об отсутствии пропущенных позиций в {field_name} (в реестре: {sc.get('Отсутствует в документе', 0)})"
                 )
         if "предупреждени" in low:
-            checked_specific = True
             if p.get("parse_warnings_count", 0) != 0:
                 errors.append(
                     f"Ложное утверждение об отсутствии предупреждений в {field_name} (в реестре: {p.get('parse_warnings_count', 0)})"
                 )
         if "блокировк" in low:
-            checked_specific = True
             if p.get("blocked_by_guard", 0) != 0:
                 errors.append(
                     f"Ложное утверждение об отсутствии блокировок в {field_name} (в реестре: {p.get('blocked_by_guard', 0)})"
                 )
         if "риск" in low:
-            checked_specific = True
             if float(p.get("total_risk_rub", 0.0)) > 0.0:
                 errors.append(
                     f"Ложное утверждение об отсутствии риска в {field_name} (в реестре: {p.get('total_risk_rub')})"
                 )
 
-        if not checked_specific and ("расхождени" in low or "проблем" in low or "ошибок" in low):
+        if not checked_discrepancy_subtype and "расхождени" in low:
             if sc.get("Расхождение", 0) != 0:
                 errors.append(
                     f"Ложное утверждение об отсутствии расхождений в {field_name} (в реестре: {sc.get('Расхождение', 0)})"
+                )
+        if "проблем" in low or "ошибок" in low:
+            if non_matched != 0:
+                errors.append(
+                    f"Ложное утверждение об отсутствии проблем в {field_name} (несовпавших позиций: {non_matched})"
                 )
 
     return errors
@@ -759,7 +764,7 @@ SUMMARY_SYSTEM_PROMPT = (
     "например: `{passport.vor_count}`, `{status.matched}`, `{group.unit_mismatch.count}`, "
     "`{passport.total_risk_rub}`, `{row.34.num}`, `{row.34.risk}`.\n"
     "2. Символ `₽` уже входит в метки риска и сумм — не дописывай «руб.» после метки риска.\n"
-    "3. НЕ пиши слова «нет», «отсутствуют», «не обнаружено», «не выявлено», «полное совпадение» "
+    "3. НЕ пиши слова «нет», «отсутствуют», «не обнаружено», «не выявлено», «не найдено», «полное совпадение» "
     "про категорию, у которой значение в реестре больше нуля.\n"
     "4. Запрещены слова: «гарантируем», «гарантировано», «точно верно», «100%», «очевидно», «безусловно».\n"
     "5. `top_notes` — не более 3 элементов (только если есть позиции с риском или проблемами; "

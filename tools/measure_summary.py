@@ -74,7 +74,12 @@ def _estimate_cost_rub(in_tok: int, out_tok: int) -> float:
     return round((in_tok / 1000.0) * YANDEX_PRICE_IN_PER_1K + (out_tok / 1000.0) * YANDEX_PRICE_OUT_PER_1K, 4)
 
 
-def run_eval(repeats: int = 3, run_local: bool = True, out_path: Optional[Path] = None) -> Dict[str, Any]:
+def run_eval(
+    repeats: int = 3,
+    run_local: bool = True,
+    out_path: Optional[Path] = None,
+    pair_filters: Optional[List[str]] = None,
+) -> Dict[str, Any]:
     from llm_resolver import make_client, check_local_llm
 
     cloud_client = None
@@ -110,6 +115,8 @@ def run_eval(repeats: int = 3, run_local: bool = True, out_path: Optional[Path] 
     }
 
     for name, vor_path, lsr_path in PAIRS:
+        if pair_filters and not any(f.lower() in name.lower() for f in pair_filters):
+            continue
         if not vor_path.exists() or not lsr_path.exists():
             print(f"[SKIP] {name}: файл не найден ({vor_path.name} / {lsr_path.name})")
             continue
@@ -239,10 +246,11 @@ def main() -> None:
     parser.add_argument("--repeats", type=int, default=3, help="Число повторов для облачной модели")
     parser.add_argument("--skip-local", action="store_true", help="Не запускать локальную модель Ollama")
     parser.add_argument("--out", type=str, default="", help="Путь к выходному JSON")
+    parser.add_argument("--pairs", nargs="*", default=None, help="Фильтр имён пар (подстроки)")
     args = parser.parse_args()
 
     out_path = Path(args.out) if args.out else None
-    run_eval(repeats=args.repeats, run_local=not args.skip_local, out_path=out_path)
+    run_eval(repeats=args.repeats, run_local=not args.skip_local, out_path=out_path, pair_filters=args.pairs)
 
 
 if __name__ == "__main__":

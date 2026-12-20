@@ -129,6 +129,38 @@ class TestRegistryAndStatusMapping:
         # Инвариант: сумма групп + Совпало == len(rows)
         assert sum(g["count"] for g in reg["groups"]) + reg["passport"]["status_counts"]["Совпало"] == 1
 
+    def test_status_with_word_edinits_in_other_sense_not_unit_mismatch(self):
+        vor = [
+            Item("VOR", 1, "1", "", "Монтаж кабеля", "м", 10.0),
+            Item("VOR", 2, "2", "", "Установка щита", "шт", 2.0),
+        ]
+        lsr = [
+            Item("LSR", 1, "1", "ГЭСН08", "Монтаж кабеля", "100 м", 0.1, unit_price=100.0, total_price=10.0),
+            Item("LSR", 2, "2", "ГЭСН08-2", "Установка щита", "шт", 2.0, unit_price=500.0, total_price=1000.0),
+        ]
+        rows = [
+            {
+                "ВОР №": "1", "ВОР строка": 1, "ВОР: наименование": "Монтаж кабеля",
+                "ЛСР №": "1", "ЛСР: наименование": "Монтаж кабеля", "ЛСР шифр": "ГЭСН08",
+                "Результат алгоритма": "Совпало (с пересчетом единиц)",
+                "Верхний статус": "",
+                "financial_risk": 0.0, "Решение ИИ-арбитра": "Не привлекался",
+            },
+            {
+                "ВОР №": "2", "ВОР строка": 2, "ВОР: наименование": "Установка щита",
+                "ЛСР №": "2", "ЛСР: наименование": "Установка щита", "ЛСР шифр": "ГЭСН08-2",
+                "Результат алгоритма": "Требуется уточнение пересчёта единиц",
+                "Верхний статус": "",
+                "financial_risk": 0.0, "Решение ИИ-арбитра": "Не привлекался",
+            },
+        ]
+        reg = rs.build_claims_registry(rows, vor, lsr, mode="algo")
+        gids = [g["id"] for g in reg["groups"]]
+        assert "unit_mismatch" not in gids
+        assert reg["group_counts"]["unit_mismatch"] == 0
+        assert reg["passport"]["status_counts"]["Совпало"] == 1
+        assert reg["group_counts"]["needs_review"] == 1
+
     def test_all_real_pairs_group_sums_match_rows_and_format_rows_stats(self):
         import match
         from parsers import parse_vor, parse_lsr
@@ -293,8 +325,102 @@ class TestPlaceholdersAbsenceAndSecurity:
             reg, mode="hybrid", client=_BadClient(),
             cache_path=str(tmp_path / "sum_cache.json"),
         )
+        tpl = rs.render_template_summary(reg)
         assert res["source"] == "template"
         assert res["violations"] >= 1
+        assert res["overview"] == tpl["overview"]
+        assert "99 999" not in res["overview"]
+
+    def test_lsr_sheet_placeholder_substituted_from_passport(self):
+        rows, vor, lsr = _sample_rows_and_items()
+        reg = rs.build_claims_registry(rows, vor, lsr, mode="hybrid")
+        payload = {
+            "overview": "Проверено {passport.vor_count} поз. ВОР по листу ЛСР «{passport.lsr_sheet}».",
+            "top_notes": [],
+            "topic": "Электромонтажные работы",
+        }
+        ok, errs = rs.verify_ai_summary(payload, reg)
+        assert ok is True, f"Ожидали принятие метки {{passport.lsr_sheet}}, получили ошибки: {errs}"
+        rendered = rs.render_ai_placeholders(payload, reg)
+        assert "«02-21-21»" in rendered["overview"]
+
+    def test_absence_claims_ne_naydeno_and_propuschennyh_rejected_on_contradiction(self):
+        rows, vor, lsr = _sample_rows_and_items()
+        # В _sample_rows_and_items: Расхождение == 2, Отсутствует в документе == 1
+        reg = rs.build_claims_registry(rows, vor, lsr, mode="hybrid")
+
+        for bad_text in (
+            "Проверено {passport.vor_count} поз. Расхождений не найдено.",
+            "Проверено {passport.vor_count} поз. Пропущенных позиций нет.",
+            "Проверено {passport.vor_count} поз. Пропущенных позиций не найдено.",
+            "Проверено {passport.vor_count} поз. Расхождений нет.",
+        ):
+            ok, errs = rs.verify_ai_summary(
+                {"overview": bad_text, "top_notes": [], "topic": "Монтаж"},
+                reg,
+            )
+            assert ok is False, f"Фраза «{bad_text}» должна быть отклонена при противоречии паспорту"
+            assert len(errs) >= 1
+
+        # Составная клауза: Отсутствует == 0, но Расхождение == 2 -> «Расхождений и пропущенных позиций нет» отклоняется
+        rows_no_missing = rows[:2]
+        reg_no_missing = rs.build_claims_registry(rows_no_missing, vor[:2], lsr, mode="hybrid")
+        ok_combo, errs_combo = rs.verify_ai_summary(
+            {
+                "overview": "Проверено {passport.vor_count} поз. Расхождений и пропущенных позиций нет.",
+                "top_notes": [],
+                "topic": "Монтаж",
+            },
+            reg_no_missing,
+        )
+        assert ok_combo is False, f"Ожидали отклонение составной фразы, ошибок нет: {errs_combo}"
+
+        # Расхождение == 0, но Отсутствует == 1 -> «Проблем не найдено» отклоняется
+        rows_only_missing = [rows[2]]
+        reg_only_missing = rs.build_claims_registry(rows_only_missing, [vor[2]], [], mode="hybrid")
+        ok_prob, errs_prob = rs.verify_ai_summary(
+            {
+                "overview": "Проверено {passport.vor_count} поз. Проблем не найдено.",
+                "top_notes": [],
+                "topic": "Монтаж",
+            },
+            reg_only_missing,
+        )
+        assert ok_prob is False, f"Ожидали отклонение «Проблем не найдено», ошибок нет: {errs_prob}"
+
+    def test_absence_claims_ne_naydeno_and_propuschennyh_allowed_when_zero(self):
+        # Все позиции совпали: Расхождение == 0, Отсутствует == 0
+        vor = [Item("VOR", 1, "1", "", "Монтаж датчика", "шт", 5.0)]
+        lsr = [Item("LSR", 1, "1", "ГЭСН10-06", "Монтаж датчика", "шт", 5.0, unit_price=100.0, total_price=500.0)]
+        rows_clean = [{
+            "ВОР №": "1", "ВОР строка": 1, "ВОР: наименование": "Монтаж датчика",
+            "ЛСР №": "1", "ЛСР: наименование": "Монтаж датчика", "ЛСР шифр": "ГЭСН10-06",
+            "Результат алгоритма": "Совпало", "Верхний статус": "Совпало",
+            "financial_risk": 0.0, "Решение ИИ-арбитра": "Не привлекался",
+        }]
+        reg_clean = rs.build_claims_registry(rows_clean, vor, lsr, mode="hybrid")
+        ok_clean, errs_clean = rs.verify_ai_summary(
+            {
+                "overview": "Проверено {passport.vor_count} поз. Расхождений нет, пропущенных позиций не найдено.",
+                "top_notes": [],
+                "topic": "Монтаж",
+            },
+            reg_clean,
+        )
+        assert ok_clean is True, f"Неожиданные ошибки при нулевых расхождениях: {errs_clean}"
+
+        # Есть расхождение, но пропущенных позиций 0 -> «Пропущенных позиций нет» допускается
+        rows_all, vor_all, lsr_all = _sample_rows_and_items()
+        reg_no_missing = rs.build_claims_registry(rows_all[:2], vor_all[:2], lsr_all, mode="hybrid")
+        ok_ok, errs_ok = rs.verify_ai_summary(
+            {
+                "overview": "Проверено {passport.vor_count} поз. Пропущенных позиций нет, но есть {status.discrepancy} расхождения.",
+                "top_notes": [],
+                "topic": "Монтаж",
+            },
+            reg_no_missing,
+        )
+        assert ok_ok is True, f"Неожиданные ошибки при нуле пропущенных позиций: {errs_ok}"
 
     def test_excel_summary_sheet_sanitizes_formulas_and_script_tags(self):
         from openpyxl import load_workbook
