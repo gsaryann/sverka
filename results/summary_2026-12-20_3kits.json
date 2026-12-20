@@ -1,0 +1,371 @@
+{
+  "date": "2026-12-20",
+  "app_version": "ef1afb0",
+  "repeats_cloud": 3,
+  "cloud_model": "gpt://<redacted>/aliceai-llm-flash/latest",
+  "cloud_error": null,
+  "local_model": null,
+  "local_error": "пропущено флагом --skip-local",
+  "pairs": [
+    {
+      "name": "Дворец молодёжи",
+      "vor_count": 86,
+      "lsr_count": 86,
+      "lsr_sheet": "Дворец молодежи. СПС  в РИМ - 1",
+      "lsr_sheet_count": 1,
+      "groups_count": 2,
+      "status_counts": {
+        "Совпало": 68,
+        "Расхождение": 1,
+        "Отсутствует в документе": 0,
+        "Требует проверки": 17
+      },
+      "group_counts": {
+        "unit_mismatch": 0,
+        "qty_mismatch": 1,
+        "char_mismatch": 0,
+        "missing_in_lsr": 0,
+        "missing_in_vor": 0,
+        "needs_review": 17
+      },
+      "total_risk_rub": 1003.28,
+      "lsr_rates_sum_rub": 5832593.68,
+      "template": {
+        "elapsed_s": 0.0008,
+        "overview": "Проверено 86 поз. ВОР против 86 поз. ЛСР; суммарный финансовый риск — 1 003,28 ₽. Основные группы: расхождение объёмов: 1, требует проверки сметчика: 17.",
+        "top_notes_count": 1
+      },
+      "cloud": {
+        "runs": [
+          {
+            "run": 1,
+            "source": "ai",
+            "attempts": 1,
+            "violations": 0,
+            "violation_details": [],
+            "elapsed_s": 3.777,
+            "input_tokens": 1366,
+            "output_tokens": 154,
+            "cost_rub": 0.1674,
+            "raw_overview": "В реестре сверки ВОР и ЛСР содержится {passport.rows_count} позиций. Из них {status.matched} позиций совпали, выявлено {status.discrepancy} расхождение и {status.needs_review} позиций требуют проверки сметчика. Общий риск по расхождениям составляет {passport.total_risk_rub}.",
+            "overview": "В реестре сверки ВОР и ЛСР содержится 86 позиций. Из них 68 позиций совпали, выявлено 1 расхождение и 17 позиций требуют проверки сметчика. Общий риск по расхождениям составляет 1 003,28 ₽.",
+            "topic": "Монтаж и настройка электрооборудования и систем связи",
+            "top_notes": [
+              {
+                "row_num": 84,
+                "text": "Строка 84: риск 1 003,28 ₽"
+              }
+            ]
+          },
+          {
+            "run": 2,
+            "source": "ai",
+            "attempts": 1,
+            "violations": 0,
+            "violation_details": [],
+            "elapsed_s": 2.887,
+            "input_tokens": 1366,
+            "output_tokens": 159,
+            "cost_rub": 0.1684,
+            "raw_overview": "В реестре сверки ВОР и ЛСР содержится {passport.rows_count} позиций. Из них {status.matched} позиций совпали, выявлено {status.discrepancy} расхождение и {status.needs_review} позиций требуют проверки сметчика. Общий риск по расхождениям составляет {passport.total_risk_rub}.",
+            "overview": "В реестре сверки ВОР и ЛСР содержится 86 позиций. Из них 68 позиций совпали, выявлено 1 расхождение и 17 позиций требуют проверки сметчика. Общий риск по расхождениям составляет 1 003,28 ₽.",
+            "topic": "Сверка ВОР и ЛСР по работам в Дворце молодёжи",
+            "top_notes": [
+              {
+                "row_num": 84,
+                "text": "Строка 84: риск 1 003,28 ₽"
+              }
+            ]
+          },
+          {
+            "run": 3,
+            "source": "ai",
+            "attempts": 1,
+            "violations": 0,
+            "violation_details": [],
+            "elapsed_s": 2.034,
+            "input_tokens": 1366,
+            "output_tokens": 154,
+            "cost_rub": 0.1674,
+            "raw_overview": "В реестре сверки ВОР и ЛСР содержится {passport.rows_count} позиций. Из них {status.matched} позиций совпали, выявлено {status.discrepancy} расхождение и {status.needs_review} позиций требуют проверки сметчика. Общий риск по расхождениям составляет {passport.total_risk_rub}.",
+            "overview": "В реестре сверки ВОР и ЛСР содержится 86 позиций. Из них 68 позиций совпали, выявлено 1 расхождение и 17 позиций требуют проверки сметчика. Общий риск по расхождениям составляет 1 003,28 ₽.",
+            "topic": "Монтаж и настройка электрооборудования и систем связи",
+            "top_notes": [
+              {
+                "row_num": 84,
+                "text": "Строка 84: риск 1 003,28 ₽"
+              }
+            ]
+          }
+        ],
+        "first_pass_ok": 3,
+        "total_ai_ok": 3,
+        "fallbacks": 0,
+        "total_violations": 0,
+        "median_s": 2.887,
+        "min_s": 2.034,
+        "max_s": 3.777,
+        "total_in_tokens": 4098,
+        "total_out_tokens": 467,
+        "total_cost_rub": 0.5032
+      },
+      "local": null
+    },
+    {
+      "name": "Кристалл (освещение)",
+      "vor_count": 137,
+      "lsr_count": 137,
+      "lsr_sheet": "ЛСР освещение КОРР - ЛСР по Мет",
+      "lsr_sheet_count": 1,
+      "groups_count": 2,
+      "status_counts": {
+        "Совпало": 128,
+        "Расхождение": 1,
+        "Отсутствует в документе": 0,
+        "Требует проверки": 8
+      },
+      "group_counts": {
+        "unit_mismatch": 0,
+        "qty_mismatch": 1,
+        "char_mismatch": 0,
+        "missing_in_lsr": 0,
+        "missing_in_vor": 0,
+        "needs_review": 8
+      },
+      "total_risk_rub": 2395.29,
+      "lsr_rates_sum_rub": 2148961.38,
+      "template": {
+        "elapsed_s": 0.0028,
+        "overview": "Проверено 137 поз. ВОР против 137 поз. ЛСР; суммарный финансовый риск — 2 395,29 ₽. Основные группы: расхождение объёмов: 1, требует проверки сметчика: 8.",
+        "top_notes_count": 1
+      },
+      "cloud": {
+        "runs": [
+          {
+            "run": 1,
+            "source": "ai",
+            "attempts": 1,
+            "violations": 0,
+            "violation_details": [],
+            "elapsed_s": 4.43,
+            "input_tokens": 1420,
+            "output_tokens": 246,
+            "cost_rub": 0.1912,
+            "raw_overview": "В реестре сверки ВОР и ЛСР содержится {passport.rows_count} позиций. Из них {status.matched} позиций совпали, имеется {status.discrepancy} расхождение и {status.needs_review} позиций, требующих проверки сметчика. Общий риск по расхождениям составляет {passport.total_risk_rub}.",
+            "overview": "В реестре сверки ВОР и ЛСР содержится 137 позиций. Из них 128 позиций совпали, имеется 1 расхождение и 8 позиций, требующих проверки сметчика. Общий риск по расхождениям составляет 2 395,29 ₽.",
+            "topic": "Сверка ВОР и ЛСР по работам в рамках освещения",
+            "top_notes": [
+              {
+                "row_num": 156,
+                "text": "Строка 156: риск 2 395,29 ₽"
+              },
+              {
+                "row_num": 22,
+                "text": "Строка 22: риск 0 ₽"
+              },
+              {
+                "row_num": 25,
+                "text": "Строка 25: риск 0 ₽"
+              }
+            ]
+          },
+          {
+            "run": 2,
+            "source": "ai",
+            "attempts": 1,
+            "violations": 0,
+            "violation_details": [],
+            "elapsed_s": 5.225,
+            "input_tokens": 1420,
+            "output_tokens": 254,
+            "cost_rub": 0.1928,
+            "raw_overview": "В реестре сверки ВОР и ЛСР содержится {passport.rows_count} позиций. Из них {status.matched} позиций совпало, имеется {status.discrepancy} расхождение и {status.needs_review} позиций, требующих проверки сметчика. Общий риск по расхождениям составляет {passport.total_risk_rub}.",
+            "overview": "В реестре сверки ВОР и ЛСР содержится 137 позиций. Из них 128 позиций совпало, имеется 1 расхождение и 8 позиций, требующих проверки сметчика. Общий риск по расхождениям составляет 2 395,29 ₽.",
+            "topic": "Сверка ВОР и ЛСР по работам освещения",
+            "top_notes": [
+              {
+                "row_num": 156,
+                "text": "Строка 156: риск 2 395,29 ₽"
+              },
+              {
+                "row_num": 22,
+                "text": "Строка 22: требуется проверка сметчика, риск 0 ₽"
+              },
+              {
+                "row_num": 25,
+                "text": "Строка 25: требуется проверка сметчика, риск 0 ₽"
+              }
+            ]
+          },
+          {
+            "run": 3,
+            "source": "ai",
+            "attempts": 1,
+            "violations": 0,
+            "violation_details": [],
+            "elapsed_s": 4.072,
+            "input_tokens": 1420,
+            "output_tokens": 255,
+            "cost_rub": 0.193,
+            "raw_overview": "В ходе сверки ВОР и ЛСР по документу {passport.lsr_sheet} сопоставлено {passport.rows_count} позиций. Из них {status.matched} позиций совпали, выявлено {status.discrepancy} расхождение и {status.needs_review} позиций, требующих проверки сметчика. Общий риск по расхождениям составляет {passport.total_risk_rub}.",
+            "overview": "В ходе сверки ВОР и ЛСР по документу ЛСР освещение КОРР - ЛСР по Мет сопоставлено 137 позиций. Из них 128 позиций совпали, выявлено 1 расхождение и 8 позиций, требующих проверки сметчика. Общий риск по расхождениям составляет 2 395,29 ₽.",
+            "topic": "Сверка ВОР и ЛСР по освещению",
+            "top_notes": [
+              {
+                "row_num": 156,
+                "text": "Строка 156: риск 2 395,29 ₽"
+              },
+              {
+                "row_num": 22,
+                "text": "Строка 22: риск 0 ₽"
+              },
+              {
+                "row_num": 25,
+                "text": "Строка 25: риск 0 ₽"
+              }
+            ]
+          }
+        ],
+        "first_pass_ok": 3,
+        "total_ai_ok": 3,
+        "fallbacks": 0,
+        "total_violations": 0,
+        "median_s": 4.43,
+        "min_s": 4.072,
+        "max_s": 5.225,
+        "total_in_tokens": 4260,
+        "total_out_tokens": 755,
+        "total_cost_rub": 0.577
+      },
+      "local": null
+    },
+    {
+      "name": "Владивосток (PDF+Excel)",
+      "vor_count": 30,
+      "lsr_count": 48,
+      "lsr_sheet": "Раздел ПД №12 05_2026-ПД.СМ.ЛС-",
+      "lsr_sheet_count": 4,
+      "groups_count": 2,
+      "status_counts": {
+        "Совпало": 25,
+        "Расхождение": 5,
+        "Отсутствует в документе": 18,
+        "Требует проверки": 0
+      },
+      "group_counts": {
+        "unit_mismatch": 0,
+        "qty_mismatch": 0,
+        "char_mismatch": 5,
+        "missing_in_lsr": 0,
+        "missing_in_vor": 18,
+        "needs_review": 0
+      },
+      "total_risk_rub": 342709.8,
+      "lsr_rates_sum_rub": 1658577.69,
+      "template": {
+        "elapsed_s": 0.0009,
+        "overview": "Проверено 30 поз. ВОР против 48 поз. ЛСР; суммарный финансовый риск — 342 709,80 ₽. Основные группы: расхождение характеристик: 5, отсутствует в вор: 18. Внимание: в книге ЛСР 4 листов, прочитан лист «Раздел ПД №12 05_2026-ПД.СМ.ЛС-» (выбран автоматически по наибольшему числу позиций, проверьте).",
+        "top_notes_count": 3
+      },
+      "cloud": {
+        "runs": [
+          {
+            "run": 1,
+            "source": "ai",
+            "attempts": 1,
+            "violations": 0,
+            "violation_details": [],
+            "elapsed_s": 4.901,
+            "input_tokens": 1737,
+            "output_tokens": 260,
+            "cost_rub": 0.2257,
+            "raw_overview": "В ходе сверки ВОР и ЛСР выявлено {status.matched} совпадающих позиций, {status.discrepancy} расхождений и {status.missing} позиций, отсутствующих в ВОР. Общее количество позиций в ЛСР — {passport.lsr_count}, в ВОР — {passport.vor_count}. Суммарный риск по расхождениям составляет {passport.total_risk_rub}.",
+            "overview": "В ходе сверки ВОР и ЛСР выявлено 25 совпадающих позиций, 5 расхождений и 18 позиций, отсутствующих в ВОР. Общее количество позиций в ЛСР — 48, в ВОР — 30. Суммарный риск по расхождениям составляет 342 709,80 ₽.",
+            "topic": "Сверка строительных работ: металлоконструкции, гидроизоляция, теплоизоляция",
+            "top_notes": [
+              {
+                "row_num": 45,
+                "text": "Строка 45: риск 96 783,86 ₽"
+              },
+              {
+                "row_num": 36,
+                "text": "Строка 36: риск 61 167,26 ₽"
+              },
+              {
+                "row_num": 34,
+                "text": "Строка 34: риск 49 698,87 ₽"
+              }
+            ]
+          },
+          {
+            "run": 2,
+            "source": "ai",
+            "attempts": 1,
+            "violations": 0,
+            "violation_details": [],
+            "elapsed_s": 6.235,
+            "input_tokens": 1737,
+            "output_tokens": 260,
+            "cost_rub": 0.2257,
+            "raw_overview": "В ходе сверки ВОР и ЛСР выявлено {status.matched} совпадающих позиций, {status.discrepancy} расхождений и {status.missing} позиций, отсутствующих в ВОР. Общее количество позиций в ЛСР — {passport.lsr_count}, в ВОР — {passport.vor_count}. Суммарный риск по расхождениям составляет {passport.total_risk_rub}.",
+            "overview": "В ходе сверки ВОР и ЛСР выявлено 25 совпадающих позиций, 5 расхождений и 18 позиций, отсутствующих в ВОР. Общее количество позиций в ЛСР — 48, в ВОР — 30. Суммарный риск по расхождениям составляет 342 709,80 ₽.",
+            "topic": "Сверка строительных работ: металлоконструкции, гидроизоляция, теплоизоляция",
+            "top_notes": [
+              {
+                "row_num": 45,
+                "text": "Строка 45: риск 96 783,86 ₽"
+              },
+              {
+                "row_num": 36,
+                "text": "Строка 36: риск 61 167,26 ₽"
+              },
+              {
+                "row_num": 34,
+                "text": "Строка 34: риск 49 698,87 ₽"
+              }
+            ]
+          },
+          {
+            "run": 3,
+            "source": "ai",
+            "attempts": 1,
+            "violations": 0,
+            "violation_details": [],
+            "elapsed_s": 4.539,
+            "input_tokens": 1737,
+            "output_tokens": 259,
+            "cost_rub": 0.2255,
+            "raw_overview": "В ходе сверки ВОР и ЛСР выявлено {status.matched} совпадающих позиций, {status.discrepancy} расхождений и {status.missing} позиций, отсутствующих в ВОР. Общее количество позиций в ВОР — {passport.vor_count}, в ЛСР — {passport.lsr_count}. Суммарный риск по расхождениям составляет {passport.total_risk_rub}.",
+            "overview": "В ходе сверки ВОР и ЛСР выявлено 25 совпадающих позиций, 5 расхождений и 18 позиций, отсутствующих в ВОР. Общее количество позиций в ВОР — 30, в ЛСР — 48. Суммарный риск по расхождениям составляет 342 709,80 ₽.",
+            "topic": "Сверка позиций ВОР и ЛСР по строительным работам",
+            "top_notes": [
+              {
+                "row_num": 45,
+                "text": "Строка 45: риск 96 783,86 ₽"
+              },
+              {
+                "row_num": 36,
+                "text": "Строка 36: риск 61 167,26 ₽"
+              },
+              {
+                "row_num": 34,
+                "text": "Строка 34: риск 49 698,87 ₽"
+              }
+            ]
+          }
+        ],
+        "first_pass_ok": 3,
+        "total_ai_ok": 3,
+        "fallbacks": 0,
+        "total_violations": 0,
+        "median_s": 4.901,
+        "min_s": 4.539,
+        "max_s": 6.235,
+        "total_in_tokens": 5211,
+        "total_out_tokens": 779,
+        "total_cost_rub": 0.6769
+      },
+      "local": null
+    }
+  ]
+}

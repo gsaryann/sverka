@@ -140,6 +140,7 @@ import match
 import baseline_legacy
 import perturb
 import evaluate
+import report_summary
 
 if hasattr(sys.stdout, 'reconfigure'):
     sys.stdout.reconfigure(encoding='utf-8')
@@ -342,14 +343,15 @@ MAX_CACHED_USERS = 20
 _user_results_lock = threading.Lock()
 _USER_RESULTS: OrderedDict[str, Dict[str, Any]] = OrderedDict()
 
-def set_user_results(user_id: Any, rows: List[Dict[str, Any]]) -> None:
+def set_user_results(user_id: Any, rows: List[Dict[str, Any]], summary_bundle: Optional[Dict[str, Any]] = None) -> None:
     uid = str(user_id)
     with _user_results_lock:
         if uid in _USER_RESULTS:
             _USER_RESULTS.move_to_end(uid)
         _USER_RESULTS[uid] = {
             'last': copy.deepcopy(rows),
-            'orig': copy.deepcopy(rows)
+            'orig': copy.deepcopy(rows),
+            'summary_bundle': copy.deepcopy(summary_bundle) if summary_bundle is not None else None,
         }
         if len(_USER_RESULTS) > MAX_CACHED_USERS:
             _USER_RESULTS.popitem(last=False)
@@ -362,6 +364,55 @@ def get_user_results(user_id: Any) -> Tuple[List[Dict[str, Any]], List[Dict[str,
             return [], []
         _USER_RESULTS.move_to_end(uid)
         return res['last'], res['orig']
+
+def get_user_summary_bundle(user_id: Any) -> Optional[Dict[str, Any]]:
+    uid = str(user_id)
+    with _user_results_lock:
+        res = _USER_RESULTS.get(uid)
+        if not res:
+            return None
+        return copy.deepcopy(res.get('summary_bundle'))
+
+
+def _build_summary_bundle(
+    rows: List[Dict[str, Any]],
+    vor: List[Item],
+    lsr: List[Item],
+    *,
+    vor_path: Path,
+    lsr_path: Path,
+    vor_filename: str,
+    lsr_filename: str,
+    mode: str,
+    parse_warnings: Optional[List[Any]],
+    llm_stats: Optional[Dict[str, Any]],
+    threshold: float,
+    client: Any = None,
+) -> Dict[str, Any]:
+    lsr_sheet_count = report_summary.count_excel_sheets(lsr_path)
+    reg = report_summary.build_claims_registry(
+        rows,
+        vor,
+        lsr,
+        vor_filename=vor_filename,
+        lsr_filename=lsr_filename,
+        mode=mode,
+        parse_warnings=parse_warnings,
+        llm_stats=llm_stats,
+        lsr_sheet_count=lsr_sheet_count,
+        threshold=threshold,
+    )
+    summary = report_summary.generate_summary(
+        reg,
+        mode=mode,
+        client=client,
+        cache_path=str(RESULTS_DIR / "summary_cache.json"),
+    )
+    return {
+        "passport": reg["passport"],
+        "groups": reg["groups"],
+        "summary": summary,
+    }
 
 def update_user_row(user_id: Any, idx: int, action: str) -> Optional[Dict[str, Any]]:
     uid = str(user_id)
@@ -621,13 +672,14 @@ def api_compare():
                 return error_response(msg, 503)
 
         llm_stats = None
+        active_client = None
 
         if mode == 'model_only':
             from llm_resolver import make_client, resolve, model_only_results
-            client = make_client("yandex")
+            active_client = make_client("yandex")
             cache_path = str(RESULTS_DIR / "llm_cache.json")
             init_res = model_only_results(vor, lsr)
-            results, llm_stats = resolve(init_res, vor, lsr, client, mode='model_only', cache_path=cache_path, verbose=False)
+            results, llm_stats = resolve(init_res, vor, lsr, active_client, mode='model_only', cache_path=cache_path, verbose=False)
         elif mode == 'legacy':
             results = baseline_legacy.match(vor, lsr)
         else:
@@ -636,28 +688,44 @@ def api_compare():
             if mode in ('hybrid', 'arbitration', 'hybrid_local'):
                 from llm_resolver import make_client, resolve
                 try:
-                    client = make_client("local" if mode == "hybrid_local" else "yandex")
+                    active_client = make_client("local" if mode == "hybrid_local" else "yandex")
                 except RuntimeError as e:
                     if mode == "hybrid_local" and "openai" in str(e).lower():
                         return error_response("Не установлена библиотека openai", 503)
                     raise
                 cache_path = str(RESULTS_DIR / "llm_cache.json")
-                results, llm_stats = resolve(results, vor, lsr, client, mode='arbitration', cache_path=cache_path, verbose=False)
+                results, llm_stats = resolve(results, vor, lsr, active_client, mode='arbitration', cache_path=cache_path, verbose=False)
             elif mode == 'hybrid_weak':
                 from llm_resolver import make_client, resolve
-                client = make_client("yandex")
+                active_client = make_client("yandex")
                 cache_path = str(RESULTS_DIR / "llm_cache.json")
-                results, llm_stats = resolve(results, vor, lsr, client, mode='weak_only', cache_path=cache_path, verbose=False)
+                results, llm_stats = resolve(results, vor, lsr, active_client, mode='weak_only', cache_path=cache_path, verbose=False)
 
         llm_needed = mode in ('hybrid', 'arbitration', 'hybrid_weak', 'model_only', 'hybrid_local')
         rows, stats = format_rows(results, vor, lsr, llm_active=llm_needed)
 
-        set_user_results(user_id, rows)
+        vor_display = (file_v.filename if not preset_paths else vor_path.name) or vor_path.name
+        lsr_display = (file_l.filename if not preset_paths else lsr_path.name) or lsr_path.name
+        summary_bundle = _build_summary_bundle(
+            rows, vor, lsr,
+            vor_path=vor_path, lsr_path=lsr_path,
+            vor_filename=vor_display, lsr_filename=lsr_display,
+            mode=mode, parse_warnings=parse_warnings,
+            llm_stats=llm_stats, threshold=thr,
+            client=active_client if llm_needed else None,
+        )
+
+        set_user_results(user_id, rows, summary_bundle=summary_bundle)
 
         if llm_stats:
             stats['llm_stats'] = llm_stats
 
-        resp_payload = {'stats': stats, 'rows': rows, 'parse_warnings': parse_warnings}
+        resp_payload = {
+            'stats': stats,
+            'rows': rows,
+            'parse_warnings': parse_warnings,
+            'summary_bundle': summary_bundle,
+        }
         if warning_msg:
             resp_payload['warning'] = warning_msg
 
@@ -828,12 +896,23 @@ def api_compare_stream():
                         )
                         fin_rows, fin_stats = format_rows(res, vor, lsr, llm_active=True)
                         fin_stats['llm_stats'] = llm_stats
+                        vor_disp = (file_v.filename if not preset_paths else vor_path.name) or vor_path.name
+                        lsr_disp = (file_l.filename if not preset_paths else lsr_path.name) or lsr_path.name
+                        fin_bundle = _build_summary_bundle(
+                            fin_rows, vor, lsr,
+                            vor_path=vor_path, lsr_path=lsr_path,
+                            vor_filename=vor_disp, lsr_filename=lsr_disp,
+                            mode=stream_mode, parse_warnings=parse_warnings,
+                            llm_stats=llm_stats, threshold=thr,
+                            client=client,
+                        )
                         q.put({
                             'type': 'done',
                             'rows': fin_rows,
                             'stats': fin_stats,
                             'llm_stats': llm_stats,
-                            'warning': warning_msg
+                            'warning': warning_msg,
+                            'summary_bundle': fin_bundle,
                         })
                     except Exception as err:
                         q.put({'type': 'error', 'error': str(err)})
@@ -850,7 +929,7 @@ def api_compare_stream():
                         if item is None:
                             break
                         if item.get('type') == 'done':
-                            set_user_results(user_id, item['rows'])
+                            set_user_results(user_id, item['rows'], summary_bundle=item.get('summary_bundle'))
                         yield f"data: {json.dumps(item, ensure_ascii=False)}\n\n"
                     except queue.Empty:
                         if not t.is_alive():
@@ -858,7 +937,7 @@ def api_compare_stream():
                                 item = q.get_nowait()
                                 if item is not None:
                                     if item.get('type') == 'done':
-                                        set_user_results(user_id, item['rows'])
+                                        set_user_results(user_id, item['rows'], summary_bundle=item.get('summary_bundle'))
                                     yield f"data: {json.dumps(item, ensure_ascii=False)}\n\n"
                             break
                         now = time.monotonic()
@@ -866,7 +945,18 @@ def api_compare_stream():
                             last_ping = now
                             yield ": ping\n\n"
             else:
-                yield f"data: {json.dumps({'type': 'done', 'rows': init_rows, 'stats': init_stats, 'warning': warning_msg}, ensure_ascii=False)}\n\n"
+                vor_disp = (file_v.filename if not preset_paths else vor_path.name) or vor_path.name
+                lsr_disp = (file_l.filename if not preset_paths else lsr_path.name) or lsr_path.name
+                init_bundle = _build_summary_bundle(
+                    init_rows, vor, lsr,
+                    vor_path=vor_path, lsr_path=lsr_path,
+                    vor_filename=vor_disp, lsr_filename=lsr_disp,
+                    mode=stream_mode, parse_warnings=parse_warnings,
+                    llm_stats=None, threshold=thr,
+                    client=None,
+                )
+                set_user_results(user_id, init_rows, summary_bundle=init_bundle)
+                yield f"data: {json.dumps({'type': 'done', 'rows': init_rows, 'stats': init_stats, 'warning': warning_msg, 'summary_bundle': init_bundle}, ensure_ascii=False)}\n\n"
 
         except Exception as e:
             err_id = secrets.token_hex(4)
@@ -1052,7 +1142,12 @@ def api_download_csv():
     )
 
 
-def generate_discrepancy_act_excel(items: List[Dict[str, Any]], title: str = "Сверка сметной документации", user_name: str = "Инженер-сметчик") -> io.BytesIO:
+def generate_discrepancy_act_excel(
+    items: List[Dict[str, Any]],
+    title: str = "Сверка сметной документации",
+    user_name: str = "Инженер-сметчик",
+    summary_bundle: Optional[Dict[str, Any]] = None,
+) -> io.BytesIO:
     """Генерация официального Акта разногласий (Дефектной ведомости расхождений) в формате Excel."""
     import openpyxl
     from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -1311,6 +1406,117 @@ def generate_discrepancy_act_excel(items: List[Dict[str, Any]], title: str = "С
     for col_idx, width in col_widths.items():
         ws.column_dimensions[get_column_letter(col_idx)].width = width
 
+    if isinstance(summary_bundle, dict):
+        ws_sum = wb.create_sheet("Резюме сверки")
+        ws_sum.views.sheetView[0].showGridLines = True
+
+        ws_sum.merge_cells("A1:E1")
+        ws_sum["A1"] = "РЕЗЮМЕ СВЕРКИ И ПАСПОРТ ПАРЫ ДОКУМЕНТОВ"
+        ws_sum["A1"].font = font_title
+
+        summary_data = summary_bundle.get("summary") or {}
+        passport_data = summary_bundle.get("passport") or {}
+        groups_data = summary_bundle.get("groups") or []
+
+        r_idx = 3
+        badge = summary_data.get("badge") or "автоматический отчёт"
+        ws_sum.cell(row=r_idx, column=1, value="Источник резюме:").font = font_meta_b
+        ws_sum.cell(row=r_idx, column=2, value=sanitize_formula(str(badge))).font = font_meta
+        r_idx += 1
+
+        if summary_data.get("topic"):
+            ws_sum.cell(row=r_idx, column=1, value="Тематика работ:").font = font_meta_b
+            ws_sum.cell(row=r_idx, column=2, value=sanitize_formula(str(summary_data["topic"]))).font = font_meta
+            r_idx += 1
+
+        ws_sum.cell(row=r_idx, column=1, value="Краткое резюме:").font = font_meta_b
+        ws_sum.merge_cells(start_row=r_idx, start_column=2, end_row=r_idx, end_column=5)
+        ov_cell = ws_sum.cell(row=r_idx, column=2, value=sanitize_formula(str(summary_data.get("overview") or "")))
+        ov_cell.font = font_td
+        ov_cell.alignment = Alignment(wrap_text=True, vertical="top")
+        ws_sum.row_dimensions[r_idx].height = 48
+        r_idx += 2
+
+        top_notes = summary_data.get("top_notes") or []
+        if top_notes:
+            ws_sum.cell(row=r_idx, column=1, value="Ключевые позиции по риску:").font = font_meta_b
+            r_idx += 1
+            for note in top_notes:
+                ws_sum.merge_cells(start_row=r_idx, start_column=1, end_row=r_idx, end_column=5)
+                nc = ws_sum.cell(row=r_idx, column=1, value=sanitize_formula(str(note.get("text") or "")))
+                nc.font = font_td
+                nc.alignment = Alignment(wrap_text=True, vertical="top")
+                r_idx += 1
+            r_idx += 1
+
+        ws_sum.cell(row=r_idx, column=1, value="ПАСПОРТ ПАРЫ ДОКУМЕНТОВ").font = font_meta_b
+        r_idx += 1
+
+        lsr_sheet_str = str(passport_data.get("lsr_sheet") or "—")
+        lsr_sc = int(passport_data.get("lsr_sheet_count") or 1)
+        lsr_sw = passport_data.get("lsr_sheet_warning") or ""
+        lsr_sheet_full = f"{lsr_sheet_str} (из {lsr_sc})" + (f" — {lsr_sw}" if lsr_sw else "")
+
+        rates_sum = passport_data.get("lsr_rates_sum_rub")
+        rates_label = passport_data.get("lsr_rates_sum_label") or report_summary.LSR_RATES_SUM_LABEL
+        rates_val = f"{rates_sum:,.2f} ₽".replace(",", " ").replace(".", ",") if rates_sum is not None else "нет данных"
+
+        passport_rows = [
+            ("Файл ВОР", f"{passport_data.get('vor_filename') or '—'} ({passport_data.get('vor_source_kind') or '—'})"),
+            ("Файл ЛСР", f"{passport_data.get('lsr_filename') or '—'} ({passport_data.get('lsr_source_kind') or '—'})"),
+            ("Позиций ВОР / ЛСР", f"{passport_data.get('vor_count', 0)} / {passport_data.get('lsr_count', 0)}"),
+            ("Лист ЛСР", lsr_sheet_full),
+            ("Режим сверки", str(passport_data.get("mode") or "algo")),
+            ("Сопоставлено алгоритмом / ИИ", f"{passport_data.get('matched_by_algo', 0)} / {passport_data.get('matched_by_ai', 0)}"),
+            ("Заблокировано защитой модели", str(passport_data.get("blocked_by_guard", 0))),
+            ("Использован OCR / низкая уверенность", f"{'да' if passport_data.get('ocr_used') else 'нет'} / {passport_data.get('ocr_low_conf_count', 0)}"),
+            ("Предупреждений парсера", str(passport_data.get("parse_warnings_count", 0))),
+            ("Суммарный финансовый риск", f"{float(passport_data.get('total_risk_rub') or 0):,.2f} ₽".replace(",", " ").replace(".", ",")),
+            (rates_label, rates_val),
+            ("Версия приложения / порог", f"{passport_data.get('app_version') or '—'} / thr={passport_data.get('threshold', 0.5)}"),
+        ]
+        for k_lbl, v_lbl in passport_rows:
+            c_k = ws_sum.cell(row=r_idx, column=1, value=sanitize_formula(str(k_lbl)))
+            c_k.font = font_meta_b
+            c_k.border = border_cell
+            ws_sum.merge_cells(start_row=r_idx, start_column=2, end_row=r_idx, end_column=5)
+            c_v = ws_sum.cell(row=r_idx, column=2, value=sanitize_formula(str(v_lbl)))
+            c_v.font = font_td
+            c_v.border = border_cell
+            r_idx += 1
+
+        if groups_data:
+            r_idx += 1
+            ws_sum.cell(row=r_idx, column=1, value="ГРУППЫ ПРОБЛЕМ").font = font_meta_b
+            r_idx += 1
+            g_headers = ["Группа", "Позиций", "Риск, ₽", "Строки ВОР", "Что проверить"]
+            for ci, gh in enumerate(g_headers, 1):
+                hc = ws_sum.cell(row=r_idx, column=ci, value=gh)
+                hc.font = font_th
+                hc.fill = fill_th
+                hc.border = border_cell
+            r_idx += 1
+            for g in groups_data:
+                rnums_str = ", ".join(str(x) for x in (g.get("row_nums") or [])[:15])
+                if len(g.get("row_nums") or []) > 15:
+                    rnums_str += " …"
+                vals = [
+                    sanitize_formula(str(g.get("title") or "")),
+                    int(g.get("count") or 0),
+                    round(float(g.get("risk_rub") or 0.0), 2),
+                    sanitize_formula(rnums_str),
+                    sanitize_formula(str(g.get("hint") or "")),
+                ]
+                for ci, gv in enumerate(vals, 1):
+                    gc = ws_sum.cell(row=r_idx, column=ci, value=gv)
+                    gc.font = font_td
+                    gc.border = border_cell
+                    gc.alignment = Alignment(wrap_text=True, vertical="top")
+                r_idx += 1
+
+        for ci, w in {1: 38, 2: 18, 3: 16, 4: 26, 5: 44}.items():
+            ws_sum.column_dimensions[get_column_letter(ci)].width = w
+
     buf = io.BytesIO()
     wb.save(buf)
     buf.seek(0)
@@ -1360,7 +1566,10 @@ def api_export_discrepancy_act():
         except Exception:
             pass
 
-    excel_buf = generate_discrepancy_act_excel(items, title=title, user_name=user_name)
+    summary_bundle = get_user_summary_bundle(user_id)
+    excel_buf = generate_discrepancy_act_excel(
+        items, title=title, user_name=user_name, summary_bundle=summary_bundle
+    )
     from urllib.parse import quote
     filename = "Акт_разногласий_СверкаСмет.xlsx"
 
