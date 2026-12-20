@@ -1,0 +1,25 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#EFF6FF', 'primaryBorderColor': '#2563EB', 'primaryTextColor': '#0F172A', 'lineColor': '#475569'}}}%%
+flowchart LR
+    P1["Чтение ВОР и ЛСР<br/>Excel / PDF / OCR"]
+    P2["Нормализация<br/>и единицы"]
+    P3["TF-IDF по<br/>символьным n-граммам"]
+    P4["Венгерский<br/>алгоритм"]
+    P5["Отбор пар<br/>порог 0,50 / 55%"]
+    P6["Спорные строки<br/>до 5 кандидатов"]
+    P7["Модель ИИ<br/>CONFIRM / REASSIGN<br/>/ REJECT"]
+    P8["Два правила защиты<br/>работа≠материал<br/>не перебивать алгоритм"]
+    P9["Итоговый статус<br/>и риск, ₽"]
+    P10["Решение человека<br/>Y / N / Z"]
+
+    P1 --> P2 --> P3 --> P4 --> P5
+    P5 --> P9
+    P5 -.->|"спорные"| P6
+    P6 -.-> P7
+    P7 -.-> P8
+    P8 -.-> P9
+    P9 --> P10
+
+    style P5 fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style P7 fill:#FEF3C7,stroke:#D97706,stroke-width:2px,stroke-dasharray: 5 5,color:#0F172A
+    style P8 fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#0F172A
+    style P10 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#0F172A

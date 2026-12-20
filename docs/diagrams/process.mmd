@@ -1,0 +1,30 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#EFF6FF', 'primaryBorderColor': '#2563EB', 'primaryTextColor': '#0F172A', 'lineColor': '#475569', 'fontFamily': 'Arial, sans-serif'}}}%%
+flowchart LR
+    subgraph MANUAL["Вручную"]
+        direction LR
+        M1["Открыть ВОР и смету"]
+        M2["Найти пары глазами"]
+        M3["Пересчитать единицы"]
+        M4["Сравнить объёмы"]
+        M5["Записать в акт"]
+        M1 --> M2 --> M3 --> M4 --> M5
+    end
+
+    subgraph SVERKA["Со СверкаСмет"]
+        direction LR
+        A1["Загрузить ВОР и ЛСР"]
+        A2["Поиск пар и риск"]
+        A3["Решение спорных"]
+        A4["Выгрузка акта Excel"]
+        A1 --> A2 --> A3 --> A4
+    end
+
+    style M1 fill:#F8FAFC,stroke:#64748B,color:#0F172A
+    style M2 fill:#F8FAFC,stroke:#64748B,color:#0F172A
+    style M3 fill:#F8FAFC,stroke:#64748B,color:#0F172A
+    style M4 fill:#F8FAFC,stroke:#64748B,color:#0F172A
+    style M5 fill:#E2E8F0,stroke:#64748B,color:#0F172A
+    style A1 fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style A2 fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style A3 fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#0F172A
+    style A4 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#0F172A

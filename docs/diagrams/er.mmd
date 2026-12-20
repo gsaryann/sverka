@@ -1,0 +1,52 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#EFF6FF', 'primaryBorderColor': '#2563EB', 'primaryTextColor': '#0F172A', 'lineColor': '#475569'}}}%%
+erDiagram
+    users {
+        int id PK
+        varchar email UK
+        varchar password_hash
+        varchar full_name
+        varchar role
+        timestamptz created_at
+    }
+
+    audit_projects {
+        bigint id PK
+        int user_id FK
+        varchar title
+        varchar status
+        numeric match_rate
+        numeric total_financial_risk
+    }
+
+    documents {
+        bigint id PK
+        bigint project_id FK
+        varchar doc_type
+        varchar filename
+        int row_count
+        timestamptz uploaded_at
+    }
+
+    match_results {
+        bigint id PK
+        bigint project_id FK
+        varchar upper_status
+        varchar detail_class
+        numeric financial_risk
+        varchar user_decision
+    }
+
+    llm_logs {
+        bigint id PK
+        bigint project_id FK
+        bigint match_result_id FK
+        text decision
+        numeric confidence
+        numeric cost_rub
+    }
+
+    users ||--o{ audit_projects : "ON DELETE RESTRICT"
+    audit_projects ||--o{ documents : "ON DELETE CASCADE"
+    audit_projects ||--o{ match_results : "ON DELETE CASCADE"
+    audit_projects ||--o{ llm_logs : "ON DELETE CASCADE"
+    match_results |o--o{ llm_logs : "ON DELETE SET NULL"

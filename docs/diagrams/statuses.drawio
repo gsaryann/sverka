@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="stat" name="4. Дерево статусов">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="560" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Статус позиции сверки&lt;br/&gt;&lt;font color='#475569'&gt;upper_status (match.py)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="490" y="40" width="260" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Совпало" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="175" width="240" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Расхождение" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="175" width="240" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Требует проверки" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="175" width="240" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Отсутствует в документе" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="175" width="250" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="• Совпало&lt;br/&gt;• Совпало (с пересчётом ед.)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=12.5;align=left;spacingLeft=14;fillColor=#F0FDF4;strokeColor=#16A34A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="285" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="• Расхождение объёма&lt;br/&gt;• Расхождение единиц&lt;br/&gt;• Расхождение характеристик" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=12.5;align=left;spacingLeft=14;fillColor=#FEF2F2;strokeColor=#DC2626;" vertex="1" parent="1">
+          <mxGeometry x="350" y="285" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="• Кандидат на проверку&lt;br/&gt;• Дубль / риск формулировки&lt;br/&gt;• Низкая уверенность OCR" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=12.5;align=left;spacingLeft=14;fillColor=#FFFBEB;strokeColor=#D97706;" vertex="1" parent="1">
+          <mxGeometry x="640" y="285" width="240" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="• Нет в рассматриваемой смете&lt;br/&gt;• Нет в ВОР" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=12.5;align=left;spacingLeft=14;fillColor=#F8FAFC;strokeColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="930" y="285" width="250" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="3" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="2" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="4" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="2" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="5" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="2" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="6" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

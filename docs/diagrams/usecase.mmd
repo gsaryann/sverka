@@ -1,0 +1,19 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#EFF6FF', 'primaryBorderColor': '#2563EB', 'primaryTextColor': '#0F172A', 'lineColor': '#475569', 'fontFamily': 'Arial, sans-serif'}}}%%
+flowchart LR
+    U1["Вход в систему<br/>(человек)"]
+    U2["Загрузка ВОР и ЛСР<br/>(человек)"]
+    U3["Выбор режима<br/>(человек)"]
+    U4["Запуск сверки<br/>(система)"]
+    U5["Статусы и риск<br/>(система)"]
+    U6["Спорные: Y / N / Z<br/>(человек)"]
+    U7["Акт Excel<br/>(система)"]
+
+    U1 --> U2 --> U3 --> U4 --> U5 --> U6 --> U7
+
+    style U1 fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style U2 fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style U3 fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style U4 fill:#F8FAFC,stroke:#64748B,color:#0F172A
+    style U5 fill:#F8FAFC,stroke:#64748B,color:#0F172A
+    style U6 fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#0F172A
+    style U7 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#0F172A

@@ -1,0 +1,26 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#EFF6FF', 'primaryBorderColor': '#2563EB', 'primaryTextColor': '#0F172A', 'lineColor': '#475569', 'fontFamily': 'Arial, sans-serif'}}}%%
+flowchart LR
+    WEB["Веб-интерфейс<br/>web_app.py"]
+    PARSERS["Чтение файлов<br/>Excel / Word / PDF / OCR"]
+    UNITS["Пересчёт единиц<br/>units.py"]
+    MATCH["Алгоритм сверки<br/>match.py"]
+    LLM["ИИ-арбитр<br/>Облако / Ollama"]
+    RISK["Расчёт риска<br/>risk.py"]
+    DB[("PostgreSQL<br/>db.py")]
+    XLS["Выгрузка акта<br/>Excel"]
+
+    WEB --> PARSERS
+    PARSERS --> UNITS
+    UNITS --> MATCH
+    MATCH --> RISK
+    MATCH -.->|"спорные"| LLM
+    LLM -.->|"после защиты"| RISK
+    RISK --> DB
+    RISK --> XLS
+    WEB <--> DB
+
+    style WEB fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style MATCH fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style LLM fill:#FEF3C7,stroke:#D97706,stroke-width:2px,stroke-dasharray: 5 5,color:#0F172A
+    style XLS fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#0F172A
+    style DB fill:#F8FAFC,stroke:#475569,stroke-width:2px,color:#0F172A

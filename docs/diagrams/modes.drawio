@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="modes" name="7. Три режима работы">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="520" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Режимы работы СверкаСмет" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="35" width="280" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="algo&lt;br/&gt;&lt;font color='#166534'&gt;Только алгоритм&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="155" width="310" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="hybrid&lt;br/&gt;&lt;font color='#92400E'&gt;Облако Yandex AI&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="465" y="155" width="310" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="hybrid_local&lt;br/&gt;&lt;font color='#1D4ED8'&gt;Локально Ollama&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=10;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=2;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="850" y="155" width="310" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;Обработка:&lt;/b&gt; локально&lt;br/&gt;&lt;b&gt;Интернет:&lt;/b&gt; не нужен&lt;br/&gt;&lt;b&gt;Наружу:&lt;/b&gt; ничего не уходит" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;align=left;spacingLeft=16;fillColor=#F0FDF4;strokeColor=#16A34A;" vertex="1" parent="1">
+          <mxGeometry x="80" y="265" width="310" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;Обработка:&lt;/b&gt; сервер + облако&lt;br/&gt;&lt;b&gt;Интернет:&lt;/b&gt; нужен&lt;br/&gt;&lt;b&gt;Наружу:&lt;/b&gt; только спорные строки" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;align=left;spacingLeft=16;fillColor=#FFFBEB;strokeColor=#D97706;" vertex="1" parent="1">
+          <mxGeometry x="465" y="265" width="310" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;Обработка:&lt;/b&gt; локально (CPU)&lt;br/&gt;&lt;b&gt;Интернет:&lt;/b&gt; не нужен&lt;br/&gt;&lt;b&gt;Наружу:&lt;/b&gt; ничего не уходит" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;strokeWidth=1.5;fontColor=#0F172A;fontFamily=Helvetica;fontSize=13;align=left;spacingLeft=16;fillColor=#EFF6FF;strokeColor=#2563EB;" vertex="1" parent="1">
+          <mxGeometry x="850" y="265" width="310" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="2" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="3" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="2" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="4" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="2" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=1.8;endArrow=classic;endFill=1;fontFamily=Helvetica;fontSize=11;fontColor=#334155;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="5" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

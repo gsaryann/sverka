@@ -1,0 +1,28 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#EFF6FF', 'primaryBorderColor': '#2563EB', 'primaryTextColor': '#0F172A', 'lineColor': '#475569', 'fontFamily': 'Arial, sans-serif'}}}%%
+flowchart TD
+    ROOT["Статус позиции сверки"]
+
+    S_OK["Совпало"]
+    S_DIFF["Расхождение"]
+    S_CHK["Требует проверки"]
+    S_MISS["Отсутствует в документе"]
+
+    D_OK["Совпало<br/>Совпало с пересчётом ед."]
+    D_DIFF["Расхождение объёма<br/>Расхождение единиц<br/>Расхождение характеристик"]
+    D_CHK["Кандидат на проверку<br/>Дубль / риск формулировки<br/>Низкая уверенность OCR"]
+    D_MISS["Нет в рассматриваемой смете<br/>Нет в ВОР"]
+
+    ROOT --> S_OK --> D_OK
+    ROOT --> S_DIFF --> D_DIFF
+    ROOT --> S_CHK --> D_CHK
+    ROOT --> S_MISS --> D_MISS
+
+    style ROOT fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style S_OK fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#0F172A
+    style D_OK fill:#DCFCE7,stroke:#16A34A,stroke-width:1px,color:#0F172A
+    style S_DIFF fill:#FEE2E2,stroke:#DC2626,stroke-width:2px,color:#0F172A
+    style D_DIFF fill:#FEE2E2,stroke:#DC2626,stroke-width:1px,color:#0F172A
+    style S_CHK fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#0F172A
+    style D_CHK fill:#FEF3C7,stroke:#D97706,stroke-width:1px,color:#0F172A
+    style S_MISS fill:#E2E8F0,stroke:#64748B,stroke-width:2px,color:#0F172A
+    style D_MISS fill:#E2E8F0,stroke:#64748B,stroke-width:1px,color:#0F172A

@@ -1,0 +1,23 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#EFF6FF', 'primaryBorderColor': '#2563EB', 'primaryTextColor': '#0F172A', 'lineColor': '#475569', 'fontFamily': 'Arial, sans-serif'}}}%%
+flowchart TD
+    ROOT["Режимы работы СверкаСмет"]
+
+    M1["algo<br/>Только алгоритм"]
+    M2["hybrid<br/>Облако Yandex AI"]
+    M3["hybrid_local<br/>Локально Ollama"]
+
+    D1["Обработка: локально<br/>Интернет: не нужен<br/>Наружу: ничего"]
+    D2["Обработка: сервер + облако<br/>Интернет: нужен<br/>Наружу: спорные строки"]
+    D3["Обработка: локально CPU<br/>Интернет: не нужен<br/>Наружу: ничего"]
+
+    ROOT --> M1 --> D1
+    ROOT --> M2 --> D2
+    ROOT --> M3 --> D3
+
+    style ROOT fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style M1 fill:#DCFCE7,stroke:#16A34A,stroke-width:2px,color:#0F172A
+    style D1 fill:#F8FAFC,stroke:#16A34A,color:#0F172A
+    style M2 fill:#FEF3C7,stroke:#D97706,stroke-width:2px,color:#0F172A
+    style D2 fill:#F8FAFC,stroke:#D97706,color:#0F172A
+    style M3 fill:#EFF6FF,stroke:#2563EB,stroke-width:2px,color:#0F172A
+    style D3 fill:#F8FAFC,stroke:#2563EB,color:#0F172A
