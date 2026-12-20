@@ -146,7 +146,8 @@ def make_chart_correct_pairs(modes_rows: List[Tuple[int, List[str]]]) -> Dict[st
     bars = ax.bar(labels, values, width=0.52, color=colors, edgecolor=edges, linewidth=1.8)
 
     ax.axhline(total, color=GREEN, linestyle=":", linewidth=1.6, label=f"Всего позиций ВОР ({total})")
-    ax.set_ylim(0, total + 12)
+    ax.set_ylim(0, 100)
+    ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_ylabel("Верных пар (из 86)")
     ax.set_title("Качество сопоставления на «Дворце молодёжи» (86 позиций ВОР)", pad=16)
 
@@ -162,9 +163,11 @@ def make_chart_correct_pairs(modes_rows: List[Tuple[int, List[str]]]) -> Dict[st
     ]
     for bar, txt in zip(bars, val_texts):
         h = bar.get_height()
+        # Если столбец близок к линии total (86), выносим подпись строго НАД пунктирной линией
+        y_pos = (total + 1.5) if h >= total - 10 else (h + 1.5)
         ax.text(
             bar.get_x() + bar.get_width() / 2,
-            h + 1.4,
+            y_pos,
             txt,
             ha="center",
             va="bottom",
@@ -262,19 +265,28 @@ def make_chart_guard_vladivostok(guard_rows: List[Tuple[int, List[str]]]) -> Dic
     ax.axhline(30, color=BLUE, linestyle=":", linewidth=1.5, label="Эталон / алгоритм (30 из 30)")
     ax.set_xticks(x)
     ax.set_xticklabels(["Облачная модель\n(Alice Flash)", "Локальная модель\n(Qwen 2.5 7B)"])
-    ax.set_ylim(24, 32)
+    ax.set_ylim(0, 32)
     ax.set_ylabel("Верных пар (из 30)")
     ax.set_title("Эффект правил защиты на «Владивостоке» (30 позиций ВОР)", pad=16)
 
     lbl_c_s0 = (
-        f"{_fmt_ru(c_s0_rng[0], 0)}–{_fmt_ru(c_s0_rng[1], 0)} / 30\n(мед. {_fmt_ru(c_s0, 0)})"
+        f"{_fmt_ru(c_s0_rng[0], 0)}–{_fmt_ru(c_s0_rng[1], 0)} / 30 (мед. {_fmt_ru(c_s0, 0)})"
         if c_s0_rng
         else f"{_fmt_ru(c_s0, 0)} / 30"
     )
     for bar, txt in zip(b1, [lbl_c_s0, f"{_fmt_ru(l_s0, 0)} / 30"]):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.18, txt, ha="center", va="bottom", fontsize=12, fontweight="bold")
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 0.45,
+            txt,
+            ha="center",
+            va="bottom",
+            fontsize=11.5,
+            fontweight="bold",
+            bbox=dict(facecolor="white", edgecolor="none", pad=1.5, alpha=0.92),
+        )
     for bar, val in zip(b2, after):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.18, f"{_fmt_ru(val, 0)} / 30", ha="center", va="bottom", fontsize=12, fontweight="bold", color=GREEN)
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.45, f"{_fmt_ru(val, 0)} / 30", ha="center", va="bottom", fontsize=12, fontweight="bold", color=GREEN)
 
     ax.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#CBD5E1")
     fig.tight_layout()
