@@ -491,22 +491,38 @@ def render_template_summary(registry: Dict[str, Any]) -> Dict[str, Any]:
     """Детерминированное шаблонное резюме по реестру фактов (без обращения к ИИ)."""
     p = registry["passport"]
     groups = registry["groups"]
+    sc = p.get("status_counts") or {}
+    matched = int(sc.get("Совпало", 0))
+    rates = p.get("lsr_rates_sum_rub")
+    rates_bit = f" (сумма расценок — {_format_rub(rates)} без НР, СП и НДС)" if rates is not None else ""
 
     parts: List[str] = []
     if not groups and p["total_risk_rub"] == 0.0:
         parts.append(
-            f"Проверено {p['vor_count']} поз. ВОР против {p['lsr_count']} поз. ЛСР. "
-            "Расхождений не обнаружено, суммарный финансовый риск 0 ₽."
+            f"Сверили {p['vor_count']} поз. ВОР и {p['lsr_count']} поз. ЛСР{rates_bit}. "
+            "Расхождений не обнаружено: объёмы и единицы сошлись, суммарный финансовый риск — 0 ₽."
         )
     else:
-        group_bits = [f"{g['title'].lower()}: {g['count']}" for g in groups[:4]]
-        summary_line = (
-            f"Проверено {p['vor_count']} поз. ВОР против {p['lsr_count']} поз. ЛСР; "
-            f"суммарный финансовый риск — {_format_rub(p['total_risk_rub'])}."
-        )
-        if group_bits:
-            summary_line += " Основные группы: " + ", ".join(group_bits) + "."
-        parts.append(summary_line)
+        parts.append(f"Сверили {p['vor_count']} поз. ВОР и {p['lsr_count']} поз. ЛСР{rates_bit}.")
+        group_bits = [f"{g['title'].lower()} ({g['count']})" for g in groups[:4]]
+        if matched > 0 and group_bits:
+            parts.append(f"По {matched} позициям замечаний нет; среди остальных выделяются: " + ", ".join(group_bits) + ".")
+        elif group_bits:
+            parts.append("Основные проблемные группы: " + ", ".join(group_bits) + ".")
+
+        top_items = p.get("top_risk_items") or []
+        if p["total_risk_rub"] > 0.0 and top_items:
+            t0 = top_items[0]
+            short_name = str(t0.get("vor_name") or "").strip()[:70]
+            parts.append(
+                f"Суммарный финансовый риск — {_format_rub(p['total_risk_rub'])}; "
+                f"наибольший по строке №{t0['row_num']} («{short_name}», {_format_rub(t0['risk_rub'])}). "
+                "С неё стоит начать проверку перед согласованием сметы."
+            )
+        elif p["total_risk_rub"] > 0.0:
+            parts.append(f"Суммарный финансовый риск составляет {_format_rub(p['total_risk_rub'])}.")
+        else:
+            parts.append("Финансовый риск по расценкам не зафиксирован (0 ₽), но отмеченные строки стоит просмотреть вручную.")
 
     if p.get("lsr_sheet_warning"):
         parts.append(

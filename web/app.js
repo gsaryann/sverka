@@ -1228,6 +1228,40 @@ function ensureDemoDataForTour() {
     S.fl = 'all';
     S.sel = 1;
     S.open = true;
+    if (!currentSummaryBundle) {
+      renderSummaryPanel({
+        passport: {
+          vor_filename: 'ВОР_Демо_Объект.xlsx',
+          lsr_filename: 'ЛСР_Демо_421пр.xlsx',
+          vor_count: 4,
+          lsr_count: 3,
+          lsr_sheet: 'ЛСР №1',
+          lsr_sheet_count: 1,
+          lsr_sheet_warning: '',
+          mode: 'algo',
+          app_version: 'demo',
+          threshold: 0.55,
+          matched_by_algo: 3,
+          matched_by_ai: 0,
+          blocked_by_guard: 0,
+          ocr_used: false,
+          ocr_low_conf_count: 0,
+          parse_warnings_count: 0,
+          total_risk_rub: 43500,
+          lsr_rates_sum_rub: 312700
+        },
+        groups: [
+          { id: 'qty_mismatch', title: 'Расхождение объёмов', count: 1, risk_rub: 43500, row_nums: [1], hint: 'Сверьте объёмы по чертежам и ВОР.' },
+          { id: 'missing_in_lsr', title: 'Отсутствует в ЛСР', count: 1, risk_rub: 0, row_nums: [4], hint: 'Проверьте, учтена ли позиция в другой расценке.' }
+        ],
+        summary: {
+          overview: 'Сверили 4 поз. ВОР и 3 расценки ЛСР (сумма расценок — 312 700 ₽ без НР, СП и НДС). По 2 позициям замечаний нет; среди остальных выделяются: расхождение объёмов (1), отсутствует в ЛСР (1). Суммарный финансовый риск — 43 500 ₽; наибольший по строке №1 (перегородки из ГКЛ, +30 м²). С неё стоит начать проверку перед согласованием сметы.',
+          source: 'template',
+          badge: 'автоматический отчёт',
+          topic: 'Демо-объект (обучающий тур)'
+        }
+      });
+    }
     render(true);
   } else {
     S.open = true;
@@ -1242,6 +1276,7 @@ function clearTourDemo() {
   S.dec = {};
   S.open = false;
   S.sel = null;
+  renderSummaryPanel(null);
   render();
   toast('Демо-данные очищены. Загрузите сметную документацию.');
 }
@@ -1249,13 +1284,14 @@ function clearTourDemo() {
 const TOUR_STEPS = [
   {
     target: '#bUp',
-    title: '📁 1. Загрузка смет и параметры сопоставления',
+    title: '📁 1. Загрузка смет, форматы и режимы',
     desc: `
-      <p>Здесь выбираются файлы ВОР и ЛСР (по Методике 421/пр) или демонстрационные комплекты объектов ВКР.</p>
+      <p>Поддерживаются <b>Excel (.xlsx)</b>, <b>Word (.docx)</b>, <b>PDF</b> и <b>сканы/фото (локальный OCR)</b>, а также демо-комплекты.</p>
       <div class="tour-example">
-        <b>Пример эталонной пары:</b><br>
-        • ВОР: <code>ВОР_Дворец.xlsx</code> (86 поз.)<br>
-        • ЛСР: <code>ЛСР_Дворец_421пр.xlsx</code> (по форме Приказа 421/пр)
+        <b>Три режима работы:</b><br>
+        • <b>Быстрый</b> — без ИИ, локально за ~2 с<br>
+        • <b>Точный с ИИ</b> — облачный арбитр + 2 правила защиты<br>
+        • <b>Закрытый с ИИ</b> — локально через Ollama, без интернета
       </div>
     `
   },
@@ -1324,12 +1360,24 @@ const TOUR_STEPS = [
     `
   },
   {
-    target: '#bAct',
-    title: '📥 7. Официальный Акт разногласий (Excel)',
+    target: '#summary-panel',
+    title: '✦ 7. Главное по сверке за 1 минуту и Паспорт',
     desc: `
-      <p>Выгрузка готовой дефектной ведомости расхождений в Excel по стандарту сметных сверок:</p>
+      <p>Краткая выжимка сразу показывает масштаб риска и проблемные группы (клик по группе фильтрует таблицу).</p>
       <div class="tour-example">
-        Включает титульную шапку объекта, таблицу расхождений с нормативными шифрами, суммы риска и поля для подписей сторон.
+        • Все числа подставляются кодом из паспорта (защита от выдуманных цифр ИИ).<br>
+        • Кнопка <b>«Паспорт сверки»</b> раскрывает лист ЛСР, статус OCR, режим и сумму расценок.
+      </div>
+    `
+  },
+  {
+    target: '#bAct',
+    title: '📥 8. Акт разногласий (Excel) и История',
+    desc: `
+      <p>Выгрузка готового Excel-отчёта из двух листов и сохранение всех проверок в <b>Истории проектов (PostgreSQL)</b>:</p>
+      <div class="tour-example">
+        • Лист 1: <b>Акт разногласий</b> с шифрами, объёмами, риском и подписями.<br>
+        • Лист 2: <b>Резюме сверки</b> с паспортом пары документов.
       </div>
     `
   }
@@ -1443,8 +1491,21 @@ if (wModeEl && ollamaHintEl) {
 }
 
 // ==================== РЕЗЮМЕ СВЕРКИ И ПАСПОРТ ПАРЫ ====================
+let passportExpanded = false;
+
+const MODE_LABELS_RU = {
+  algo: 'Быстрый (без ИИ, локально)',
+  hybrid: 'Точный с ИИ (облако)',
+  hybrid_local: 'Закрытый с ИИ (локально)',
+  arbitration: 'Точный с ИИ (облако)',
+  hybrid_weak: 'Базовый (слабый текст)'
+};
+
 function renderSummaryPanel(bundle) {
+  const isNewBundle = bundle !== currentSummaryBundle;
   currentSummaryBundle = bundle || null;
+  if (isNewBundle) passportExpanded = false;
+
   const panel = $('#summary-panel');
   if (!panel) return;
   panel.replaceChildren();
@@ -1457,53 +1518,72 @@ function renderSummaryPanel(bundle) {
   const s = bundle.summary;
   const groups = Array.isArray(bundle.groups) ? bundle.groups : [];
 
-  // Заголовок и пометка источника (ИИ / автоматический отчёт)
-  const head = document.createElement('div');
-  head.style.cssText = 'display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;';
+  const top = document.createElement('div');
+  top.className = 'sum-top';
 
-  const title = document.createElement('strong');
-  title.textContent = 'Резюме сверки';
-  head.appendChild(title);
+  // Иконка слева (как в Rusprofile «Главное за 1 минуту»)
+  const ico = document.createElement('div');
+  ico.className = 'sum-ico';
+  ico.textContent = '✦';
+  top.appendChild(ico);
+
+  const main = document.createElement('div');
+  main.className = 'sum-main';
+
+  // Заголовок + бейдж источника
+  const hdr = document.createElement('div');
+  hdr.className = 'sum-hdr';
+
+  const titleWrap = document.createElement('div');
+  titleWrap.className = 'sum-title-wrap';
+
+  const title = document.createElement('h3');
+  title.className = 'sum-title';
+  title.textContent = 'Главное по сверке за 1 минуту';
+  titleWrap.appendChild(title);
 
   const badge = document.createElement('span');
-  badge.style.cssText = 'font-size:11px; padding:2px 8px; border-radius:10px; background:#e6ebf1; color:#1f3a5f;';
+  badge.className = 'sum-badge' + (s.source === 'ai' ? ' ai' : '');
   badge.textContent = s.badge || 'автоматический отчёт';
-  head.appendChild(badge);
+  titleWrap.appendChild(badge);
 
   if (s.topic) {
     const topicEl = document.createElement('span');
-    topicEl.style.cssText = 'font-size:12px; color:var(--mut, #5f6f84);';
+    topicEl.className = 'sum-topic';
     topicEl.textContent = '· ' + s.topic;
-    head.appendChild(topicEl);
+    titleWrap.appendChild(topicEl);
   }
-  panel.appendChild(head);
+  hdr.appendChild(titleWrap);
+  main.appendChild(hdr);
 
-  // Основной текст резюме
-  const ov = document.createElement('div');
-  ov.style.cssText = 'margin-bottom:8px; line-height:1.45;';
+  // Живая текстовая выжимка
+  const ov = document.createElement('p');
+  ov.className = 'sum-text';
   ov.textContent = s.overview || '';
-  panel.appendChild(ov);
+  main.appendChild(ov);
 
   // Предупреждение о многолистовой книге ЛСР
   if (p.lsr_sheet_warning) {
     const warn = document.createElement('div');
-    warn.style.cssText = 'margin-bottom:8px; padding:6px 10px; border-radius:6px; background:#fff3e0; color:#8a3b12; font-size:12px;';
-    warn.textContent = `Лист ЛСР: «${p.lsr_sheet || '—'}» (из ${p.lsr_sheet_count || 1}) — ${p.lsr_sheet_warning}.`;
-    panel.appendChild(warn);
+    warn.className = 'sum-warn';
+    warn.textContent = `Внимание: в книге ЛСР ${p.lsr_sheet_count || 1} листов, прочитан лист «${p.lsr_sheet || '—'}» (${p.lsr_sheet_warning.toLowerCase()}).`;
+    main.appendChild(warn);
   }
 
-  // Кликабельные группы проблем (фильтруют таблицу по row_nums)
-  if (groups.length > 0) {
-    const gWrap = document.createElement('div');
-    gWrap.style.cssText = 'display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;';
+  // Нижняя строка: проблемные группы слева + кнопка «Показать паспорт» справа
+  const footRow = document.createElement('div');
+  footRow.className = 'sum-footer-row';
 
+  const gWrap = document.createElement('div');
+  gWrap.className = 'sum-groups';
+  if (groups.length > 0) {
     groups.forEach(g => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'chip';
       const isAct = activeGroupId === g.id;
       if (isAct) {
-        btn.style.cssText = 'border-color:#1f3a5f; background:#1f3a5f; color:#fff;';
+        btn.style.cssText = 'border-color:#2563EB; background:#2563EB; color:#fff;';
       }
       const riskTxt = g.risk_rub > 0 ? ` · ${fm(g.risk_rub)} ₽` : '';
       btn.textContent = `${g.title}: ${g.count}${riskTxt}`;
@@ -1537,45 +1617,82 @@ function renderSummaryPanel(bundle) {
       };
       gWrap.appendChild(resetBtn);
     }
-    panel.appendChild(gWrap);
+  }
+  footRow.appendChild(gWrap);
+
+  const toggleBtn = document.createElement('button');
+  toggleBtn.type = 'button';
+  toggleBtn.className = 'sum-toggle-btn';
+  toggleBtn.id = 'btn-toggle-passport';
+  toggleBtn.textContent = passportExpanded ? 'Скрыть паспорт' : 'Паспорт сверки';
+  toggleBtn.onclick = () => {
+    passportExpanded = !passportExpanded;
+    renderSummaryPanel(currentSummaryBundle);
+  };
+  footRow.appendChild(toggleBtn);
+  main.appendChild(footRow);
+
+  // Раскрывающийся паспорт пары документов (по умолчанию свёрнут)
+  if (passportExpanded) {
+    const passBox = document.createElement('div');
+    passBox.className = 'sum-passport';
+
+    const grid = document.createElement('div');
+    grid.className = 'sum-kpi-grid';
+
+    const ratesVal = p.lsr_rates_sum_rub != null ? `${fm(p.lsr_rates_sum_rub)} ₽` : 'нет данных';
+    const modeLabel = MODE_LABELS_RU[p.mode || 'algo'] || (p.mode || 'algo');
+    const ocrTxt = p.ocr_used
+      ? `Распознан скан (OCR), низкая уверенность: ${p.ocr_low_conf_count ?? 0}`
+      : 'Текстовый / табличный документ (без OCR)';
+
+    const cards = [
+      [
+        'Документы',
+        `ВОР: ${p.vor_filename || '—'} (${p.vor_count ?? 0} поз.)\nЛСР: ${p.lsr_filename || '—'} (${p.lsr_count ?? 0} поз.)`
+      ],
+      [
+        'Суммы по смете',
+        `Финансовый риск: ${fm(p.total_risk_rub || 0)} ₽\nПо расценкам ЛСР (без НР, СП и НДС): ${ratesVal}`
+      ],
+      [
+        'Как сопоставлено',
+        `Режим: ${modeLabel}\nАлгоритм: ${p.matched_by_algo ?? 0} · ИИ: ${p.matched_by_ai ?? 0} · Защита: ${p.blocked_by_guard ?? 0}`
+      ],
+      [
+        'Лист и чтение файла',
+        `Лист ЛСР: ${p.lsr_sheet || '—'} (всего листов: ${p.lsr_sheet_count || 1})\n${ocrTxt}`
+      ]
+    ];
+
+    cards.forEach(([lbl, val]) => {
+      const card = document.createElement('div');
+      card.className = 'sum-kpi';
+      const lEl = document.createElement('div');
+      lEl.className = 'sum-kpi-lbl';
+      lEl.textContent = lbl;
+      const vEl = document.createElement('div');
+      vEl.className = 'sum-kpi-val';
+      val.split('\n').forEach((line, idx) => {
+        if (idx > 0) vEl.appendChild(document.createElement('br'));
+        vEl.appendChild(document.createTextNode(line));
+      });
+      card.appendChild(lEl);
+      card.appendChild(vEl);
+      grid.appendChild(card);
+    });
+    passBox.appendChild(grid);
+
+    const footMeta = document.createElement('div');
+    footMeta.className = 'sum-meta-foot';
+    footMeta.textContent = `Технические параметры: версия ${p.app_version || '—'} · порог ${Math.round((p.threshold ?? 0.5) * 100)}% · предупреждений парсера: ${p.parse_warnings_count ?? 0}`;
+    passBox.appendChild(footMeta);
+
+    main.appendChild(passBox);
   }
 
-  // Сворачиваемый паспорт пары документов (по умолчанию свёрнут)
-  const details = document.createElement('details');
-  const sumEl = document.createElement('summary');
-  sumEl.style.cssText = 'cursor:pointer; color:#1f3a5f; font-weight:600; font-size:12px;';
-  sumEl.textContent = 'Паспорт пары документов';
-  details.appendChild(sumEl);
-
-  const list = document.createElement('div');
-  list.style.cssText = 'display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:4px 16px; margin-top:8px; font-size:12px;';
-
-  const ratesVal = p.lsr_rates_sum_rub != null ? `${fm(p.lsr_rates_sum_rub)} ₽` : 'нет данных';
-  const lsrSheetInfo = `${p.lsr_sheet || '—'} (из ${p.lsr_sheet_count || 1})`;
-  const fields = [
-    ['ВОР', `${p.vor_filename || '—'} (${p.vor_source_kind || '—'}, ${p.vor_count ?? 0} поз.)`],
-    ['ЛСР', `${p.lsr_filename || '—'} (${p.lsr_source_kind || '—'}, ${p.lsr_count ?? 0} поз.)`],
-    ['Лист ЛСР', lsrSheetInfo],
-    ['Режим / версия', `${p.mode || 'algo'} · ${p.app_version || '—'} (thr=${p.threshold ?? 0.5})`],
-    ['Сопоставлено алг. / ИИ', `${p.matched_by_algo ?? 0} / ${p.matched_by_ai ?? 0} (заблок. защитой: ${p.blocked_by_guard ?? 0})`],
-    ['OCR / предупреждения', `${p.ocr_used ? 'да' : 'нет'} (низк. увер.: ${p.ocr_low_conf_count ?? 0}) · парсер: ${p.parse_warnings_count ?? 0}`],
-    ['Суммарный риск', `${fm(p.total_risk_rub || 0)} ₽`],
-    [p.lsr_rates_sum_label || 'Сумма по расценкам ЛСР', ratesVal]
-  ];
-
-  fields.forEach(([k, v]) => {
-    const row = document.createElement('div');
-    const b = document.createElement('b');
-    b.textContent = k + ': ';
-    const sp = document.createElement('span');
-    sp.textContent = v;
-    row.appendChild(b);
-    row.appendChild(sp);
-    list.appendChild(row);
-  });
-
-  details.appendChild(list);
-  panel.appendChild(details);
+  top.appendChild(main);
+  panel.appendChild(top);
   panel.style.display = 'block';
 }
 

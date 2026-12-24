@@ -61,8 +61,8 @@
 <!-- Информационный баннер автоматической сверки -->
 <div id="info"></div>
 
-<!-- Компактное резюме сверки и сворачиваемый паспорт пары документов -->
-<section id="summary-panel" style="display:none; margin:8px 14px; padding:10px 14px; border:1px solid var(--bd, #d3dae3); border-radius:8px; background:var(--card, #fff); font-size:13px;"></section>
+<!-- Главное по сверке за 1 минуту + сворачиваемый паспорт -->
+<section id="summary-panel" class="sum-card" style="display:none;"></section>
 
 <!-- Основное рабочее пространство (Таблица + Инспектор справа) -->
 <div class="main">
@@ -110,18 +110,25 @@
 
         <label class="mut" for="w-mode">Режим сопоставления:</label>
         <select id="w-mode">
-          <option value="algo" selected>SmartMatcher (детерминированный v2)</option>
-          <option value="hybrid">SmartMatcher + Алиса (Двухуровневый ИИ-арбитраж)</option>
-          <option value="hybrid_local">SmartMatcher + локальная модель (Ollama, без передачи документов)</option>
-          <option value="hybrid_weak">Только слабый текст (Baseline)</option>
+          <option value="algo" selected>Быстрый (без ИИ, локально)</option>
+          <option value="hybrid">Точный с ИИ (облако, для спорных позиций)</option>
+          <option value="hybrid_local">Закрытый с ИИ (локально на ПК, без интернета)</option>
         </select>
-        <div id="ollama-hint" style="display:none; font-size:11.5px; color:var(--text-mut); margin-top:3px; line-height:1.3;">
-          ⚡ Локальный режим: требуется запущенная Ollama (localhost:11434). Документы не уходят во внешние сервисы.
+        <div id="ollama-hint" style="display:none; grid-column: 1 / -1; font-size:11.5px; color:var(--mut); margin-top:-4px; line-height:1.35;">
+          ⚡ Локальный ИИ: требуется запущенная Ollama (localhost:11434). Документы не покидают ваш ПК.
         </div>
-
-        <label class="mut" for="w-thr">Порог сходства, %:</label>
-        <input id="w-thr" type="number" min="20" max="95" step="5" value="55">
       </div>
+
+      <details class="adv-settings">
+        <summary>Расширенные настройки</summary>
+        <div class="adv-body">
+          <div class="adv-row">
+            <label class="mut" for="w-thr">Порог сходства, %:</label>
+            <input id="w-thr" type="number" min="20" max="95" step="5" value="55">
+          </div>
+          <div class="adv-hint">По умолчанию 55% — оптимально. Выше = строже отбор совпадений.</div>
+        </div>
+      </details>
 
       <!-- Presets bar для автора ВКР / lead -->
       <div id="presets-bar" style="display:none; flex-direction:column; gap:6px; margin-top:6px; padding-top:8px; border-top:1px solid var(--line);">
