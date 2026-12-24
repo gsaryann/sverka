@@ -238,6 +238,36 @@ class TestRegistryAndStatusMapping:
         top3 = [x["risk_rub"] for x in reg["passport"]["top_risk_items"]]
         assert top3 == [53400.0, 50000.0, 25000.0]
 
+    def test_row_num_uses_table_position_not_excel_physical_row(self):
+        # Регрессия: в Excel строка с №78 в таблице лежит на физической строке 84 (из-за шапки).
+        # Резюме и фильтр группы должны ссылаться на №78 (номер в таблице), а не 84.
+        vor = [Item("VOR", i + 6, str(i), "", f"Позиция {i}", "шт", 2.0) for i in range(1, 87)]
+        lsr = [Item("LSR", i + 6, str(i), f"ТЦ-{i}", f"Позиция {i}", "шт", 1.0 if i == 78 else 2.0, unit_price=1003.28, total_price=1003.28) for i in range(1, 87)]
+        rows = []
+        for i in range(1, 87):
+            is_diff = (i == 78)
+            rows.append({
+                "ВОР №": str(i),
+                "ВОР строка": i + 6,  # физическая строка Excel: для позиции 78 это 84!
+                "ВОР: наименование": "Этикетка для кабеля" if is_diff else f"Позиция {i}",
+                "ЛСР №": str(i),
+                "ЛСР: наименование": "Этикетка для кабеля" if is_diff else f"Позиция {i}",
+                "ЛСР шифр": f"ТЦ-{i}",
+                "Результат алгоритма": "Расхождение объёма" if is_diff else "Совпало",
+                "Верхний статус": "Расхождение" if is_diff else "Совпало",
+                "financial_risk": 1003.28 if is_diff else 0.0,
+                "Решение ИИ-арбитра": "Не привлекался",
+            })
+
+        reg = rs.build_claims_registry(rows, vor, lsr, mode="algo")
+        tpl = rs.render_template_summary(reg)
+
+        qty_group = next(g for g in reg["groups"] if g["id"] == "qty_mismatch")
+        assert qty_group["row_nums"] == [78]
+        assert reg["passport"]["top_risk_items"][0]["row_num"] == 78
+        assert "№78" in tpl["overview"]
+        assert "№84" not in tpl["overview"]
+
 
 class TestPlaceholdersAbsenceAndSecurity:
     def test_substitutes_placeholders_and_rejects_raw_numbers_or_unknown_tags(self, tmp_path):

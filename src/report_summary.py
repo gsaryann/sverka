@@ -179,14 +179,8 @@ def _row_risk(row: Dict[str, Any]) -> float:
 
 
 def _row_num(row: Dict[str, Any], fallback_idx: int) -> int:
-    raw = row.get("ВОР строка")
-    try:
-        n = int(raw)
-        if n > 0:
-            return n
-    except (TypeError, ValueError):
-        pass
-    return fallback_idx
+    """Возвращает 1-based номер строки в итоговой таблице сверки (совпадает с колонкой № в UI)."""
+    return int(fallback_idx)
 
 
 def _format_rub(amount: float) -> str:

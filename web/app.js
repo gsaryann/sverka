@@ -95,7 +95,7 @@ function wdiff(a, b) {
 function visible() {
   const q = S.q.trim().toLowerCase();
   return ROWS.filter(r => {
-    if (activeGroupRowNums && !activeGroupRowNums.has(r.vor_row ?? r.n) && !activeGroupRowNums.has(r.n)) return false;
+    if (activeGroupRowNums && !activeGroupRowNums.has(r.n)) return false;
     if (S.fl === 'need' && !need(r)) return false;
     if (S.fl === 'done' && !S.dec[r.n]) return false;
     if (['ok', 'unit', 'part', 'diff', 'none'].includes(S.fl) && r.st !== S.fl) return false;
@@ -1646,10 +1646,11 @@ function renderSummaryPanel(bundle) {
       ? `Распознан скан (OCR), низкая уверенность: ${p.ocr_low_conf_count ?? 0}`
       : 'Текстовый / табличный документ (без OCR)';
 
+    const dateStr = p.date ? `\nДата сверки: ${p.date}` : '';
     const cards = [
       [
         'Документы',
-        `ВОР: ${p.vor_filename || '—'} (${p.vor_count ?? 0} поз.)\nЛСР: ${p.lsr_filename || '—'} (${p.lsr_count ?? 0} поз.)`
+        `ВОР: ${p.vor_filename || '—'} (${p.vor_count ?? 0} поз.)\nЛСР: ${p.lsr_filename || '—'} (${p.lsr_count ?? 0} поз.)${dateStr}`
       ],
       [
         'Суммы по смете',
